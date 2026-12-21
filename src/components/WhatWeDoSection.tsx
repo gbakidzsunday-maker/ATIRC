@@ -37,14 +37,14 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
           WHAT WE DO
         </EyebrowChip>
 
-        <h2 className="font-display font-normal text-[30px] sm:text-[44px] lg:text-[52px] leading-[1.15] lg:leading-[54px] tracking-[-0.4px] text-charcoal mb-8 sm:mb-10 text-balance">
+        <h2 className="font-display font-normal text-[30px] sm:text-[40px] lg:text-[48px] xl:text-[52px] leading-[1.12] xl:leading-[54px] tracking-[-0.4px] text-charcoal mb-8 sm:mb-10 text-balance">
           Four Pillars. One Shared Purpose.
         </h2>
 
         <div
           role="tablist"
           aria-label="What we do pillars"
-          className="grid grid-cols-2 sm:inline-flex sm:flex-wrap justify-center items-center w-full max-w-[360px] sm:max-w-none sm:w-auto gap-2 p-2.5 sm:p-[16px] rounded-[16px] sm:rounded-[18px] bg-white atirc-card-shadow"
+          className="grid grid-cols-2 md:inline-flex md:flex-nowrap justify-center items-center w-full max-w-[380px] md:max-w-none md:w-auto gap-2 p-2.5 md:p-3 lg:p-[16px] rounded-[16px] md:rounded-[18px] bg-white atirc-card-shadow"
         >
           {PATHWAY_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -55,7 +55,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                 type="button"
                 aria-selected={isActive}
                 onClick={() => onSelectTab(tab.id)}
-                className={`w-full sm:w-[165px] h-[44px] sm:h-[40px] rounded-[40px] text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] font-display transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`w-full md:w-[148px] lg:w-[165px] h-[44px] md:h-[40px] px-3 rounded-[40px] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[24px] font-display transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'bg-atirc-red-700 text-white font-bold'
                     : 'bg-white text-tab-inactive font-normal hover:bg-page'
@@ -69,7 +69,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
       </div>
 
       {/* Block 7: Four pathway cards */}
-      <div className="w-full max-w-[1282px] mx-auto flex flex-col gap-8 sm:gap-12 lg:gap-[80px]">
+      <div className="w-full max-w-[1282px] mx-auto flex flex-col gap-8 sm:gap-12 lg:gap-16 xl:gap-[80px]">
         {PATHWAY_CARDS.map((card) => {
           const isTextLeft = card.textSide === 'left';
           const isAbstractPinwheel =
@@ -78,25 +78,25 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
             <article
               key={card.id}
               id={`pathway-${card.id}`}
-              className={`relative w-full min-h-0 lg:min-h-[589px] rounded-[24px] lg:rounded-[32px] border border-white/70 overflow-hidden px-5 py-9 sm:px-10 sm:py-12 lg:px-[76px] lg:py-[72px] flex items-center ${
+              className={`relative w-full min-h-0 lg:min-h-[520px] xl:min-h-[589px] rounded-[24px] lg:rounded-[32px] border border-white/70 overflow-hidden px-5 pt-9 pb-12 sm:px-10 sm:pt-12 sm:pb-16 lg:px-12 lg:py-14 xl:px-[76px] xl:py-[72px] flex items-center ${
                 isAbstractPinwheel
                   ? isTextLeft
-                    ? 'bg-[linear-gradient(270deg,#f7f7f7_0%,#fcfcfc_45%,#ffffff_100%)]'
-                    : 'bg-[linear-gradient(90deg,#f7f7f7_0%,#fcfcfc_45%,#ffffff_100%)]'
+                    ? 'bg-[linear-gradient(180deg,#ffffff_0%,#fcfcfc_55%,#f5f5f5_100%)] lg:bg-[linear-gradient(270deg,#f7f7f7_0%,#fcfcfc_45%,#ffffff_100%)]'
+                    : 'bg-[linear-gradient(180deg,#ffffff_0%,#fcfcfc_55%,#f5f5f5_100%)] lg:bg-[linear-gradient(90deg,#f7f7f7_0%,#fcfcfc_45%,#ffffff_100%)]'
                   : 'atirc-pathway-bg'
               }`}
             >
-              <div className="relative w-full flex flex-col lg:flex-row items-center justify-between gap-9 sm:gap-12 lg:gap-16">
+              <div className="relative w-full flex flex-col lg:flex-row items-center justify-between gap-10 sm:gap-14 lg:gap-10 xl:gap-16">
                 {/* Text Column */}
                 <div
-                  className={`relative z-10 w-full lg:w-[533px] shrink-0 ${
+                  className={`relative z-10 w-full max-w-[540px] lg:max-w-[533px] lg:flex-1 lg:min-w-0 mx-auto lg:mx-0 ${
                     isTextLeft ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
-                  <p className="font-sans font-semibold text-[13px] sm:text-[16px] leading-[22px] sm:leading-[24px] uppercase tracking-[0.08em] text-deep-red mb-3 sm:mb-4">
+                  <p className="font-sans font-semibold text-[13px] sm:text-[15px] xl:text-[16px] leading-[22px] sm:leading-[24px] uppercase tracking-[0.08em] text-deep-red mb-3 sm:mb-4">
                     {card.label}
                   </p>
-                  <h3 className="font-display font-bold text-[26px] sm:text-[36px] lg:text-[40px] leading-[1.22] lg:leading-[54px] text-charcoal mb-4 sm:mb-5">
+                  <h3 className="font-display font-bold text-[26px] sm:text-[34px] lg:text-[34px] xl:text-[40px] leading-[1.2] xl:leading-[54px] text-charcoal mb-4 sm:mb-5 text-balance">
                     {card.heading}
                   </h3>
                   <p className="font-sans font-normal text-[15px] sm:text-[16px] leading-[24px] sm:leading-[26px] text-charcoal/85 mb-6 sm:mb-8 max-w-[500px]">
@@ -112,30 +112,34 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                   </Button>
                 </div>
 
-                {/* Tilted stacked-print photo frame matching Figma node 101-38 */}
+                {/* Tilted stacked-print photo frame matching Figma */}
                 <div
-                  className={`w-full max-w-[270px] sm:max-w-[360px] lg:max-w-[420px] aspect-[438/423] relative z-0 flex items-center justify-center shrink-0 my-4 lg:my-0 ${
-                    isTextLeft ? 'lg:order-2 lg:mr-8' : 'lg:order-1 lg:ml-8'
+                  className={`w-[calc(100%-24px)] max-w-[270px] sm:w-full sm:max-w-[340px] md:max-w-[380px] lg:max-w-[360px] xl:max-w-[420px] aspect-[438/423] relative z-0 flex items-center justify-center shrink-0 my-3 sm:my-4 lg:my-0 ${
+                    isTextLeft
+                      ? 'lg:order-2 lg:mr-3 xl:mr-8'
+                      : 'lg:order-1 lg:ml-3 xl:ml-8'
                   }`}
                 >
-                  {/* Background geometric vector matched per card from Figma */}
+                  {/* Background geometric vector scaled proportionally to photo frame on mobile/tablet and exact Figma span on desktop */}
                   {isAbstractPinwheel ? (
                     <Abstract205Vector
                       idSuffix={card.id}
-                      className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] sm:w-[580px] sm:h-[580px] lg:w-[686px] lg:h-[686px] opacity-30 rotate-[5.35deg] -z-10 ${
-                        isTextLeft ? 'lg:left-[58.3%]' : 'lg:left-[41.7%]'
+                      className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[163%] max-w-none aspect-square lg:w-[590px] lg:h-[590px] xl:w-[686px] xl:h-[686px] opacity-30 rotate-[5.35deg] -z-10 ${
+                        isTextLeft
+                          ? 'lg:left-[56%] xl:left-[58.3%]'
+                          : 'lg:left-[44%] xl:left-[41.7%]'
                       }`}
                     />
                   ) : (
                     <PathwayPetalVector
                       idSuffix={card.id}
-                      className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[418px] sm:w-[540px] sm:h-[537px] lg:w-[686.16px] lg:h-[682.51px] opacity-20 rotate-[5.35deg] -z-10"
+                      className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[163%] max-w-none aspect-[686.16/682.51] lg:w-[590px] lg:h-[587px] xl:w-[686.16px] xl:h-[682.51px] opacity-20 rotate-[5.35deg] -z-10"
                     />
                   )}
                   {/* Translucent outer framed plate extending on all 4 sides */}
                   <div
                     aria-hidden="true"
-                    className={`absolute -inset-4 sm:-inset-5 rounded-[24px] ${
+                    className={`absolute -inset-3 sm:-inset-4 xl:-inset-5 rounded-[20px] sm:rounded-[24px] ${
                       isAbstractPinwheel ? 'bg-[#7f7f84]/20' : 'bg-[#6e5658]/20'
                     }`}
                     style={{
@@ -144,7 +148,7 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                   />
                   {/* Primary tilted print */}
                   <div
-                    className="relative w-full h-full rounded-[18px] overflow-hidden shadow-[0_18px_40px_rgba(19,3,4,0.14)]"
+                    className="relative w-full h-full rounded-[16px] sm:rounded-[18px] overflow-hidden shadow-[0_18px_40px_rgba(19,3,4,0.14)]"
                     style={{
                       transform: 'rotate(2.2deg)',
                     }}

@@ -38,19 +38,18 @@ export const TestimonialsSection: React.FC = () => {
       aria-label="Testimonials"
       className="relative w-full min-h-0 lg:h-[871px] bg-deep-red-950 text-white overflow-hidden flex flex-col justify-between py-16 sm:py-20 lg:py-[96px]"
     >
-      {/* Blurred dark photo-style backdrop */}
-      <div
+      {/* User-supplied blurred photo backdrop */}
+      <img
+        src="/assets/aistudio/image_2f364c78.png"
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(65% 55% at 15% 20%, rgba(128,23,25,0.82) 0%, rgba(48,5,5,0.92) 50%, rgba(19,3,4,1) 100%)',
-        }}
+        referrerPolicy="no-referrer"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center"
       />
+      {/* Subtle dark scrim to keep white text and dots crisp without hiding the photo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-0 w-[640px] h-[480px] rounded-full blur-[110px] opacity-30"
-        style={{ background: '#F3212B' }}
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(19,3,4,0.18)_0%,rgba(19,3,4,0.3)_55%,rgba(19,3,4,0.38)_100%)]"
       />
 
       {/* Split Header */}
