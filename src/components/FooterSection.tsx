@@ -1,30 +1,55 @@
 import React, { useState } from 'react';
-import {
-  Globe,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Share2,
-  Youtube,
-} from 'lucide-react';
-import { AtircLogo } from './AtircLogo';
-import { Button } from './Button';
-import { EyebrowChip } from './EyebrowChip';
-import { BauhausLines, TilePattern } from './VisualPatterns';
+import { AtircLogo, AtircMark } from './AtircLogo';
+import { SeigaihaPattern } from './VisualPatterns';
 import { FOOTER_COLUMNS } from '../data/content';
 
 interface FooterSectionProps {
   onNavigate: (href: string) => void;
 }
 
-const SOCIAL_LINKS = [
-  { label: 'LinkedIn', Icon: Linkedin },
-  { label: 'Instagram', Icon: Instagram },
-  { label: 'YouTube', Icon: Youtube },
-  { label: 'Website', Icon: Globe },
-  { label: 'Share', Icon: Share2 },
+const SOCIAL_ICONS = [
+  {
+    label: 'LinkedIn',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-[14px] h-[14px] fill-current" aria-hidden="true">
+        <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.08 8.22C14.27 8.22 13.35 9.21 12.88 9.93V8.5H9.5C9.55 9.48 9.5 19.5 9.5 19.5H12.88V13.36C12.88 13.02 12.91 12.69 13.01 12.45C13.28 11.78 13.89 11.09 14.92 11.09C16.25 11.09 17.06 12.1 17.06 13.59V19.5H20.44V13.02Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Twitter',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-[14px] h-[14px] fill-current" aria-hidden="true">
+        <path d="M21.5 6.6C20.8 6.9 20.05 7.12 19.26 7.22C20.07 6.73 20.69 5.96 20.98 5.05C20.22 5.5 19.38 5.82 18.49 6C17.77 5.23 16.75 4.75 15.62 4.75C13.45 4.75 11.69 6.51 11.69 8.68C11.69 8.99 11.72 9.29 11.79 9.58C8.52 9.42 5.63 7.85 3.69 5.47C3.35 6.05 3.16 6.73 3.16 7.45C3.16 8.81 3.85 10.02 4.91 10.72C4.27 10.7 3.66 10.52 3.13 10.23V10.28C3.13 12.18 4.49 13.77 6.29 14.13C5.96 14.22 5.61 14.27 5.25 14.27C5 14.27 4.75 14.25 4.51 14.2C5.01 15.76 6.46 16.9 8.18 16.93C6.84 17.98 5.14 18.61 3.3 18.61C2.98 18.61 2.67 18.59 2.36 18.55C4.1 19.67 6.17 20.32 8.39 20.32C15.61 20.32 19.56 14.34 19.56 9.15C19.56 8.98 19.56 8.81 19.55 8.64C20.32 8.09 20.98 7.39 21.5 6.6Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Facebook',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-[14px] h-[14px] fill-current" aria-hidden="true">
+        <path d="M13.5 21V13H16.2L16.6 9.9H13.5V7.9C13.5 7 13.75 6.4 15.05 6.4H16.7V3.6C16.4 3.55 15.4 3.45 14.25 3.45C11.8 3.45 10.15 4.95 10.15 7.65V9.9H7.45V13H10.15V21H13.5Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Instagram',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-[14px] h-[14px] fill-none stroke-current" strokeWidth="2.1" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="4.5" />
+        <circle cx="12" cy="12" r="3.5" />
+        <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    label: 'YouTube',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-[14px] h-[14px] fill-current" aria-hidden="true">
+        <path d="M21.2 8.2C21 7.4 20.35 6.75 19.55 6.55C18.1 6.15 12 6.15 12 6.15C12 6.15 5.9 6.15 4.45 6.55C3.65 6.75 3 7.4 2.8 8.2C2.4 9.65 2.4 12 2.4 12C2.4 12 2.4 14.35 2.8 15.8C3 16.6 3.65 17.25 4.45 17.45C5.9 17.85 12 17.85 12 17.85C12 17.85 18.1 17.85 19.55 17.45C20.35 17.25 21 16.6 21.2 15.8C21.6 14.35 21.6 12 21.6 12C21.6 12 21.6 9.65 21.2 8.2ZM10.1 14.6V9.4L14.7 12L10.1 14.6Z" />
+      </svg>
+    ),
+  },
 ];
 
 export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
@@ -54,219 +79,232 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer id="footer" className="w-full px-3 sm:px-4 pb-6 pt-8">
-      <div className="relative mx-auto w-full max-w-[1407px] min-h-[1000px] lg:min-h-[1203px] bg-deep-red-950 rounded-[24px] text-white overflow-hidden px-5 sm:px-10 lg:px-[64px] pt-12 lg:pt-[64px] pb-10 lg:pb-[64px] flex flex-col justify-between">
-        {/* Bottom rotated line art */}
-        <BauhausLines
-          className="pointer-events-none absolute -bottom-24 -right-24 w-[760px] h-[520px] opacity-15 rotate-[-14deg]"
-          stroke="#FFFFFF"
-        />
+    <footer id="footer" className="w-full bg-white">
+      {/* Full-bleed Newsletter Banner */}
+      <div className="relative w-full min-h-[380px] lg:min-h-[438px] atirc-newsletter-bg px-5 sm:px-10 lg:px-[64px] pt-14 lg:pt-[74px] pb-[78px] lg:pb-[96px] overflow-hidden flex flex-col justify-center items-center text-center">
+        {/* Layered concentric wave pattern */}
+        <SeigaihaPattern className="pointer-events-none absolute inset-0 w-full h-full opacity-60" />
 
-        {/* Outlined wordmark along the bottom */}
+        {/* Subtle directional shading */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute bottom-0 inset-x-0 flex justify-center overflow-hidden leading-none"
-        >
-          <span className="font-display font-bold text-[140px] sm:text-[220px] lg:text-[310px] tracking-[0.06em] atirc-wordmark-outline -mb-[38px] lg:-mb-[64px]">
-            ATIRC
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(58% 82% at 12% 18%, rgba(55,8,10,0.42) 0%, transparent 65%), radial-gradient(55% 75% at 88% 58%, rgba(225,30,38,0.22) 0%, transparent 72%)',
+          }}
+        />
+
+        <div className="relative z-10 w-full max-w-[680px] flex flex-col items-center">
+          {/* Compact white eyebrow chip */}
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-[5px] bg-white text-deep-red font-sans font-semibold text-[11px] sm:text-[12px] leading-[16px] uppercase tracking-[0.06em] whitespace-nowrap mb-6 shadow-[0_6px_20px_rgba(19,3,4,0.16)]">
+            <AtircMark className="w-[16px] h-[16px] shrink-0" color="#F3212B" />
+            <span>SUBSCRIBE TO OUR NEWSLETTER</span>
           </span>
-        </div>
 
-        {/* Newsletter Panel (1280 × 472px) */}
-        <div className="relative z-10 w-full max-w-[1280px] mx-auto min-h-[420px] lg:h-[472px] rounded-[24px] atirc-newsletter-bg px-6 sm:px-12 lg:px-[64px] py-12 lg:py-[64px] overflow-hidden flex flex-col justify-center items-center text-center mb-16 lg:mb-[80px]">
-          <TilePattern className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.06]" />
+          <h2 className="font-display font-bold text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.2] lg:leading-[52px] tracking-[-0.015em] text-white mb-2.5">
+            Stay close to what’s next.
+          </h2>
 
-          <div className="relative z-10 w-full max-w-[680px] flex flex-col items-center">
-            <EyebrowChip surface="white" className="mb-6">
-              SUBSCRIBE TO OUR NEWSLETTER
-            </EyebrowChip>
+          <p className="font-sans font-normal text-[15px] sm:text-[16px] leading-[24px] text-white/90 mb-8">
+            Ideas, opportunities and news from the ATIRC community.
+          </p>
 
-            <h2 className="font-display font-bold text-[32px] sm:text-[36px] lg:text-[40px] leading-[1.2] lg:leading-[54px] text-white mb-3">
-              Stay close to what’s next.
-            </h2>
-
-            <p className="font-sans font-normal text-[16px] leading-[24px] text-white/90 mb-8">
-              Ideas, opportunities and news from the ATIRC community.
-            </p>
-
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="w-full max-w-[540px] text-left"
+          {/* Separate Email input + Subscribe button */}
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="w-full max-w-[640px] text-left"
+          >
+            <label
+              htmlFor="newsletter-email"
+              className="block font-sans font-semibold text-[13px] leading-[18px] text-white mb-2"
             >
-              <label
-                htmlFor="newsletter-email"
-                className="block font-sans font-semibold text-[14px] leading-[20px] text-white mb-2"
+              Email address
+            </label>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <input
+                id="newsletter-email"
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status !== 'idle') {
+                    setStatus('idle');
+                    setFeedback('');
+                  }
+                }}
+                placeholder="you@example.com"
+                aria-invalid={status === 'error' || undefined}
+                aria-describedby={feedback ? 'newsletter-feedback' : undefined}
+                className={`flex-1 min-w-0 h-[48px] px-4 rounded-[6px] bg-white/15 backdrop-blur-[2px] border text-white placeholder:text-white/90 font-sans text-[14px] sm:text-[15px] transition-colors ${
+                  status === 'error'
+                    ? 'border-white ring-2 ring-white/40'
+                    : 'border-white/55 focus:border-white focus:outline-none focus-visible:outline-none'
+                }`}
+              />
+
+              <button
+                type="submit"
+                disabled={status === 'submitting'}
+                aria-busy={status === 'submitting' || undefined}
+                className="w-full sm:w-[190px] h-[48px] rounded-[6px] bg-[#6d1315] hover:bg-[#580f11] active:bg-[#460b0d] disabled:opacity-70 text-white font-sans font-semibold text-[14px] sm:text-[15px] leading-[22px] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
-                Email address
-              </label>
+                {status === 'submitting' ? 'Subscribing…' : 'Subscribe'}
+              </button>
+            </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (status !== 'idle') {
-                      setStatus('idle');
-                      setFeedback('');
-                    }
-                  }}
-                  placeholder="you@example.com"
-                  aria-invalid={status === 'error' || undefined}
-                  aria-describedby={feedback ? 'newsletter-feedback' : undefined}
-                  className="flex-1 h-[56px] px-4 rounded-[8px] bg-white text-charcoal placeholder:text-muted-text font-sans text-[16px] border border-white/80"
-                />
-
-                <Button
-                  type="submit"
-                  variant="flat"
-                  size="large"
-                  loading={status === 'submitting'}
-                  loadingText="Subscribing…"
-                  className="w-full sm:w-[169px] h-[56px] text-[16px] font-bold shadow-[0_6px_18px_rgba(19,3,4,0.22)]"
-                >
-                  Subscribe
-                </Button>
-              </div>
-
+            <div className="mt-2.5 text-left">
               {feedback ? (
                 <p
                   id="newsletter-feedback"
                   role={status === 'error' ? 'alert' : 'status'}
-                  className={`mt-3 font-sans text-[14px] font-medium ${
-                    status === 'error' ? 'text-atirc-red-100' : 'text-white'
-                  }`}
+                  className="font-sans text-[13px] font-medium text-white"
                 >
                   {feedback}
                 </p>
               ) : (
-                <p className="mt-3 font-sans font-normal text-[12px] leading-[16px] text-white/80">
+                <p className="font-sans font-normal text-[12px] leading-[16px] text-white/85">
                   Unsubscribe whenever you like.
                 </p>
               )}
-            </form>
-          </div>
+            </div>
+          </form>
         </div>
+      </div>
 
-        {/* Four Columns */}
-        <div className="relative z-10 w-full max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[380px_1fr_1fr_1.3fr] gap-12 lg:gap-10 pb-14 lg:pb-[64px]">
-          {/* Brand Column (380px) */}
-          <div className="flex flex-col items-start">
-            <AtircLogo variant="light" className="w-[136px] h-[37px] mb-6" />
-            <p className="font-noto-serif font-bold text-[26px] lg:text-[32px] leading-[1.35] lg:leading-[48px] text-white mb-4">
-              African ingenuity. Global possibility.
-            </p>
-            <p className="font-sans font-normal text-[16px] leading-[24px] text-stat-label">
-              Learning, research and incubation for the next generation.
-            </p>
-          </div>
+      {/* Separate Rounded Dark Footer Card tucked cleanly into the bottom edge of the Newsletter Banner */}
+      <div className="relative z-10 w-full px-3 sm:px-5 lg:px-[18px] pb-5 -mt-[24px]">
+        <div className="relative mx-auto w-full max-w-[1407px] min-h-[560px] lg:min-h-[650px] bg-[#130304] rounded-[24px] text-white overflow-hidden px-6 sm:px-10 lg:px-[64px] pt-14 lg:pt-[64px] flex flex-col justify-start">
+          {/* User-provided footer background image (includes layered dark curves & giant ATIRC wordmark) */}
+          <img
+            src="/assets/aistudio/Gemini_Generated_Image_44efc0fe6e11925c_3e31d3ea.jpeg"
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-bottom"
+          />
 
-          {/* Explore */}
-          <div>
-            <h3 className="font-sans font-semibold text-[16px] leading-[24px] text-white mb-5">
-              Explore
-            </h3>
-            <ul className="flex flex-col gap-[16px]">
-              {FOOTER_COLUMNS.explore.map((link) => (
-                <li key={link.label}>
+          {/* Four Columns */}
+          <div className="relative z-10 w-full max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[440px_1fr_1fr_1.15fr] gap-10 lg:gap-10 pb-12 lg:pb-[76px]">
+            {/* Brand Column */}
+            <div className="flex flex-col items-start">
+              <AtircLogo variant="light" className="h-[34px] mb-6" />
+              <p className="font-noto-serif font-bold text-[28px] lg:text-[32px] leading-[1.28] lg:leading-[42px] text-white mb-4 max-w-[360px]">
+                African ingenuity.
+                <br />
+                Global possibility.
+              </p>
+              <p className="font-sans font-normal text-[13px] sm:text-[14px] leading-[22px] text-white/80">
+                Learning, research and incubation for the next generation.
+              </p>
+            </div>
+
+            {/* Explore */}
+            <div>
+              <h3 className="font-sans font-semibold text-[13px] sm:text-[14px] leading-[20px] text-white mb-5">
+                Explore
+              </h3>
+              <ul className="flex flex-col gap-3.5">
+                {FOOTER_COLUMNS.explore.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(link.href);
+                      }}
+                      className="font-sans font-normal text-[13px] sm:text-[14px] leading-[20px] text-white/80 hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Get involved */}
+            <div>
+              <h3 className="font-sans font-semibold text-[13px] sm:text-[14px] leading-[20px] text-white mb-5">
+                Get involved
+              </h3>
+              <ul className="flex flex-col gap-3.5">
+                {FOOTER_COLUMNS.getInvolved.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(link.href);
+                      }}
+                      className="font-sans font-normal text-[13px] sm:text-[14px] leading-[20px] text-white/80 hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Find us */}
+            <div>
+              <h3 className="font-sans font-semibold text-[13px] sm:text-[14px] leading-[20px] text-white mb-5">
+                Find us
+              </h3>
+              <ul className="flex flex-col gap-4">
+                <li className="font-sans font-normal text-[13px] sm:text-[14px] leading-[20px] text-white/80 max-w-[240px]">
+                  {FOOTER_COLUMNS.findUs[0]}
+                </li>
+                <li className="font-sans font-normal text-[13px] sm:text-[14px] leading-[20px] text-white/80">
                   <a
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(link.href);
-                    }}
-                    className="font-sans font-normal text-[15px] leading-[22px] text-stat-label hover:text-white transition-colors"
+                    href={`tel:${FOOTER_COLUMNS.findUs[1].replace(/\s+/g, '')}`}
+                    className="hover:text-white transition-colors"
                   >
-                    {link.label}
+                    {FOOTER_COLUMNS.findUs[1]}
                   </a>
                 </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Get involved */}
-          <div>
-            <h3 className="font-sans font-semibold text-[16px] leading-[24px] text-white mb-5">
-              Get involved
-            </h3>
-            <ul className="flex flex-col gap-[16px]">
-              {FOOTER_COLUMNS.getInvolved.map((link) => (
-                <li key={link.label}>
+                <li className="font-sans font-normal text-[13px] sm:text-[14px] leading-[20px]">
                   <a
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(link.href);
-                    }}
-                    className="font-sans font-normal text-[15px] leading-[22px] text-stat-label hover:text-white transition-colors"
+                    href="https://atirc.org.ng"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#c9383d] hover:text-[#f3212b] transition-colors"
                   >
-                    {link.label}
+                    {FOOTER_COLUMNS.findUs[2]}
                   </a>
                 </li>
-              ))}
-            </ul>
+              </ul>
+            </div>
           </div>
 
-          {/* Find us */}
-          <div>
-            <h3 className="font-sans font-semibold text-[16px] leading-[24px] text-white mb-5">
-              Find us
-            </h3>
-            <ul className="flex flex-col gap-[16px]">
-              <li className="flex items-start gap-2.5 font-sans font-normal text-[15px] leading-[22px] text-stat-label">
-                <MapPin className="w-4 h-4 shrink-0 mt-1 text-highlight-pink" aria-hidden="true" />
-                <span>{FOOTER_COLUMNS.findUs[0]}</span>
-              </li>
-              <li className="flex items-center gap-2.5 font-sans font-normal text-[15px] leading-[22px] text-stat-label">
-                <Phone className="w-4 h-4 shrink-0 text-highlight-pink" aria-hidden="true" />
-                <a
-                  href={`tel:${FOOTER_COLUMNS.findUs[1].replace(/\s+/g, '')}`}
-                  className="hover:text-white transition-colors"
-                >
-                  {FOOTER_COLUMNS.findUs[1]}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5 font-sans font-normal text-[15px] leading-[22px] text-stat-label">
-                <Mail className="w-4 h-4 shrink-0 text-highlight-pink" aria-hidden="true" />
-                <a
-                  href="https://atirc.org.ng"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  {FOOTER_COLUMNS.findUs[2]}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
+          {/* Horizontal Divider + Legal Row sitting above the giant ATIRC image wordmark */}
+          <div className="relative z-10 w-full max-w-[1280px] mx-auto pt-7 pb-[160px] sm:pb-[210px] lg:pb-[250px] border-t border-white/25">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+              <p className="font-sans font-normal text-[12px] sm:text-[13px] leading-[18px] text-white/85">
+                © 2026 ATIRC. All rights reserved.
+              </p>
 
-        {/* Legal Row */}
-        <div className="relative z-10 w-full max-w-[1280px] mx-auto pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <p className="font-sans font-normal text-[14px] leading-[20px] text-stat-label">
-            © 2026 ATIRC. All rights reserved.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="font-sans font-normal text-[14px] leading-[20px] text-stat-label">
-              Connect with us
-            </span>
-            <div className="flex items-center gap-2.5">
-              {SOCIAL_LINKS.map(({ label, Icon }) => (
-                <a
-                  key={label}
-                  href="#footer"
-                  aria-label={label}
-                  onClick={(e) => {
-                    e.preventDefault();
-                  }}
-                  className="w-[32px] h-[32px] rounded-full bg-white/10 hover:bg-atirc-red text-white flex items-center justify-center transition-colors"
-                >
-                  <Icon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                </a>
-              ))}
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <span className="font-sans font-normal text-[12px] sm:text-[13px] leading-[18px] text-white/85">
+                  Connect with us
+                </span>
+                <div className="flex items-center gap-2">
+                  {SOCIAL_ICONS.map(({ label, svg }) => (
+                    <a
+                      key={label}
+                      href="#footer"
+                      aria-label={label}
+                      onClick={(e) => {
+                        e.preventDefault();
+                      }}
+                      className="w-[26px] h-[26px] rounded-[4px] bg-white hover:bg-atirc-red text-[#130304] hover:text-white flex items-center justify-center transition-colors"
+                    >
+                      {svg}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

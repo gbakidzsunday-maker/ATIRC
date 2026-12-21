@@ -96,12 +96,11 @@
 }
 
 .atirc-newsletter-bg {
-  background: linear-gradient(135deg, #801719 0%, #c82028 55%, #f3212b 100%);
+  background: linear-gradient(108deg, #8b1c20 0%, #a51c22 46%, #bf1f26 78%, #cd2128 100%);
 }
 
-.atirc-wordmark-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+.atirc-wordmark-solid {
+  color: rgba(255, 255, 255, 0.14);
 }
 
 @keyframes atirc-marquee {
