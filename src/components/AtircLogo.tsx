@@ -10,23 +10,19 @@ export const AtircMark: React.FC<AtircMarkProps> = ({
   color = '#F3212B',
 }) => (
   <svg
-    viewBox="0 0 28 28"
+    viewBox="0 0 36 36"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     aria-hidden="true"
   >
-    <rect x="0" y="0" width="28" height="28" rx="4" fill={color} />
-    <path
-      d="M7.5 18.8L12.7 9.2H16.3L11.1 18.8H7.5Z"
-      fill="#FFFFFF"
-    />
-    <path
-      d="M12.9 18.8L18.1 9.2H20.8L15.6 18.8H12.9Z"
-      fill="#FFFFFF"
-      fillOpacity="0.9"
-    />
-    <path d="M10.2 15.2H18.4L17.3 17.2H9.1L10.2 15.2Z" fill={color} />
+    <rect x="0" y="0" width="36" height="36" rx="2" fill={color} />
+    {/* Top beveled trapezoid */}
+    <path d="M17.5 7 H29 V17.5 H7 Z" fill="#FFFFFF" />
+    {/* Bottom-left right triangle */}
+    <path d="M17.5 18.5 V29 H7 Z" fill="#FFFFFF" />
+    {/* Bottom-right right triangle */}
+    <path d="M29 18.5 V29 H18.5 Z" fill="#FFFFFF" />
   </svg>
 );
 
