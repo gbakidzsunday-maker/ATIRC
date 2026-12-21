@@ -49,23 +49,23 @@ export const TestimonialsSection: React.FC = () => {
       {/* Subtle dark scrim to keep white text and dots crisp without hiding the photo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(19,3,4,0.18)_0%,rgba(19,3,4,0.3)_55%,rgba(19,3,4,0.38)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(15,12,10,0.12)_0%,rgba(15,12,10,0.22)_55%,rgba(15,12,10,0.32)_100%)]"
       />
 
       {/* Split Header */}
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8">
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8">
         <div>
-          <EyebrowChip surface="white" className="mb-4 sm:mb-6">
-            Testimonial
+          <EyebrowChip surface="white" className="mb-4 sm:mb-6 rounded-[6px] uppercase tracking-[0.08em]">
+            TESTIMONIAL
           </EyebrowChip>
-          <h2 className="font-display font-normal text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.2] lg:leading-[72px] text-white">
-            Real Experiences.
+          <h2 className="font-display text-[32px] sm:text-[42px] lg:text-[48px] leading-[1.2] lg:leading-[1.25] text-white">
+            <span className="font-bold">Real Experiences.</span>
             <br />
-            <span className="italic">Lasting Impact.</span>
+            <span className="italic font-normal">Lasting Impact.</span>
           </h2>
         </div>
 
-        <p className="max-w-[460px] font-sans font-normal text-[16px] sm:text-[18px] lg:text-[22px] leading-[25px] sm:leading-[30px] lg:leading-[33px] text-white/90">
+        <p className="max-w-[420px] lg:pt-8 font-sans font-normal text-[16px] sm:text-[18px] lg:text-[20px] leading-[25px] sm:leading-[28px] lg:leading-[30px] text-white/95">
           Hear from the people who have learned, collaborated, researched and grown
           with ATIRC.
         </p>
@@ -85,7 +85,7 @@ export const TestimonialsSection: React.FC = () => {
         aria-roledescription="carousel"
         aria-label="Testimonials carousel"
       >
-        <div className="flex items-center justify-center gap-6 lg:gap-8 px-4 lg:px-0">
+        <div className="flex items-center justify-center gap-5 sm:gap-7 lg:gap-8 px-4 md:px-0 py-4">
           {visibleCards.map(({ item, position }) => {
             const isCenter = position === 'center';
             return (
@@ -96,45 +96,71 @@ export const TestimonialsSection: React.FC = () => {
                   if (position === 'right') handleNext();
                 }}
                 className={[
-                  'bg-white text-charcoal shrink-0 flex flex-col justify-between transition-[transform,opacity] duration-300',
+                  'bg-white text-charcoal shrink-0 flex flex-col justify-between transition-[transform,opacity,box-shadow] duration-300',
                   isCenter
-                    ? 'w-full max-w-[610px] min-h-[240px] sm:min-h-[296px] lg:min-h-[319px] rounded-[10px] p-5 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.35)] opacity-100 z-20'
-                    : 'hidden md:flex w-[440px] lg:w-[512px] min-h-[250px] lg:min-h-[268px] rounded-[8px] p-7 opacity-85 hover:opacity-100 cursor-pointer z-10',
+                    ? 'w-full max-w-[610px] min-h-[250px] sm:min-h-[296px] lg:min-h-[319px] rounded-[10px] p-5 sm:p-8 lg:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.32)] opacity-100 z-20'
+                    : 'hidden md:flex w-[440px] lg:w-[500px] min-h-[246px] lg:min-h-[268px] rounded-[8px] p-6 lg:p-7 shadow-[0_16px_42px_rgba(0,0,0,0.22)] opacity-100 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] cursor-pointer z-10',
                 ].join(' ')}
               >
-                <div className="flex items-start justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
-                  <div className="flex items-center gap-3 sm:gap-4">
+                <div className="flex items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                     <div
                       aria-hidden="true"
-                      className="w-[48px] h-[48px] sm:w-[62px] sm:h-[62px] rounded-full bg-atirc-red-100 border border-border-subtle flex items-center justify-center shrink-0"
+                      className={`rounded-full bg-atirc-red-100 border border-border-subtle flex items-center justify-center shrink-0 ${
+                        isCenter
+                          ? 'w-[50px] h-[50px] sm:w-[60px] sm:h-[60px]'
+                          : 'w-[44px] h-[44px] lg:w-[48px] lg:h-[48px]'
+                      }`}
                     >
-                      <span className="font-poppins font-semibold text-[15px] sm:text-[18px] text-deep-red">
+                      <span
+                        className={`font-poppins font-semibold text-deep-red ${
+                          isCenter ? 'text-[15px] sm:text-[18px]' : 'text-[14px]'
+                        }`}
+                      >
                         DH
                       </span>
                     </div>
-                    <div>
-                      <h3 className="font-poppins font-semibold text-[16px] sm:text-[18px] leading-[24px] sm:leading-[26px] text-name-dark">
+                    <div className="min-w-0">
+                      <h3
+                        className={`font-poppins font-semibold text-name-dark truncate ${
+                          isCenter
+                            ? 'text-[16px] sm:text-[18px] leading-[23px] sm:leading-[25px]'
+                            : 'text-[15px] leading-[21px]'
+                        }`}
+                      >
                         {item.name}
                       </h3>
-                      <p className="font-poppins font-medium text-[13px] sm:text-[14px] leading-[18px] sm:leading-[20px] text-role-text">
+                      <p
+                        className={`font-poppins font-medium text-role-text ${
+                          isCenter
+                            ? 'text-[13px] sm:text-[14px] leading-[18px] sm:leading-[20px]'
+                            : 'text-[12px] lg:text-[13px] leading-[17px]'
+                        }`}
+                      >
                         {item.role}
                       </p>
                     </div>
                   </div>
 
-                  <div className="w-[34px] h-[34px] sm:w-[36px] sm:h-[36px] rounded-[8px] bg-atirc-red-100 flex items-center justify-center shrink-0">
-                    <AtircMark className="w-[18px] h-[18px] sm:w-[20px] sm:h-[19px]" color="#F3212B" />
-                  </div>
+                  {/* Solid red rounded-square ATIRC mark matching Figma */}
+                  <AtircMark
+                    className={`shrink-0 ${
+                      isCenter
+                        ? 'w-[48px] h-[48px] sm:w-[62px] sm:h-[62px]'
+                        : 'w-[42px] h-[42px] lg:w-[50px] lg:h-[50px]'
+                    }`}
+                    color="#F3212B"
+                  />
                 </div>
 
                 <p
-                  className={`font-sans font-normal text-charcoal/85 ${
+                  className={`font-sans font-normal text-charcoal ${
                     isCenter
-                      ? 'text-[14px] sm:text-[16px] leading-[23px] sm:leading-[26px]'
-                      : 'text-[14px] leading-[22px] line-clamp-4'
+                      ? 'text-[14px] sm:text-[17px] leading-[23px] sm:leading-[28px]'
+                      : 'text-[14px] leading-[22px]'
                   }`}
                 >
-                  “{item.quote}”
+                  {item.quote}
                 </p>
               </article>
             );
@@ -142,9 +168,9 @@ export const TestimonialsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 9 Pagination Dots */}
+      {/* 9 Uniform Circular Pagination Dots */}
       <div
-        className="relative z-10 mt-12 lg:mt-0 flex items-center justify-center gap-2.5"
+        className="relative z-10 mt-10 sm:mt-12 lg:mt-0 flex items-center justify-center gap-2.5 sm:gap-3"
         role="tablist"
         aria-label="Testimonial slides"
       >
@@ -158,10 +184,10 @@ export const TestimonialsSection: React.FC = () => {
               aria-selected={isActive}
               aria-label={`Show testimonial ${idx + 1}`}
               onClick={() => setActiveIndex(idx)}
-              className={`h-2.5 rounded-full transition-all duration-200 cursor-pointer ${
+              className={`w-[10px] h-[10px] sm:w-[11px] sm:h-[11px] rounded-full transition-colors duration-200 cursor-pointer ${
                 isActive
-                  ? 'w-7 bg-atirc-red'
-                  : 'w-2.5 bg-white/40 hover:bg-white/70'
+                  ? 'bg-atirc-red'
+                  : 'bg-white/45 hover:bg-white/75'
               }`}
             />
           );
