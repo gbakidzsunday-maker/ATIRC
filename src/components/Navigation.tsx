@@ -5,12 +5,14 @@ import { Button } from './Button';
 import { NAV_ITEMS, PathwayId } from '../data/content';
 
 interface NavigationProps {
+  activePage?: 'home' | 'about';
   onSelectPathway: (id: PathwayId) => void;
   onNavigate: (href: string) => void;
   onOpenAuth: (mode: 'login' | 'signup') => void;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
+  activePage = 'home',
   onSelectPathway,
   onNavigate,
   onOpenAuth,
@@ -97,7 +99,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             href="#top"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              onNavigate('#home');
             }}
             className="shrink-0 flex items-center"
           >
@@ -157,9 +159,13 @@ export const Navigation: React.FC<NavigationProps> = ({
                   href={item.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleLinkClick(item.href);
+                    handleLinkClick(item.label === 'About' ? '#about' : item.href);
                   }}
-                  className="px-[10px] py-[8px] font-sans font-medium text-[14px] leading-[20px] tracking-[-0.3px] text-nav-link hover:text-deep-red transition-colors whitespace-nowrap shrink-0 rounded-[6px]"
+                  className={`px-[10px] py-[8px] font-sans font-medium text-[14px] leading-[20px] tracking-[-0.3px] transition-colors whitespace-nowrap shrink-0 rounded-[6px] ${
+                    item.label === 'About' && activePage === 'about'
+                      ? 'bg-atirc-red-100 text-deep-red'
+                      : 'text-nav-link hover:text-deep-red'
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -248,9 +254,13 @@ export const Navigation: React.FC<NavigationProps> = ({
                   href={item.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleLinkClick(item.href);
+                    handleLinkClick(item.label === 'About' ? '#about' : item.href);
                   }}
-                  className="block px-3 py-2.5 rounded-[8px] font-sans font-medium text-[15px] text-nav-link hover:bg-atirc-red-100 hover:text-deep-red transition-colors"
+                  className={`block px-3 py-2.5 rounded-[8px] font-sans font-medium text-[15px] transition-colors ${
+                    item.label === 'About' && activePage === 'about'
+                      ? 'bg-atirc-red-100 text-deep-red'
+                      : 'text-nav-link hover:bg-atirc-red-100 hover:text-deep-red'
+                  }`}
                 >
                   {item.label}
                 </a>

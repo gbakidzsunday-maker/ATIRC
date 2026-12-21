@@ -6,7 +6,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'About', href: '#who-we-are' },
+  { label: 'About', href: '#about' },
   {
     label: 'What We Do',
     href: '#what-we-do',
@@ -19,7 +19,7 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: 'Resources', href: '#faq' },
-  { label: 'Careers', href: '#footer' },
+  { label: 'Careers', href: '#careers' },
   { label: 'Gallery', href: '#photo-strip' },
   { label: 'News & Events', href: '#latest-updates' },
   { label: 'Contact', href: '#footer' },
@@ -200,7 +200,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 
 export const FOOTER_COLUMNS = {
   explore: [
-    { label: 'About ATIRC', href: '#who-we-are' },
+    { label: 'About ATIRC', href: '#about' },
     { label: 'What We Do', href: '#what-we-do' },
     { label: 'News & insights', href: '#latest-updates' },
     { label: 'FAQs', href: '#faq' },
