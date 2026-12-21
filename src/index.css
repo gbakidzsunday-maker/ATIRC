@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #f9f0f2;
+  --color-hero-panel: #fdf8f9;
+  --color-atirc-red: #f3212b;
+  --color-atirc-red-dark: #c70009;
+  --color-atirc-red-mid: #c82028;
+  --color-atirc-red-700: #aa171e;
+  --color-atirc-red-100: #fee9ea;
+  --color-deep-red: #801719;
+  --color-deep-red-900: #300505;
+  --color-deep-red-950: #130304;
+  --color-charcoal: #202020;
+  --color-headline: #242424;
+  --color-headline-muted: #816e70;
+  --color-highlight-pink: #e58b91;
+  --color-meta-red: #c64143;
+  --color-faq-muted: #735f5f;
+  --color-tab-inactive: #5e4949;
+  --color-border-subtle: #d9d9dc;
+  --color-border-faq: #eaeaea;
+  --color-border-nav: #e7e9ea;
+  --color-badge-bg: #f3f3f3;
+  --color-muted-text: #767676;
+  --color-role-text: #717276;
+  --color-stat-label: #e1e1e1;
+  --color-nav-link: #132128;
+  --color-nav-login: #1c1c1e;
+  --color-title-dark: #101828;
+  --color-name-dark: #0f1125;
+  --color-strip-fallback: #ababab;
+  --color-pathway-tint: #faedf0;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Droid Serif", "Noto Serif", Georgia, serif;
+  --font-noto-sans: "Noto Sans", system-ui, sans-serif;
+  --font-noto-serif: "Noto Serif", Georgia, serif;
+  --font-poppins: "Poppins", system-ui, sans-serif;
+
+  --radius-card: 32px;
+  --shadow-atirc-card: 0 6.3px 42px rgba(0, 0, 0, 0.08),
+    0 4.2px 25.2px rgba(0, 0, 0, 0.04),
+    0 2.1px 33.6px rgba(0, 0, 0, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-page);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-charcoal);
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #801719;
+    outline-offset: 2px;
+  }
+}
+
+.atirc-btn-gradient {
+  background: linear-gradient(180deg, #f3212b 0%, #c70009 100%);
+}
+
+.atirc-btn-gradient:hover {
+  background: linear-gradient(180deg, #e01b24 0%, #b00008 100%);
+}
+
+.atirc-btn-gradient:active {
+  background: linear-gradient(180deg, #c70009 0%, #990007 100%);
+}
+
+.atirc-card-shadow {
+  box-shadow: 0 6.3px 42px rgba(0, 0, 0, 0.08),
+    0 4.2px 25.2px rgba(0, 0, 0, 0.04),
+    0 2.1px 33.6px rgba(0, 0, 0, 0.12);
+}
+
+.atirc-faq-ring {
+  box-shadow: 0 0 0 4px #ffffff;
+}
+
+.atirc-pathway-bg {
+  background: linear-gradient(85deg, rgba(255, 255, 255, 0.3) 0%, rgba(250, 237, 240, 0.87) 100%);
+}
+
+.atirc-newsletter-bg {
+  background: linear-gradient(135deg, #801719 0%, #c82028 55%, #f3212b 100%);
+}
+
+.atirc-wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+}
+
+@keyframes atirc-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.atirc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: atirc-marquee 38s linear infinite;
+}
+
+.atirc-marquee-wrapper:hover .atirc-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .atirc-marquee-track {
+    animation: none;
+  }
+}

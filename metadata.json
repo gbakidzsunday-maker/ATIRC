@@ -1,0 +1,6 @@
+{
+  "name": "ATIRC",
+  "description": "ATIRC helps people build skills, develop ideas and turn research into practical solutions that drive progress across Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
