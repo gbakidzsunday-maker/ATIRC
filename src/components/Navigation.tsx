@@ -86,10 +86,10 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full px-3 sm:px-6 lg:px-12 pt-2 sm:pt-[15px] pointer-events-none">
       <div
-        className={`pointer-events-auto mx-auto max-w-[1344px] h-[60px] sm:h-[73px] rounded-[12px] border-b border-border-nav px-3 sm:px-6 lg:px-[40px] flex items-center justify-between gap-2 sm:gap-4 transition-[background-color,box-shadow] duration-200 ${
+        className={`relative pointer-events-auto mx-auto max-w-[1344px] h-[60px] sm:h-[73px] rounded-[12px] border px-3 sm:px-6 lg:px-[40px] flex items-center justify-between gap-2 sm:gap-4 transition-[background-color,box-shadow,border-color] duration-200 ${
           isScrolled
-            ? 'bg-white/90 backdrop-blur-md shadow-[0_8px_28px_rgba(19,3,4,0.08)]'
-            : 'bg-white/10 backdrop-blur-md'
+            ? 'bg-white/98 border-border-nav backdrop-blur-md shadow-[0_8px_28px_rgba(19,3,4,0.08)]'
+            : 'bg-white/96 border-border-nav/70 backdrop-blur-md shadow-[0_4px_20px_rgba(19,3,4,0.04)]'
         }`}
       >
         <div className="flex items-center gap-4 xl:gap-6 min-w-0">
@@ -169,7 +169,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         </div>
 
         <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-          <div ref={searchRef} className="relative flex items-center">
+          <div ref={searchRef} className="sm:relative flex items-center">
             <button
               type="button"
               aria-label="Search"
@@ -183,7 +183,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             {searchOpen && (
               <form
                 onSubmit={handleSearchSubmit}
-                className="fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 top-[76px] sm:top-[calc(100%+12px)] sm:w-[280px] bg-white rounded-[10px] border border-border-subtle shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-2 flex items-center gap-2 z-50"
+                className="absolute left-0 right-0 sm:left-auto sm:right-0 top-[calc(100%+8px)] sm:top-[calc(100%+12px)] sm:w-[280px] bg-white rounded-[10px] border border-border-subtle shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-2 flex items-center gap-2 z-50"
               >
                 <input
                   ref={searchInputRef}
@@ -218,7 +218,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             variant="flat"
             size="default"
             onClick={() => onOpenAuth('signup')}
-            className="hidden sm:inline-flex w-[164px] px-[16px] py-[12px] text-[16px] font-bold rounded-[8px]"
+            className="hidden sm:inline-flex w-auto px-5 lg:w-[164px] lg:px-[16px] py-[12px] text-[15px] lg:text-[16px] font-bold rounded-[8px]"
           >
             Get Started
           </Button>
@@ -240,7 +240,7 @@ export const Navigation: React.FC<NavigationProps> = ({
       </div>
 
       {mobileMenuOpen && (
-        <div className="pointer-events-auto xl:hidden mx-auto max-w-[1344px] mt-2 max-h-[calc(100vh-88px)] overflow-y-auto rounded-[12px] bg-white border border-border-nav shadow-[0_16px_40px_rgba(0,0,0,0.12)] p-4">
+        <div className="pointer-events-auto xl:hidden mx-auto max-w-[1344px] mt-2 max-h-[calc(100dvh-88px)] overflow-y-auto rounded-[12px] bg-white border border-border-nav shadow-[0_16px_40px_rgba(0,0,0,0.12)] p-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <div key={item.label}>
@@ -276,7 +276,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             ))}
           </nav>
 
-          <div className="mt-4 pt-4 border-t border-border-nav flex items-center gap-3">
+          <div className="mt-4 pt-4 border-t border-border-nav flex sm:hidden items-center gap-3">
             <Button
               variant="secondary"
               className="flex-1 py-3"

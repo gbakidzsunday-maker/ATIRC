@@ -45,7 +45,7 @@ export const LatestUpdatesSection: React.FC<LatestUpdatesSectionProps> = ({
           <button
             type="button"
             onClick={() => onSelectArticle(featured)}
-            className="group text-left bg-white rounded-[16px] border border-border-subtle/70 overflow-hidden flex flex-col justify-between lg:min-h-[464px] hover:shadow-[0_16px_38px_rgba(19,3,4,0.08)] transition-shadow duration-200 cursor-pointer"
+            className="group text-left bg-white rounded-[16px] border border-border-subtle/70 overflow-hidden flex flex-col justify-between h-full lg:min-h-[464px] hover:shadow-[0_16px_38px_rgba(19,3,4,0.08)] transition-shadow duration-200 cursor-pointer"
           >
             <div className="w-full h-[190px] sm:h-[248px] overflow-hidden shrink-0">
               <MediaFramePattern
@@ -88,19 +88,19 @@ export const LatestUpdatesSection: React.FC<LatestUpdatesSectionProps> = ({
                 onClick={() => onSelectArticle(card)}
                 className="group text-left bg-white rounded-[16px] border border-border-subtle/70 overflow-hidden flex flex-col sm:flex-row lg:min-h-[216px] hover:shadow-[0_16px_38px_rgba(19,3,4,0.08)] transition-shadow duration-200 cursor-pointer"
               >
-                <div className="w-full sm:w-[240px] lg:w-[252px] h-[168px] sm:h-auto shrink-0 overflow-hidden">
+                <div className="w-full sm:w-[220px] md:w-[252px] lg:w-[180px] xl:w-[252px] h-[168px] sm:h-auto shrink-0 overflow-hidden">
                   <MediaFramePattern
                     tone={card.tone}
                     className="group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
 
-                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between min-w-0">
+                <div className="p-5 sm:p-6 lg:p-5 xl:p-6 flex flex-col flex-1 justify-between min-w-0">
                   <div>
                     <p className="font-sans font-semibold text-[13px] sm:text-[14px] leading-[20px] text-meta-red mb-1.5">
                       {card.meta}
                     </p>
-                    <h3 className="font-sans font-semibold text-[17px] sm:text-[18px] leading-[25px] sm:leading-[28px] text-title-dark line-clamp-2 sm:line-clamp-none sm:truncate group-hover:text-deep-red transition-colors mb-1.5">
+                    <h3 className="font-sans font-semibold text-[17px] sm:text-[18px] leading-[25px] sm:leading-[26px] text-title-dark line-clamp-2 group-hover:text-deep-red transition-colors mb-1.5">
                       {card.title}
                     </h3>
                     <p className="font-sans font-normal text-[14px] leading-[22px] text-muted-text line-clamp-2 mb-4">

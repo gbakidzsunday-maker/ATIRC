@@ -17,7 +17,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   flat:
     'bg-atirc-red text-white font-bold border border-transparent hover:bg-atirc-red-700 active:bg-deep-red',
   secondary:
-    'bg-white text-charcoal font-medium border-[0.5px] border-charcoal hover:bg-page active:bg-atirc-red-100',
+    'bg-white text-charcoal font-medium border border-[#d5d5d9] shadow-[0_1px_2px_rgba(16,24,40,0.04)] hover:bg-page active:bg-atirc-red-100',
   white:
     'bg-white text-charcoal font-semibold border border-transparent hover:bg-page active:bg-atirc-red-100',
   darkGlass:

@@ -14,10 +14,10 @@ export const WhoWeAreSection: React.FC<WhoWeAreSectionProps> = ({
   return (
     <section
       id="who-we-are"
-      className="relative w-full bg-deep-red text-white overflow-hidden -mt-[112px] sm:-mt-[138px] lg:-mt-[156px] flex flex-col justify-between"
+      className="relative w-full bg-deep-red text-white overflow-hidden -mt-[124px] sm:-mt-[158px] lg:-mt-[180px] flex flex-col justify-between"
     >
       {/* Photo background area spanning all the way up behind the PhotoStrip down to the stats bar */}
-      <div className="relative w-full flex-1 flex flex-col items-center justify-center overflow-hidden pt-[152px] sm:pt-[196px] lg:pt-[236px] pb-16 sm:pb-24 lg:pb-[120px]">
+      <div className="relative w-full flex-1 flex flex-col items-center justify-center overflow-hidden pt-[164px] sm:pt-[216px] lg:pt-[260px] pb-16 sm:pb-24 lg:pb-[120px]">
         <img
           src="/assets/aistudio/image_36ecdd08.png"
           alt=""
@@ -32,7 +32,17 @@ export const WhoWeAreSection: React.FC<WhoWeAreSectionProps> = ({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(40,4,4,0.14) 0%, rgba(40,4,4,0.28) 55%, rgba(40,4,4,0.34) 100%)',
+              'linear-gradient(180deg, rgba(40,4,4,0) 0%, rgba(40,4,4,0.16) 24%, rgba(40,4,4,0.28) 60%, rgba(40,4,4,0.36) 100%)',
+          }}
+        />
+
+        {/* Soft atmospheric top fade blending the photo smoothly into the pale blush Hero/PhotoStrip canvas */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[64px] sm:h-[82px] lg:h-[96px]"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(249,240,242,1) 0%, rgba(249,240,242,0.72) 28%, rgba(249,240,242,0.28) 62%, rgba(249,240,242,0) 100%)',
           }}
         />
 
@@ -70,11 +80,11 @@ export const WhoWeAreSection: React.FC<WhoWeAreSectionProps> = ({
       {/* Impact numbers strip on #300505 */}
       <div className="relative z-10 w-full bg-deep-red-900 py-10 sm:py-[52px]">
         <div className="w-full max-w-[1280px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-8 sm:gap-y-10 gap-x-4 sm:gap-x-6 text-center">
+          <div className="grid grid-cols-2 md:flex md:flex-wrap md:justify-center lg:grid lg:grid-cols-5 gap-y-8 sm:gap-y-10 gap-x-4 sm:gap-x-6 text-center">
             {IMPACT_STATS.map((stat, idx) => (
               <div
                 key={`${stat.label}-${idx}`}
-                className={`flex flex-col items-center justify-center ${
+                className={`flex flex-col items-center justify-center md:w-[29%] lg:w-auto ${
                   idx === IMPACT_STATS.length - 1 ? 'col-span-2 md:col-span-1' : ''
                 }`}
               >

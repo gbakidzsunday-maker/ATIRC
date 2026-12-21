@@ -80,7 +80,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
   return (
     <footer id="footer" className="w-full bg-page px-2 sm:px-4 lg:px-6 pt-4 pb-4 sm:pb-6">
       {/* Dark Rounded Footer Card wrapping both the Newsletter Banner (Frame 177) and Footer Links */}
-      <div className="relative mx-auto w-full max-w-[1407px] bg-[#100102] rounded-[20px] sm:rounded-[28px] text-white overflow-hidden px-4 sm:px-8 lg:px-[64px] pt-5 sm:pt-8 lg:pt-[52px] flex flex-col justify-start">
+      <div className="relative mx-auto w-full max-w-[1407px] bg-[#100102] rounded-[20px] sm:rounded-[28px] text-white overflow-hidden px-4 sm:px-8 lg:px-10 xl:px-[64px] pt-5 sm:pt-8 lg:pt-[52px] flex flex-col justify-start">
         {/* Warm dark maroon upper glow so the top edge blends seamlessly behind Frame 177 */}
         <div
           aria-hidden="true"
@@ -193,7 +193,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
         </div>
 
         {/* Four Columns */}
-        <div className="relative z-10 w-full max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-[440px_1fr_1fr_1.15fr] gap-x-6 gap-y-9 sm:gap-10 pb-10 sm:pb-12 lg:pb-[76px]">
+        <div className="relative z-10 w-full max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-[minmax(250px,1.4fr)_1fr_1fr_1.2fr] xl:grid-cols-[440px_1fr_1fr_1.15fr] gap-x-6 gap-y-9 sm:gap-10 lg:gap-8 xl:gap-10 pb-10 sm:pb-12 lg:pb-[76px]">
             {/* Brand Column */}
             <div className="col-span-2 lg:col-span-1 flex flex-col items-start">
               <AtircLogo variant="light" className="h-[32px] sm:h-[34px] mb-5 sm:mb-6" />

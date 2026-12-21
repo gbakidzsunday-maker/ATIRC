@@ -99,7 +99,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onContactSupport }) => {
           </div>
 
           {/* Right: Help Card (fluid on lg, 528×528px on xl) */}
-          <aside className="relative w-full lg:w-[41%] lg:max-w-[528px] aspect-square min-h-[310px] sm:min-h-[420px] rounded-[16px] overflow-hidden p-7 sm:p-11 lg:p-10 xl:p-12 flex flex-col justify-between shrink-0 text-white shadow-[0_18px_46px_rgba(48,5,5,0.22)]">
+          <aside className="relative w-full max-w-[528px] mx-auto lg:mx-0 lg:w-[41%] lg:max-w-[528px] aspect-square min-h-[310px] sm:min-h-[420px] rounded-[16px] overflow-hidden p-7 sm:p-11 lg:p-10 xl:p-12 flex flex-col justify-between shrink-0 text-white shadow-[0_18px_46px_rgba(48,5,5,0.22)]">
             {/* User-supplied vortex + frosted glass panel backdrop */}
             <img
               src="/assets/aistudio/image_4d0d73b7.png"

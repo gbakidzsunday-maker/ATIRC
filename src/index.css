@@ -61,6 +61,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  section[id],
+  article[id] {
+    scroll-margin-top: 88px;
+  }
+
   button:focus-visible,
   a:focus-visible,
   input:focus-visible {

@@ -14,47 +14,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="top"
-      className="relative w-full min-h-[540px] sm:min-h-[680px] lg:min-h-[762px] -mt-[68px] sm:-mt-[88px] pt-[124px] sm:pt-[176px] lg:pt-[194px] pb-[96px] sm:pb-[120px] lg:pb-[130px] overflow-x-clip flex items-start justify-center"
+      className="relative w-full min-h-[540px] sm:min-h-[680px] lg:min-h-[762px] -mt-[68px] sm:-mt-[88px] pt-[124px] sm:pt-[176px] lg:pt-[194px] pb-[96px] sm:pb-[120px] lg:pb-[132px] bg-[#faf2f3] overflow-hidden flex items-start justify-center"
     >
-      {/* Layer 1: Canvas backdrop image approximation */}
+      {/* Layer 1: Subtle ambient warm-blush wash around the top outer edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[1749px] max-w-none h-[911px] opacity-65"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(60% 55% at 50% 25%, rgba(243,33,43,0.12) 0%, rgba(229,139,145,0.16) 40%, rgba(249,240,242,0) 78%)',
+            'radial-gradient(75% 55% at 50% 0%, rgba(254,233,234,0.55) 0%, rgba(250,242,243,0.4) 55%, rgba(249,240,242,1) 100%)',
         }}
       />
 
-      {/* Layer 2: Blurred glow shape */}
+      {/* Layer 2: Crisp luminous near-white inset panel matching Figma */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[60px] left-1/2 -translate-x-1/2 w-[820px] h-[360px] rounded-full blur-[90px] opacity-40"
+        className="pointer-events-none absolute top-[12px] left-2.5 right-2.5 sm:top-[16px] sm:left-4 sm:right-4 lg:left-8 lg:right-8 mx-auto max-w-[1376px] h-[calc(100%-24px)] sm:h-[calc(100%-32px)] max-h-[660px] rounded-[20px] sm:rounded-[24px] border border-white/80"
         style={{
           background:
-            'radial-gradient(circle, rgba(254,233,234,1) 0%, rgba(229,139,145,0.55) 48%, rgba(253,248,249,0) 75%)',
+            'linear-gradient(180deg, rgba(255,253,253,0.92) 0%, rgba(255,255,255,0.98) 32%, rgba(255,254,254,0.96) 72%, rgba(250,241,243,0.88) 100%)',
         }}
       />
 
-      {/* Layer 3: Inset #FDF8F9 panel (1376 × 604 px) */}
+      {/* Layer 3: Gentle bottom fade merging seamlessly into #F9F0F2 behind the top of PhotoStrip */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[16px] left-4 right-4 lg:left-8 lg:right-8 mx-auto max-w-[1376px] h-[604px] rounded-[24px] bg-hero-panel/85"
-      />
-
-      {/* Fading #FDF8F9 overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[674px]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] sm:h-[150px] lg:h-[180px]"
         style={{
           background:
-            'linear-gradient(180deg, rgba(253,248,249,0.2) 0%, rgba(253,248,249,0.65) 45%, rgba(249,240,242,0.95) 85%, rgba(249,240,242,1) 100%)',
+            'linear-gradient(180deg, rgba(249,240,242,0) 0%, rgba(249,240,242,0.72) 58%, rgba(249,240,242,1) 100%)',
         }}
       />
 
       {/* Centered 772px hero column */}
       <div className="relative z-10 w-full max-w-[772px] mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-        <EyebrowChip surface="tint" className="mb-5 sm:mb-7">
+        <EyebrowChip surface="tint" showMark={false} className="mb-5 sm:mb-7 rounded-[6px] px-4 sm:px-5 py-1.5 sm:py-2">
           ROOTED IN AFRICA. BUILT FOR THE WORLD.
         </EyebrowChip>
 
@@ -70,12 +64,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           progress across Africa.
         </p>
 
-        <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-6">
+        <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-5">
           <Button
             variant="gradient"
             size="default"
             onClick={onExploreWhatWeDo}
-            className="w-full sm:w-auto py-3.5 sm:py-4"
+            className="w-full sm:w-auto py-3.5 sm:py-4 rounded-[6px]"
           >
             Explore What We Do
           </Button>
@@ -83,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             variant="secondary"
             size="default"
             onClick={onGetToKnowUs}
-            className="w-full sm:w-auto py-3.5 sm:py-4"
+            className="w-full sm:w-auto py-3.5 sm:py-4 rounded-[6px]"
           >
             Get to Know Us
           </Button>
