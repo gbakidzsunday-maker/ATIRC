@@ -84,11 +84,11 @@ export const Navigation: React.FC<NavigationProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full px-3 sm:px-6 lg:px-12 pt-[15px] pointer-events-none">
+    <header className="sticky top-0 z-40 w-full px-3 sm:px-6 lg:px-12 pt-2 sm:pt-[15px] pointer-events-none">
       <div
-        className={`pointer-events-auto mx-auto max-w-[1344px] h-[73px] rounded-[12px] border-b border-border-nav px-4 sm:px-6 lg:px-[40px] flex items-center justify-between gap-4 transition-[background-color,box-shadow] duration-200 ${
+        className={`pointer-events-auto mx-auto max-w-[1344px] h-[60px] sm:h-[73px] rounded-[12px] border-b border-border-nav px-3 sm:px-6 lg:px-[40px] flex items-center justify-between gap-2 sm:gap-4 transition-[background-color,box-shadow] duration-200 ${
           isScrolled
-            ? 'bg-white/85 backdrop-blur-md shadow-[0_8px_28px_rgba(19,3,4,0.08)]'
+            ? 'bg-white/90 backdrop-blur-md shadow-[0_8px_28px_rgba(19,3,4,0.08)]'
             : 'bg-white/10 backdrop-blur-md'
         }`}
       >
@@ -101,7 +101,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             }}
             className="shrink-0 flex items-center"
           >
-            <AtircLogo variant="dark" className="w-[136px] h-[37px]" />
+            <AtircLogo variant="dark" className="w-[116px] sm:w-[136px] h-[34px] sm:h-[37px]" />
           </a>
 
           <nav
@@ -175,15 +175,15 @@ export const Navigation: React.FC<NavigationProps> = ({
               aria-label="Search"
               aria-expanded={searchOpen}
               onClick={() => setSearchOpen((v) => !v)}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-[8px] text-nav-link hover:bg-white/60 hover:text-deep-red transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-[8px] text-nav-link hover:bg-white/60 hover:text-deep-red transition-colors cursor-pointer"
             >
-              <Search className="w-[24px] h-[24px]" strokeWidth={1.75} aria-hidden="true" />
+              <Search className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px]" strokeWidth={1.75} aria-hidden="true" />
             </button>
 
             {searchOpen && (
               <form
                 onSubmit={handleSearchSubmit}
-                className="absolute right-0 top-[calc(100%+12px)] w-[280px] bg-white rounded-[10px] border border-border-subtle shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-2 flex items-center gap-2 z-50"
+                className="fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 top-[76px] sm:top-[calc(100%+12px)] sm:w-[280px] bg-white rounded-[10px] border border-border-subtle shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-2 flex items-center gap-2 z-50"
               >
                 <input
                   ref={searchInputRef}
@@ -228,7 +228,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-[8px] text-nav-link hover:bg-white/60 transition-colors cursor-pointer"
+            className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-[8px] text-nav-link hover:bg-white/60 transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -240,7 +240,7 @@ export const Navigation: React.FC<NavigationProps> = ({
       </div>
 
       {mobileMenuOpen && (
-        <div className="pointer-events-auto xl:hidden mx-auto max-w-[1344px] mt-2 rounded-[12px] bg-white border border-border-nav shadow-[0_16px_40px_rgba(0,0,0,0.12)] p-4">
+        <div className="pointer-events-auto xl:hidden mx-auto max-w-[1344px] mt-2 max-h-[calc(100vh-88px)] overflow-y-auto rounded-[12px] bg-white border border-border-nav shadow-[0_16px_40px_rgba(0,0,0,0.12)] p-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <div key={item.label}>

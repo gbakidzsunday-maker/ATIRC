@@ -14,7 +14,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="top"
-      className="relative w-full min-h-[680px] lg:min-h-[762px] -mt-[88px] pt-[176px] lg:pt-[194px] pb-[110px] lg:pb-[130px] overflow-x-clip flex items-start justify-center"
+      className="relative w-full min-h-[540px] sm:min-h-[680px] lg:min-h-[762px] -mt-[68px] sm:-mt-[88px] pt-[124px] sm:pt-[176px] lg:pt-[194px] pb-[96px] sm:pb-[120px] lg:pb-[130px] overflow-x-clip flex items-start justify-center"
     >
       {/* Layer 1: Canvas backdrop image approximation */}
       <div
@@ -53,28 +53,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       />
 
       {/* Centered 772px hero column */}
-      <div className="relative z-10 w-full max-w-[772px] mx-auto px-5 flex flex-col items-center text-center">
-        <EyebrowChip surface="tint" className="mb-7">
+      <div className="relative z-10 w-full max-w-[772px] mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
+        <EyebrowChip surface="tint" className="mb-5 sm:mb-7">
           ROOTED IN AFRICA. BUILT FOR THE WORLD.
         </EyebrowChip>
 
-        <h1 className="font-display font-normal text-[44px] sm:text-[58px] lg:text-[72px] leading-[1.11] lg:leading-[80px] tracking-[-0.042em] lg:tracking-[-3px] text-headline mb-6">
+        <h1 className="font-display font-normal text-[36px] sm:text-[58px] lg:text-[72px] leading-[1.12] lg:leading-[80px] tracking-[-0.03em] lg:tracking-[-3px] text-headline mb-5 sm:mb-6">
           Shaping
           <br />
           <span className="text-headline-muted">Tomorrow</span> Together.
         </h1>
 
-        <p className="max-w-[660px] font-sans font-normal text-[17px] sm:text-[19px] lg:text-[20px] leading-[27px] tracking-[-0.003em] text-charcoal mb-10">
+        <p className="max-w-[660px] font-sans font-normal text-[16px] sm:text-[19px] lg:text-[20px] leading-[25px] sm:leading-[27px] tracking-[-0.003em] text-charcoal mb-8 sm:mb-10">
           <span className="font-semibold text-atirc-red">ATIRC</span> helps people build
           skills, develop ideas and turn research into practical solutions that drive
           progress across Africa.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-6">
-          <Button variant="gradient" size="default" onClick={onExploreWhatWeDo}>
+        <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-6">
+          <Button
+            variant="gradient"
+            size="default"
+            onClick={onExploreWhatWeDo}
+            className="w-full sm:w-auto py-3.5 sm:py-4"
+          >
             Explore What We Do
           </Button>
-          <Button variant="secondary" size="default" onClick={onGetToKnowUs}>
+          <Button
+            variant="secondary"
+            size="default"
+            onClick={onGetToKnowUs}
+            className="w-full sm:w-auto py-3.5 sm:py-4"
+          >
             Get to Know Us
           </Button>
         </div>

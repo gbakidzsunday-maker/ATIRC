@@ -36,7 +36,7 @@ export const TestimonialsSection: React.FC = () => {
     <section
       id="testimonials"
       aria-label="Testimonials"
-      className="relative w-full min-h-[760px] lg:h-[871px] bg-deep-red-950 text-white overflow-hidden flex flex-col justify-between py-20 lg:py-[96px]"
+      className="relative w-full min-h-0 lg:h-[871px] bg-deep-red-950 text-white overflow-hidden flex flex-col justify-between py-16 sm:py-20 lg:py-[96px]"
     >
       {/* Blurred dark photo-style backdrop */}
       <div
@@ -54,19 +54,19 @@ export const TestimonialsSection: React.FC = () => {
       />
 
       {/* Split Header */}
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8">
         <div>
-          <EyebrowChip surface="white" className="mb-6">
+          <EyebrowChip surface="white" className="mb-4 sm:mb-6">
             Testimonial
           </EyebrowChip>
-          <h2 className="font-display font-normal text-[36px] sm:text-[42px] lg:text-[48px] leading-[1.2] lg:leading-[72px] text-white">
+          <h2 className="font-display font-normal text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.2] lg:leading-[72px] text-white">
             Real Experiences.
             <br />
             <span className="italic">Lasting Impact.</span>
           </h2>
         </div>
 
-        <p className="max-w-[460px] font-sans font-normal text-[18px] lg:text-[22px] leading-[30px] lg:leading-[33px] text-white/90">
+        <p className="max-w-[460px] font-sans font-normal text-[16px] sm:text-[18px] lg:text-[22px] leading-[25px] sm:leading-[30px] lg:leading-[33px] text-white/90">
           Hear from the people who have learned, collaborated, researched and grown
           with ATIRC.
         </p>
@@ -74,7 +74,7 @@ export const TestimonialsSection: React.FC = () => {
 
       {/* 3-card Carousel cropped by viewport edges */}
       <div
-        className="relative z-10 w-full mt-14 lg:mt-0 overflow-hidden select-none touch-pan-y"
+        className="relative z-10 w-full mt-10 sm:mt-14 lg:mt-0 overflow-hidden select-none touch-pan-y"
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onKeyDown={(e) => {
@@ -87,7 +87,7 @@ export const TestimonialsSection: React.FC = () => {
         aria-label="Testimonials carousel"
       >
         <div className="flex items-center justify-center gap-6 lg:gap-8 px-4 lg:px-0">
-          {visibleCards.map(({ item, position, index }) => {
+          {visibleCards.map(({ item, position }) => {
             const isCenter = position === 'center';
             return (
               <article
@@ -99,39 +99,39 @@ export const TestimonialsSection: React.FC = () => {
                 className={[
                   'bg-white text-charcoal shrink-0 flex flex-col justify-between transition-[transform,opacity] duration-300',
                   isCenter
-                    ? 'w-full max-w-[610px] min-h-[296px] lg:min-h-[319px] rounded-[10px] p-7 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.35)] opacity-100 z-20'
+                    ? 'w-full max-w-[610px] min-h-[240px] sm:min-h-[296px] lg:min-h-[319px] rounded-[10px] p-5 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.35)] opacity-100 z-20'
                     : 'hidden md:flex w-[440px] lg:w-[512px] min-h-[250px] lg:min-h-[268px] rounded-[8px] p-7 opacity-85 hover:opacity-100 cursor-pointer z-10',
                 ].join(' ')}
               >
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <div className="flex items-center gap-4">
+                <div className="flex items-start justify-between gap-3 sm:gap-4 mb-4 sm:mb-5">
+                  <div className="flex items-center gap-3 sm:gap-4">
                     <div
                       aria-hidden="true"
-                      className="w-[62px] h-[62px] rounded-full bg-atirc-red-100 border border-border-subtle flex items-center justify-center shrink-0"
+                      className="w-[48px] h-[48px] sm:w-[62px] sm:h-[62px] rounded-full bg-atirc-red-100 border border-border-subtle flex items-center justify-center shrink-0"
                     >
-                      <span className="font-poppins font-semibold text-[18px] text-deep-red">
+                      <span className="font-poppins font-semibold text-[15px] sm:text-[18px] text-deep-red">
                         DH
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-poppins font-semibold text-[18px] leading-[26px] text-name-dark">
+                      <h3 className="font-poppins font-semibold text-[16px] sm:text-[18px] leading-[24px] sm:leading-[26px] text-name-dark">
                         {item.name}
                       </h3>
-                      <p className="font-poppins font-medium text-[14px] leading-[20px] text-role-text">
+                      <p className="font-poppins font-medium text-[13px] sm:text-[14px] leading-[18px] sm:leading-[20px] text-role-text">
                         {item.role}
                       </p>
                     </div>
                   </div>
 
-                  <div className="w-[36px] h-[36px] rounded-[8px] bg-atirc-red-100 flex items-center justify-center shrink-0">
-                    <AtircMark className="w-[20px] h-[19px]" color="#F3212B" />
+                  <div className="w-[34px] h-[34px] sm:w-[36px] sm:h-[36px] rounded-[8px] bg-atirc-red-100 flex items-center justify-center shrink-0">
+                    <AtircMark className="w-[18px] h-[18px] sm:w-[20px] sm:h-[19px]" color="#F3212B" />
                   </div>
                 </div>
 
                 <p
                   className={`font-sans font-normal text-charcoal/85 ${
                     isCenter
-                      ? 'text-[16px] leading-[26px]'
+                      ? 'text-[14px] sm:text-[16px] leading-[23px] sm:leading-[26px]'
                       : 'text-[14px] leading-[22px] line-clamp-4'
                   }`}
                 >

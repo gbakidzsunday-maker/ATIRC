@@ -103,6 +103,18 @@
   color: rgba(255, 255, 255, 0.14);
 }
 
+.atirc-footer-img-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 100%);
+}
+
+@media (min-width: 1024px) {
+  .atirc-footer-img-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 @keyframes atirc-marquee {
   0% {
     transform: translate3d(0, 0, 0);

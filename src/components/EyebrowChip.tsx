@@ -23,9 +23,14 @@ export const EyebrowChip: React.FC<EyebrowChipProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center gap-2 px-4 py-2 rounded-[9px] font-sans font-semibold text-[12px] leading-[16px] uppercase tracking-[0.08em] whitespace-nowrap ${bgClass} ${className}`}
+      className={`inline-flex max-w-full items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[9px] font-sans font-semibold text-[10px] sm:text-[12px] leading-[15px] sm:leading-[16px] uppercase tracking-[0.06em] sm:tracking-[0.08em] text-center whitespace-normal sm:whitespace-nowrap ${bgClass} ${className}`}
     >
-      {showMark && <AtircMark className="w-[21px] h-[20px] shrink-0" color="#F3212B" />}
+      {showMark && (
+        <AtircMark
+          className="w-[16px] h-[16px] sm:w-[21px] sm:h-[20px] shrink-0"
+          color="#F3212B"
+        />
+      )}
       <span>{children}</span>
     </span>
   );

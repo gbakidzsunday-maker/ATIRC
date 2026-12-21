@@ -81,7 +81,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
   return (
     <footer id="footer" className="w-full bg-white">
       {/* Full-bleed Newsletter Banner */}
-      <div className="relative w-full min-h-[380px] lg:min-h-[438px] atirc-newsletter-bg px-5 sm:px-10 lg:px-[64px] pt-14 lg:pt-[74px] pb-[78px] lg:pb-[96px] overflow-hidden flex flex-col justify-center items-center text-center">
+      <div className="relative w-full min-h-[360px] lg:min-h-[438px] atirc-newsletter-bg px-4 sm:px-10 lg:px-[64px] pt-12 lg:pt-[74px] pb-[68px] lg:pb-[96px] overflow-hidden flex flex-col justify-center items-center text-center">
         {/* Layered concentric wave pattern */}
         <SeigaihaPattern className="pointer-events-none absolute inset-0 w-full h-full opacity-60" />
 
@@ -97,16 +97,16 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
 
         <div className="relative z-10 w-full max-w-[680px] flex flex-col items-center">
           {/* Compact white eyebrow chip */}
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-[5px] bg-white text-deep-red font-sans font-semibold text-[11px] sm:text-[12px] leading-[16px] uppercase tracking-[0.06em] whitespace-nowrap mb-6 shadow-[0_6px_20px_rgba(19,3,4,0.16)]">
-            <AtircMark className="w-[16px] h-[16px] shrink-0" color="#F3212B" />
+          <span className="inline-flex max-w-full items-center justify-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[5px] bg-white text-deep-red font-sans font-semibold text-[10px] sm:text-[12px] leading-[15px] sm:leading-[16px] uppercase tracking-[0.06em] whitespace-normal sm:whitespace-nowrap text-center mb-5 sm:mb-6 shadow-[0_6px_20px_rgba(19,3,4,0.16)]">
+            <AtircMark className="w-[15px] h-[15px] sm:w-[16px] sm:h-[16px] shrink-0" color="#F3212B" />
             <span>SUBSCRIBE TO OUR NEWSLETTER</span>
           </span>
 
-          <h2 className="font-display font-bold text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.2] lg:leading-[52px] tracking-[-0.015em] text-white mb-2.5">
+          <h2 className="font-display font-bold text-[28px] sm:text-[38px] lg:text-[42px] leading-[1.2] lg:leading-[52px] tracking-[-0.015em] text-white mb-2.5">
             Stay close to what’s next.
           </h2>
 
-          <p className="font-sans font-normal text-[15px] sm:text-[16px] leading-[24px] text-white/90 mb-8">
+          <p className="font-sans font-normal text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-white/90 mb-7 sm:mb-8">
             Ideas, opportunities and news from the ATIRC community.
           </p>
 
@@ -175,23 +175,33 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
       </div>
 
       {/* Separate Rounded Dark Footer Card tucked cleanly into the bottom edge of the Newsletter Banner */}
-      <div className="relative z-10 w-full px-3 sm:px-5 lg:px-[18px] pb-5 -mt-[24px]">
-        <div className="relative mx-auto w-full max-w-[1407px] min-h-[560px] lg:min-h-[650px] bg-[#130304] rounded-[24px] text-white overflow-hidden px-6 sm:px-10 lg:px-[64px] pt-14 lg:pt-[64px] flex flex-col justify-start">
-          {/* User-provided footer background image (includes layered dark curves & giant ATIRC wordmark) */}
+      <div className="relative z-10 w-full px-3 sm:px-5 lg:px-[18px] pb-4 sm:pb-5 -mt-[20px] sm:-mt-[24px]">
+        <div className="relative mx-auto w-full max-w-[1407px] min-h-0 lg:min-h-[650px] bg-[#100102] rounded-[20px] sm:rounded-[24px] text-white overflow-hidden px-5 sm:px-10 lg:px-[64px] pt-10 sm:pt-14 lg:pt-[64px] flex flex-col justify-start">
+          {/* Warm dark maroon upper glow for tall mobile/tablet layouts */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-[70%]"
+            style={{
+              background:
+                'radial-gradient(85% 65% at 50% 0%, rgba(72,12,12,0.58) 0%, rgba(32,5,5,0.28) 52%, rgba(16,1,2,0) 100%)',
+            }}
+          />
+
+          {/* User-provided footer background image: full-width responsive on mobile/tablet, full-cover on desktop */}
           <img
             src="/assets/aistudio/Gemini_Generated_Image_44efc0fe6e11925c_3e31d3ea.jpeg"
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
-            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-bottom"
+            className="pointer-events-none select-none atirc-footer-img-mask absolute inset-x-0 bottom-0 w-full h-auto object-contain object-bottom lg:inset-0 lg:h-full lg:object-cover lg:object-bottom"
           />
 
           {/* Four Columns */}
-          <div className="relative z-10 w-full max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[440px_1fr_1fr_1.15fr] gap-10 lg:gap-10 pb-12 lg:pb-[76px]">
+          <div className="relative z-10 w-full max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-[440px_1fr_1fr_1.15fr] gap-x-6 gap-y-9 sm:gap-10 pb-10 sm:pb-12 lg:pb-[76px]">
             {/* Brand Column */}
-            <div className="flex flex-col items-start">
-              <AtircLogo variant="light" className="h-[34px] mb-6" />
-              <p className="font-noto-serif font-bold text-[28px] lg:text-[32px] leading-[1.28] lg:leading-[42px] text-white mb-4 max-w-[360px]">
+            <div className="col-span-2 lg:col-span-1 flex flex-col items-start">
+              <AtircLogo variant="light" className="h-[32px] sm:h-[34px] mb-5 sm:mb-6" />
+              <p className="font-noto-serif font-bold text-[26px] sm:text-[28px] lg:text-[32px] leading-[1.28] lg:leading-[42px] text-white mb-3.5 sm:mb-4 max-w-[360px]">
                 African ingenuity.
                 <br />
                 Global possibility.
@@ -248,8 +258,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
             </div>
 
             {/* Find us */}
-            <div>
-              <h3 className="font-sans font-semibold text-[13px] sm:text-[14px] leading-[20px] text-white mb-5">
+            <div className="col-span-2 lg:col-span-1">
+              <h3 className="font-sans font-semibold text-[13px] sm:text-[14px] leading-[20px] text-white mb-4 sm:mb-5">
                 Find us
               </h3>
               <ul className="flex flex-col gap-4">
@@ -278,18 +288,18 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Horizontal Divider + Legal Row sitting above the giant ATIRC image wordmark */}
-          <div className="relative z-10 w-full max-w-[1280px] mx-auto pt-7 pb-[160px] sm:pb-[210px] lg:pb-[250px] border-t border-white/25">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+          {/* Horizontal Divider + Legal Row sitting proportionally above the giant ATIRC image wordmark */}
+          <div className="relative z-10 w-full max-w-[1280px] mx-auto pt-6 sm:pt-7 pb-[24%] sm:pb-[22%] lg:pb-[250px] border-t border-white/25">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6">
               <p className="font-sans font-normal text-[12px] sm:text-[13px] leading-[18px] text-white/85">
                 © 2026 ATIRC. All rights reserved.
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <span className="font-sans font-normal text-[12px] sm:text-[13px] leading-[18px] text-white/85">
                   Connect with us
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5 sm:gap-2">
                   {SOCIAL_ICONS.map(({ label, svg }) => (
                     <a
                       key={label}
@@ -298,7 +308,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
                       onClick={(e) => {
                         e.preventDefault();
                       }}
-                      className="w-[26px] h-[26px] rounded-[4px] bg-white hover:bg-atirc-red text-[#130304] hover:text-white flex items-center justify-center transition-colors"
+                      className="w-[34px] h-[34px] sm:w-[26px] sm:h-[26px] rounded-[5px] sm:rounded-[4px] bg-white hover:bg-atirc-red text-[#130304] hover:text-white flex items-center justify-center transition-colors"
                     >
                       {svg}
                     </a>
