@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { AtircLogo, AtircMark } from './AtircLogo';
-import { SeigaihaPattern } from './VisualPatterns';
 import { FOOTER_COLUMNS } from '../data/content';
 
 interface FooterSectionProps {
@@ -79,125 +78,122 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer id="footer" className="w-full bg-white">
-      {/* Full-bleed Newsletter Banner */}
-      <div className="relative w-full min-h-[360px] lg:min-h-[438px] atirc-newsletter-bg px-4 sm:px-10 lg:px-[64px] pt-12 lg:pt-[74px] pb-[68px] lg:pb-[96px] overflow-hidden flex flex-col justify-center items-center text-center">
-        {/* Layered concentric wave pattern */}
-        <SeigaihaPattern className="pointer-events-none absolute inset-0 w-full h-full opacity-60" />
-
-        {/* Subtle directional shading */}
+    <footer id="footer" className="w-full bg-page px-2 sm:px-4 lg:px-6 pt-4 pb-4 sm:pb-6">
+      {/* Dark Rounded Footer Card wrapping both the Newsletter Banner (Frame 177) and Footer Links */}
+      <div className="relative mx-auto w-full max-w-[1407px] bg-[#100102] rounded-[20px] sm:rounded-[28px] text-white overflow-hidden px-4 sm:px-8 lg:px-[64px] pt-5 sm:pt-8 lg:pt-[52px] flex flex-col justify-start">
+        {/* Warm dark maroon upper glow for tall mobile/tablet layouts */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-[72%]"
           style={{
             background:
-              'radial-gradient(58% 82% at 12% 18%, rgba(55,8,10,0.42) 0%, transparent 65%), radial-gradient(55% 75% at 88% 58%, rgba(225,30,38,0.22) 0%, transparent 72%)',
+              'radial-gradient(85% 65% at 50% 0%, rgba(72,12,12,0.58) 0%, rgba(32,5,5,0.28) 52%, rgba(16,1,2,0) 100%)',
           }}
         />
 
-        <div className="relative z-10 w-full max-w-[680px] flex flex-col items-center">
-          {/* Compact white eyebrow chip */}
-          <span className="inline-flex max-w-full items-center justify-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[5px] bg-white text-deep-red font-sans font-semibold text-[10px] sm:text-[12px] leading-[15px] sm:leading-[16px] uppercase tracking-[0.06em] whitespace-normal sm:whitespace-nowrap text-center mb-5 sm:mb-6 shadow-[0_6px_20px_rgba(19,3,4,0.16)]">
-            <AtircMark className="w-[15px] h-[15px] sm:w-[16px] sm:h-[16px] shrink-0" color="#F3212B" />
-            <span>SUBSCRIBE TO OUR NEWSLETTER</span>
-          </span>
+        {/* User-provided footer background image: full-width responsive on mobile/tablet, full-cover on desktop */}
+        <img
+          src="/assets/aistudio/Gemini_Generated_Image_44efc0fe6e11925c_3e31d3ea.jpeg"
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          className="pointer-events-none select-none atirc-footer-img-mask absolute inset-x-0 bottom-0 w-full h-auto object-contain object-bottom lg:inset-0 lg:h-full lg:object-cover lg:object-bottom"
+        />
 
-          <h2 className="font-display font-bold text-[28px] sm:text-[38px] lg:text-[42px] leading-[1.2] lg:leading-[52px] tracking-[-0.015em] text-white mb-2.5">
-            Stay close to what’s next.
-          </h2>
-
-          <p className="font-sans font-normal text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-white/90 mb-7 sm:mb-8">
-            Ideas, opportunities and news from the ATIRC community.
-          </p>
-
-          {/* Separate Email input + Subscribe button */}
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="w-full max-w-[640px] text-left"
-          >
-            <label
-              htmlFor="newsletter-email"
-              className="block font-sans font-semibold text-[13px] leading-[18px] text-white mb-2"
-            >
-              Email address
-            </label>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <input
-                id="newsletter-email"
-                type="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (status !== 'idle') {
-                    setStatus('idle');
-                    setFeedback('');
-                  }
-                }}
-                placeholder="you@example.com"
-                aria-invalid={status === 'error' || undefined}
-                aria-describedby={feedback ? 'newsletter-feedback' : undefined}
-                className={`flex-1 min-w-0 h-[48px] px-4 rounded-[6px] bg-white/15 backdrop-blur-[2px] border text-white placeholder:text-white/90 font-sans text-[14px] sm:text-[15px] transition-colors ${
-                  status === 'error'
-                    ? 'border-white ring-2 ring-white/40'
-                    : 'border-white/55 focus:border-white focus:outline-none focus-visible:outline-none'
-                }`}
-              />
-
-              <button
-                type="submit"
-                disabled={status === 'submitting'}
-                aria-busy={status === 'submitting' || undefined}
-                className="w-full sm:w-[190px] h-[48px] rounded-[6px] bg-[#6d1315] hover:bg-[#580f11] active:bg-[#460b0d] disabled:opacity-70 text-white font-sans font-semibold text-[14px] sm:text-[15px] leading-[22px] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-              >
-                {status === 'submitting' ? 'Subscribing…' : 'Subscribe'}
-              </button>
-            </div>
-
-            <div className="mt-2.5 text-left">
-              {feedback ? (
-                <p
-                  id="newsletter-feedback"
-                  role={status === 'error' ? 'alert' : 'status'}
-                  className="font-sans text-[13px] font-medium text-white"
-                >
-                  {feedback}
-                </p>
-              ) : (
-                <p className="font-sans font-normal text-[12px] leading-[16px] text-white/85">
-                  Unsubscribe whenever you like.
-                </p>
-              )}
-            </div>
-          </form>
-        </div>
-      </div>
-
-      {/* Separate Rounded Dark Footer Card tucked cleanly into the bottom edge of the Newsletter Banner */}
-      <div className="relative z-10 w-full px-3 sm:px-5 lg:px-[18px] pb-4 sm:pb-5 -mt-[20px] sm:-mt-[24px]">
-        <div className="relative mx-auto w-full max-w-[1407px] min-h-0 lg:min-h-[650px] bg-[#100102] rounded-[20px] sm:rounded-[24px] text-white overflow-hidden px-5 sm:px-10 lg:px-[64px] pt-10 sm:pt-14 lg:pt-[64px] flex flex-col justify-start">
-          {/* Warm dark maroon upper glow for tall mobile/tablet layouts */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-[70%]"
-            style={{
-              background:
-                'radial-gradient(85% 65% at 50% 0%, rgba(72,12,12,0.58) 0%, rgba(32,5,5,0.28) 52%, rgba(16,1,2,0) 100%)',
-            }}
-          />
-
-          {/* User-provided footer background image: full-width responsive on mobile/tablet, full-cover on desktop */}
+        {/* Newsletter Banner (Frame 177: 1280×472, radius 24px) */}
+        <div className="relative z-10 w-full max-w-[1280px] mx-auto min-h-[360px] sm:min-h-[410px] lg:min-h-[472px] rounded-[20px] sm:rounded-[24px] border border-white/15 atirc-newsletter-bg px-5 sm:px-10 lg:px-[64px] py-10 sm:py-14 lg:py-[72px] mb-10 sm:mb-14 lg:mb-[64px] overflow-hidden flex flex-col justify-center items-center text-center">
+          {/* User-supplied crimson wave banner background (slight scale clips the exported dark rounded corners) */}
           <img
-            src="/assets/aistudio/Gemini_Generated_Image_44efc0fe6e11925c_3e31d3ea.jpeg"
+            src="/assets/aistudio/image_1dcd9413.png"
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
-            className="pointer-events-none select-none atirc-footer-img-mask absolute inset-x-0 bottom-0 w-full h-auto object-contain object-bottom lg:inset-0 lg:h-full lg:object-cover lg:object-bottom"
+            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-[1.06]"
           />
 
-          {/* Four Columns */}
-          <div className="relative z-10 w-full max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-[440px_1fr_1fr_1.15fr] gap-x-6 gap-y-9 sm:gap-10 pb-10 sm:pb-12 lg:pb-[76px]">
+          <div className="relative z-10 w-full max-w-[680px] flex flex-col items-center">
+            {/* Compact white eyebrow chip */}
+            <span className="inline-flex max-w-full items-center justify-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-[6px] bg-white text-deep-red font-sans font-semibold text-[10px] sm:text-[12px] leading-[15px] sm:leading-[16px] uppercase tracking-[0.06em] whitespace-normal sm:whitespace-nowrap text-center mb-5 sm:mb-6 shadow-[0_6px_20px_rgba(19,3,4,0.16)]">
+              <AtircMark className="w-[15px] h-[15px] sm:w-[16px] sm:h-[16px] shrink-0" color="#F3212B" />
+              <span>SUBSCRIBE TO OUR NEWSLETTER</span>
+            </span>
+
+            <h2 className="font-display font-bold text-[28px] sm:text-[38px] lg:text-[42px] leading-[1.2] lg:leading-[52px] tracking-[-0.015em] text-white mb-2.5">
+              Stay close to what’s next.
+            </h2>
+
+            <p className="font-sans font-normal text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-white/90 mb-7 sm:mb-8">
+              Ideas, opportunities and news from the ATIRC community.
+            </p>
+
+            {/* Unified bordered Email input + Subscribe button container matching Figma */}
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="w-full max-w-[650px] text-left"
+            >
+              <label
+                htmlFor="newsletter-email"
+                className="block font-sans font-semibold text-[13px] leading-[18px] text-white mb-2"
+              >
+                Email address
+              </label>
+
+              <div
+                className={`flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-[10px] bg-white/10 backdrop-blur-[2px] border transition-colors ${
+                  status === 'error'
+                    ? 'border-white ring-2 ring-white/40'
+                    : 'border-white/45 focus-within:border-white'
+                }`}
+              >
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (status !== 'idle') {
+                      setStatus('idle');
+                      setFeedback('');
+                    }
+                  }}
+                  placeholder="you@example.com"
+                  aria-invalid={status === 'error' || undefined}
+                  aria-describedby={feedback ? 'newsletter-feedback' : undefined}
+                  className="flex-1 min-w-0 h-[44px] sm:h-[48px] px-3 sm:px-4 bg-transparent border-0 text-white placeholder:text-white/85 font-sans text-[14px] sm:text-[15px] focus:outline-none focus-visible:outline-none"
+                />
+
+                <button
+                  type="submit"
+                  disabled={status === 'submitting'}
+                  aria-busy={status === 'submitting' || undefined}
+                  className="w-full sm:w-[165px] h-[44px] sm:h-[48px] rounded-[6px] bg-[#6d1315] hover:bg-[#580f11] active:bg-[#460b0d] disabled:opacity-70 text-white font-sans font-semibold text-[14px] sm:text-[15px] leading-[22px] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                >
+                  {status === 'submitting' ? 'Subscribing…' : 'Subscribe'}
+                </button>
+              </div>
+
+              <div className="mt-3 text-center">
+                {feedback ? (
+                  <p
+                    id="newsletter-feedback"
+                    role={status === 'error' ? 'alert' : 'status'}
+                    className="font-sans text-[13px] font-medium text-white"
+                  >
+                    {feedback}
+                  </p>
+                ) : (
+                  <p className="font-sans font-normal text-[12px] leading-[16px] text-white/85">
+                    Unsubscribe whenever you like.
+                  </p>
+                )}
+              </div>
+            </form>
+          </div>
+        </div>
+
+        {/* Four Columns */}
+        <div className="relative z-10 w-full max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-[440px_1fr_1fr_1.15fr] gap-x-6 gap-y-9 sm:gap-10 pb-10 sm:pb-12 lg:pb-[76px]">
             {/* Brand Column */}
             <div className="col-span-2 lg:col-span-1 flex flex-col items-start">
               <AtircLogo variant="light" className="h-[32px] sm:h-[34px] mb-5 sm:mb-6" />
@@ -318,7 +314,6 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
             </div>
           </div>
         </div>
-      </div>
     </footer>
   );
 };
