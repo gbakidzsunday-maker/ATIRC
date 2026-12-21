@@ -81,23 +81,23 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
     <footer id="footer" className="w-full bg-page px-2 sm:px-4 lg:px-6 pt-4 pb-4 sm:pb-6">
       {/* Dark Rounded Footer Card wrapping both the Newsletter Banner (Frame 177) and Footer Links */}
       <div className="relative mx-auto w-full max-w-[1407px] bg-[#100102] rounded-[20px] sm:rounded-[28px] text-white overflow-hidden px-4 sm:px-8 lg:px-[64px] pt-5 sm:pt-8 lg:pt-[52px] flex flex-col justify-start">
-        {/* Warm dark maroon upper glow for tall mobile/tablet layouts */}
+        {/* Warm dark maroon upper glow so the top edge blends seamlessly behind Frame 177 */}
         <div
           aria-hidden="true"
-          className="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-[72%]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[65%]"
           style={{
             background:
-              'radial-gradient(85% 65% at 50% 0%, rgba(72,12,12,0.58) 0%, rgba(32,5,5,0.28) 52%, rgba(16,1,2,0) 100%)',
+              'radial-gradient(85% 65% at 50% 0%, rgba(72,12,12,0.52) 0%, rgba(32,5,5,0.22) 52%, rgba(16,1,2,0) 100%)',
           }}
         />
 
-        {/* User-provided footer background image: full-width responsive on mobile/tablet, full-cover on desktop */}
+        {/* User-provided footer background image: pinned to full card width at bottom with native aspect ratio so A-T-I-R-C never crops or zooms */}
         <img
           src="/assets/aistudio/Gemini_Generated_Image_44efc0fe6e11925c_3e31d3ea.jpeg"
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="pointer-events-none select-none atirc-footer-img-mask absolute inset-x-0 bottom-0 w-full h-auto object-contain object-bottom lg:inset-0 lg:h-full lg:object-cover lg:object-bottom"
+          className="pointer-events-none select-none atirc-footer-img-mask absolute inset-x-0 bottom-0 w-full h-auto object-contain object-bottom"
         />
 
         {/* Newsletter Banner (Frame 177: 1280×472, radius 24px) */}
@@ -284,8 +284,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Horizontal Divider + Legal Row sitting proportionally above the giant ATIRC image wordmark */}
-          <div className="relative z-10 w-full max-w-[1280px] mx-auto pt-6 sm:pt-7 pb-[24%] sm:pb-[22%] lg:pb-[250px] border-t border-white/25">
+          {/* Horizontal Divider + Legal Row sitting proportionally across the upper edge of the giant ATIRC wordmark */}
+          <div className="relative z-10 w-full max-w-[1280px] mx-auto pt-6 sm:pt-7 pb-[23%] sm:pb-[20%] lg:pb-[16.5%] border-t border-white/25">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6">
               <p className="font-sans font-normal text-[12px] sm:text-[13px] leading-[18px] text-white/85">
                 © 2026 ATIRC. All rights reserved.
