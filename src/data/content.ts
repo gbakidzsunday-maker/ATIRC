@@ -72,7 +72,7 @@ export const PATHWAY_CARDS: PathwayItem[] = [
   {
     id: 'incubation',
     tabLabel: 'Incubation',
-    label: '03. INCUBATION',
+    label: '02. Incubation',
     heading: 'Turn ideas into reality.',
     body: 'We support innovators and entrepreneurs with guidance, resources and opportunities to develop their ideas into viable solutions and businesses.',
     buttonLabel: 'Discover Incubation',
@@ -81,7 +81,7 @@ export const PATHWAY_CARDS: PathwayItem[] = [
   {
     id: 'research',
     tabLabel: 'Research',
-    label: '02. Research',
+    label: '03. Research',
     heading: 'Discover knowledge. Create solutions.',
     body: 'We conduct research that explores real challenges, generates new knowledge and supports practical solutions.',
     buttonLabel: 'Explore Our Research',

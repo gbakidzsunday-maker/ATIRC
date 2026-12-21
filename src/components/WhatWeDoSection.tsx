@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button } from './Button';
 import { EyebrowChip } from './EyebrowChip';
-import { BauhausLines, MediaFramePattern } from './VisualPatterns';
+import { Abstract205Vector, MediaFramePattern, PathwayPetalVector } from './VisualPatterns';
 import {
   PATHWAY_CARDS,
   PATHWAY_TABS,
@@ -72,22 +72,24 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
       <div className="w-full max-w-[1282px] mx-auto flex flex-col gap-8 sm:gap-12 lg:gap-[80px]">
         {PATHWAY_CARDS.map((card) => {
           const isTextLeft = card.textSide === 'left';
+          const isAbstractPinwheel =
+            card.id === 'incubation' || card.id === 'consulting';
           return (
             <article
               key={card.id}
               id={`pathway-${card.id}`}
-              className="relative w-full min-h-0 lg:min-h-[589px] rounded-[24px] lg:rounded-[32px] atirc-pathway-bg border border-white/70 overflow-hidden px-5 py-9 sm:px-10 sm:py-12 lg:px-[76px] lg:py-[72px] flex items-center"
+              className={`relative w-full min-h-0 lg:min-h-[589px] rounded-[24px] lg:rounded-[32px] border border-white/70 overflow-hidden px-5 py-9 sm:px-10 sm:py-12 lg:px-[76px] lg:py-[72px] flex items-center ${
+                isAbstractPinwheel
+                  ? isTextLeft
+                    ? 'bg-[linear-gradient(270deg,#f7f7f7_0%,#fcfcfc_45%,#ffffff_100%)]'
+                    : 'bg-[linear-gradient(90deg,#f7f7f7_0%,#fcfcfc_45%,#ffffff_100%)]'
+                  : 'atirc-pathway-bg'
+              }`}
             >
-              {/* Faint Bauhaus graphic tilted ~5 deg */}
-              <BauhausLines
-                className="pointer-events-none absolute -right-16 -top-10 w-[760px] h-[540px] opacity-30 rotate-[5deg]"
-                stroke="#E58B91"
-              />
-
-              <div className="relative z-10 w-full flex flex-col lg:flex-row items-center justify-between gap-9 sm:gap-12 lg:gap-16">
+              <div className="relative w-full flex flex-col lg:flex-row items-center justify-between gap-9 sm:gap-12 lg:gap-16">
                 {/* Text Column */}
                 <div
-                  className={`w-full lg:w-[533px] shrink-0 ${
+                  className={`relative z-10 w-full lg:w-[533px] shrink-0 ${
                     isTextLeft ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
@@ -110,25 +112,41 @@ export const WhatWeDoSection: React.FC<WhatWeDoSectionProps> = ({
                   </Button>
                 </div>
 
-                {/* Tilted stacked-print photo frame */}
+                {/* Tilted stacked-print photo frame matching Figma node 101-38 */}
                 <div
-                  className={`w-full max-w-[290px] sm:max-w-[380px] lg:max-w-[438px] aspect-[438/423] relative flex items-center justify-center shrink-0 ${
-                    isTextLeft ? 'lg:order-2' : 'lg:order-1'
+                  className={`w-full max-w-[270px] sm:max-w-[360px] lg:max-w-[420px] aspect-[438/423] relative z-0 flex items-center justify-center shrink-0 my-4 lg:my-0 ${
+                    isTextLeft ? 'lg:order-2 lg:mr-8' : 'lg:order-1 lg:ml-8'
                   }`}
                 >
-                  {/* Offset darker plate at 20% opacity */}
+                  {/* Background geometric vector matched per card from Figma */}
+                  {isAbstractPinwheel ? (
+                    <Abstract205Vector
+                      idSuffix={card.id}
+                      className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] sm:w-[580px] sm:h-[580px] lg:w-[686px] lg:h-[686px] opacity-30 rotate-[5.35deg] -z-10 ${
+                        isTextLeft ? 'lg:left-[58.3%]' : 'lg:left-[41.7%]'
+                      }`}
+                    />
+                  ) : (
+                    <PathwayPetalVector
+                      idSuffix={card.id}
+                      className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[418px] sm:w-[540px] sm:h-[537px] lg:w-[686.16px] lg:h-[682.51px] opacity-20 rotate-[5.35deg] -z-10"
+                    />
+                  )}
+                  {/* Translucent outer framed plate extending on all 4 sides */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-[18px] bg-deep-red-950/20 translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3"
+                    className={`absolute -inset-4 sm:-inset-5 rounded-[24px] ${
+                      isAbstractPinwheel ? 'bg-[#7f7f84]/20' : 'bg-[#6e5658]/20'
+                    }`}
                     style={{
-                      transform: 'rotate(-1.8deg) skewX(0.6deg)',
+                      transform: 'rotate(2.2deg)',
                     }}
                   />
                   {/* Primary tilted print */}
                   <div
-                    className="relative w-full h-full rounded-[18px] overflow-hidden border border-white/60 shadow-[0_18px_40px_rgba(19,3,4,0.16)]"
+                    className="relative w-full h-full rounded-[18px] overflow-hidden shadow-[0_18px_40px_rgba(19,3,4,0.14)]"
                     style={{
-                      transform: 'rotate(2.8deg) skewX(-0.9deg)',
+                      transform: 'rotate(2.2deg)',
                     }}
                   >
                     <MediaFramePattern tone={PATHWAY_TONES[card.id]} />

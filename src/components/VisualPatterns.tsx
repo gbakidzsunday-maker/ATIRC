@@ -149,6 +149,90 @@ export const FooterRibbons: React.FC<{ className?: string }> = ({
   </svg>
 );
 
+export const PathwayPetalVector: React.FC<{
+  className?: string;
+  idSuffix?: string;
+}> = ({ className = '', idSuffix = 'default' }) => {
+  const gradId = `atirc-petal-grad-${idSuffix}`;
+  return (
+    <svg
+      viewBox="0 0 686.16 682.51"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id={gradId}
+          x1="0"
+          y1="0"
+          x2="686.16"
+          y2="682.51"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#801719" />
+          <stop offset="50%" stopColor="#C82028" />
+          <stop offset="100%" stopColor="#F3212B" />
+        </linearGradient>
+      </defs>
+      {/* Exact Bauhaus 9 vector from Figma node 101-38: 686.16×682.51 square with 4 tangent circular notches (r≈171.54×170.63) */}
+      <path
+        d="M0 0 H171.54 A171.54 170.6275 0 0 1 343.08 170.6275 A171.54 170.6275 0 0 1 514.62 0 H686.16 V170.6275 A171.54 170.6275 0 0 1 514.62 341.255 A171.54 170.6275 0 0 1 686.16 511.8825 V682.51 H514.62 A171.54 170.6275 0 0 1 343.08 511.8825 A171.54 170.6275 0 0 1 171.54 682.51 H0 V511.8825 A171.54 170.6275 0 0 1 171.54 341.255 A171.54 170.6275 0 0 1 0 170.6275 Z"
+        fill={`url(#${gradId})`}
+      />
+    </svg>
+  );
+};
+
+export const Abstract205Vector: React.FC<{
+  className?: string;
+  idSuffix?: string;
+}> = ({ className = '', idSuffix = 'default' }) => {
+  const gradId = `atirc-abs205-grad-${idSuffix}`;
+  return (
+    <svg
+      viewBox="0 0 986.02 986.02"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        {/* Subtle flat-edge to outer-arc light-grey gradient matching image_e822a841.png */}
+        <linearGradient
+          id={gradId}
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="25%"
+        >
+          <stop offset="0%" stopColor="#BDBDBD" stopOpacity="1" />
+          <stop offset="55%" stopColor="#D2D2D2" stopOpacity="0.88" />
+          <stop offset="100%" stopColor="#E4E4E4" stopOpacity="0.65" />
+        </linearGradient>
+      </defs>
+      {/* Exact Abstract 205 pinwheel: 4 quadrants × 2 tangent D-semicircles (r = 246.505) */}
+      <g>
+        {[0, 90, 180, 270].map((angle) => (
+          <g key={angle} transform={`rotate(${angle} 493.01 493.01)`}>
+            {/* Inner right-facing D semicircle */}
+            <path
+              d="M493.01 0 A246.505 246.505 0 0 1 493.01 493.01 Z"
+              fill={`url(#${gradId})`}
+            />
+            {/* Outer right-facing D semicircle (tangent at midpoint) */}
+            <path
+              d="M739.515 0 A246.505 246.505 0 0 1 739.515 493.01 Z"
+              fill={`url(#${gradId})`}
+            />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+};
+
 export const MediaFramePattern: React.FC<{
   tone?: 'grey' | 'rose' | 'crimson' | 'dark' | 'warm' | 'slate';
   className?: string;
