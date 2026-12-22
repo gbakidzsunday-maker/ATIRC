@@ -152,7 +152,7 @@ interface TeamMember {
 }
 
 interface SocialIconDef {
-  id: 'linkedin' | 'twitter' | 'instagram';
+  id: 'linkedin' | 'x' | 'instagram';
   label: string;
   render: (variant: 'overlay' | 'badge') => React.ReactNode;
 }
@@ -173,15 +173,15 @@ const SOCIAL_ICONS: SocialIconDef[] = [
       ),
   },
   {
-    id: 'twitter',
-    label: 'Twitter',
+    id: 'x',
+    label: 'X',
     render: (variant) => (
       <svg
         viewBox="0 0 24 24"
-        className={variant === 'badge' ? 'w-[15px] h-[15px] sm:w-[16px] sm:h-[16px] fill-current' : 'w-[17px] h-[17px] fill-current'}
+        className={variant === 'badge' ? 'w-[14px] h-[14px] sm:w-[15px] sm:h-[15px] fill-current' : 'w-[16px] h-[16px] fill-current'}
         aria-hidden="true"
       >
-        <path d="M21.5 6.6C20.8 6.9 20.05 7.12 19.26 7.22C20.07 6.73 20.69 5.96 20.98 5.05C20.22 5.5 19.38 5.82 18.49 6C17.77 5.23 16.75 4.75 15.62 4.75C13.45 4.75 11.69 6.51 11.69 8.68C11.69 8.99 11.72 9.29 11.79 9.58C8.52 9.42 5.63 7.85 3.69 5.47C3.35 6.05 3.16 6.73 3.16 7.45C3.16 8.81 3.85 10.02 4.91 10.72C4.27 10.7 3.66 10.52 3.13 10.23V10.28C3.13 12.18 4.49 13.77 6.29 14.13C5.96 14.22 5.61 14.27 5.25 14.27C5 14.27 4.75 14.25 4.51 14.2C5.01 15.76 6.46 16.9 8.18 16.93C6.84 17.98 5.14 18.61 3.3 18.61C2.98 18.61 2.67 18.59 2.36 18.55C4.1 19.67 6.17 20.32 8.39 20.32C15.61 20.32 19.56 14.34 19.56 9.15C19.56 8.98 19.56 8.81 19.55 8.64C20.32 8.09 20.98 7.39 21.5 6.6Z" />
+        <path d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z" />
       </svg>
     ),
   },

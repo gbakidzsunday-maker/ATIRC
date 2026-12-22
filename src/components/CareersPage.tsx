@@ -816,38 +816,38 @@ export const CareersPage: React.FC<CareersPageProps> = ({
   if (view === 'detail') {
     return (
       <div className="w-full bg-white text-charcoal">
-        {/* Breadcrumb bar */}
-        <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-6 md:px-10 pt-5 pb-4">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-sans text-[12.5px] sm:text-[13px]">
-            <button
-              type="button"
-              onClick={() => onNavigate('#home')}
-              className="text-[#92959c] hover:text-deep-red transition-colors cursor-pointer"
-            >
-              Home
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#c0c3c9]" />
-            <button
-              type="button"
-              onClick={() => onViewChange('list')}
-              className="text-[#92959c] hover:text-deep-red transition-colors cursor-pointer"
-            >
-              Career
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-[#c0c3c9]" />
-            <span className="text-[#141416] font-medium">Job Details</span>
-          </nav>
-        </div>
-
-        {/* Subtle Seigaiha wave header band */}
-        <section className="relative w-full overflow-hidden border-y border-[#f0ecea] bg-[#faf7f5] py-12 sm:py-16">
+        {/* Subtle Seigaiha wave header band spanning behind navbar, breadcrumb, and title */}
+        <section className="relative w-full -mt-[68px] sm:-mt-[88px] min-h-[400px] sm:min-h-[440px] lg:min-h-[490px] pt-[96px] sm:pt-[118px] lg:pt-[124px] pb-12 sm:pb-16 lg:pb-[76px] flex flex-col justify-between overflow-hidden border-b border-[#f0ecea] bg-[#fefafa]">
           <img
-            src="/assets/aistudio/image_1dcd9413.png"
+            src="/assets/aistudio/image_4f4ae0b3.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center grayscale opacity-[0.06]"
+            className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center"
           />
-          <div className="relative z-10 max-w-[780px] mx-auto px-4 text-center">
+
+          <div className="relative z-10 w-full max-w-[1220px] mx-auto px-4 sm:px-6 md:px-10 mb-8 sm:mb-10">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-sans text-[12.5px] sm:text-[13px]">
+              <button
+                type="button"
+                onClick={() => onNavigate('#home')}
+                className="text-[#92959c] hover:text-deep-red transition-colors cursor-pointer"
+              >
+                Home
+              </button>
+              <ChevronRight className="w-3.5 h-3.5 text-[#c0c3c9]" />
+              <button
+                type="button"
+                onClick={() => onViewChange('list')}
+                className="text-[#92959c] hover:text-deep-red transition-colors cursor-pointer"
+              >
+                Career
+              </button>
+              <ChevronRight className="w-3.5 h-3.5 text-[#c0c3c9]" />
+              <span className="text-[#141416] font-medium">Job Details</span>
+            </nav>
+          </div>
+
+          <div className="relative z-10 max-w-[780px] mx-auto px-4 text-center my-auto">
             <img
               src="/assets/careers/role-thumb.png"
               alt="ATIRC team"
@@ -958,14 +958,14 @@ export const CareersPage: React.FC<CareersPageProps> = ({
                 </a>
 
                 <a
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${selectedJob.title} at ATIRC`)}`}
+                  href={`https://x.com/intent/tweet?text=${encodeURIComponent(`${selectedJob.title} at ATIRC`)}`}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Share on Twitter"
-                  className="w-10 h-10 rounded-full bg-[#1da1f2] hover:opacity-90 text-white flex items-center justify-center transition-opacity"
+                  aria-label="Share on X"
+                  className="w-10 h-10 rounded-full bg-[#000000] hover:opacity-85 text-white flex items-center justify-center transition-opacity"
                 >
-                  <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-current" aria-hidden="true">
-                    <path d="M21.5 6.6C20.8 6.9 20.05 7.12 19.26 7.22C20.07 6.73 20.69 5.96 20.98 5.05C20.22 5.5 19.38 5.82 18.49 6C17.77 5.23 16.75 4.75 15.62 4.75C13.45 4.75 11.69 6.51 11.69 8.68C11.69 8.99 11.72 9.29 11.79 9.58C8.52 9.42 5.63 7.85 3.69 5.47C3.35 6.05 3.16 6.73 3.16 7.45C3.16 8.81 3.85 10.02 4.91 10.72C4.27 10.7 3.66 10.52 3.13 10.23V10.28C3.13 12.18 4.49 13.77 6.29 14.13C5.96 14.22 5.61 14.27 5.25 14.27C5 14.27 4.75 14.25 4.51 14.2C5.01 15.76 6.46 16.9 8.18 16.93C6.84 17.98 5.14 18.61 3.3 18.61C2.98 18.61 2.67 18.59 2.36 18.55C4.1 19.67 6.17 20.32 8.39 20.32C15.61 20.32 19.56 14.34 19.56 9.15C19.56 8.98 19.56 8.81 19.55 8.64C20.32 8.09 20.98 7.39 21.5 6.6Z" />
+                  <svg viewBox="0 0 24 24" className="w-[16px] h-[16px] fill-current" aria-hidden="true">
+                    <path d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z" />
                   </svg>
                 </a>
 
@@ -1000,22 +1000,16 @@ export const CareersPage: React.FC<CareersPageProps> = ({
   return (
     <div className="w-full bg-white text-charcoal">
       {/* Hero Banner with pillars photo + Seigaiha overlay + dark maroon fade */}
-      <section className="relative w-full -mt-[68px] sm:-mt-[88px] pt-[128px] sm:pt-[162px] lg:pt-[182px] pb-16 sm:pb-20 lg:pb-[92px] overflow-hidden bg-[#1e0f10]">
+      <section className="relative w-full -mt-[68px] sm:-mt-[88px] min-h-[440px] sm:min-h-[470px] lg:min-h-[490px] pt-[128px] sm:pt-[156px] lg:pt-[168px] pb-16 sm:pb-20 lg:pb-[84px] flex items-center justify-center overflow-hidden bg-[#130304]">
         <img
-          src="/assets/careers/hero-bg.png"
+          src="/assets/aistudio/image_9e2336c8.png"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(242,220,206,0.16)_0%,rgba(218,194,180,0.22)_24%,rgba(128,104,98,0.44)_50%,rgba(62,40,39,0.78)_78%,rgba(30,15,16,0.96)_100%)]"
-        />
-        <img
-          src="/assets/aistudio/image_1dcd9413.png"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center grayscale opacity-[0.42] mix-blend-overlay scale-[1.08]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(19,3,4,0)_0%,#130304_100%)]"
         />
 
         <div className="relative z-10 max-w-[820px] mx-auto px-4 sm:px-6 text-center text-white">
