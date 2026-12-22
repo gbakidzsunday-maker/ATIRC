@@ -634,9 +634,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         id="careers"
         className="w-full bg-white"
       >
-        <div className="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-[41%_59%]">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-[43.4%_56.6%]">
           {/* Left pedestal graphic */}
-          <div className="relative bg-[#eed8c9] aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[420px] overflow-hidden">
+          <div className="relative bg-[#eccdb9] aspect-[1248/1220] lg:aspect-auto lg:min-h-[440px] xl:min-h-[560px] 2xl:min-h-[610px] overflow-hidden">
             <img
               src="/assets/about/careers-pillars.png"
               alt="Stepping pillars representing career growth at ATIRC"
@@ -645,7 +645,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Right Seigaiha red wave CTA panel */}
-          <div className="relative overflow-hidden bg-[#a51c22] px-6 py-12 sm:px-12 sm:py-16 lg:px-14 lg:py-[72px] flex flex-col justify-center items-start text-white">
+          <div className="relative overflow-hidden bg-[#a2282c] border-t-[8px] lg:border-t-0 lg:border-l-[10px] xl:border-l-[11px] border-[#390f01] px-6 py-12 sm:px-12 sm:py-16 lg:px-[52px] xl:px-[68px] lg:py-[72px] flex flex-col justify-center items-start text-white">
             <img
               src="/assets/aistudio/image_1dcd9413.png"
               alt=""
@@ -654,18 +654,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-[1.06]"
             />
 
-            <div className="relative z-10 max-w-[520px]">
-              <EyebrowChip surface="white" className="mb-5 sm:mb-6 rounded-[6px]">
+            <div className="relative z-10 w-full max-w-[660px]">
+              <EyebrowChip
+                surface="white"
+                className="mb-6 sm:mb-8 rounded-[6px] px-4 sm:px-5 py-2 sm:py-2.5 shadow-[0_6px_18px_rgba(19,3,4,0.14)]"
+              >
                 CAREERS AT ATIRC
               </EyebrowChip>
 
-              <h2 className="font-display font-bold text-[30px] sm:text-[40px] lg:text-[46px] leading-[1.16] text-white mb-4">
+              <h2 className="font-display font-bold text-[30px] sm:text-[42px] lg:text-[48px] xl:text-[56px] leading-[1.12] tracking-[-0.015em] text-white mb-4 sm:mb-5">
                 Build Your Career.
                 <br />
                 Make an Impact.
               </h2>
 
-              <p className="font-sans font-normal text-[14.5px] sm:text-[16px] leading-[23px] sm:leading-[25px] text-white/90 mb-7 sm:mb-8">
+              <p className="font-sans font-normal text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.55] text-white/92 mb-8 sm:mb-10 max-w-[620px]">
                 Explore opportunities to grow your skills, contribute your ideas and be
                 part of work that drives innovation and development.
               </p>
@@ -673,7 +676,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => onNavigate('#footer')}
-                className="inline-flex items-center justify-center rounded-[6px] bg-[#3c0709] hover:bg-[#2a0405] active:bg-[#1a0203] px-6 py-3.5 font-sans font-semibold text-[14px] text-white shadow-[0_8px_22px_rgba(19,3,4,0.22)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center rounded-[8px] bg-[#400b0c] hover:bg-[#2d0708] active:bg-[#1e0405] px-7 sm:px-8 py-3.5 sm:py-4 font-sans font-semibold text-[15px] sm:text-[16px] leading-[22px] text-white shadow-[0_8px_22px_rgba(19,3,4,0.22)] transition-colors cursor-pointer"
               >
                 Explore Career Opportunities
               </button>
