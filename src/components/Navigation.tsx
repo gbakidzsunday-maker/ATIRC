@@ -112,7 +112,13 @@ export const Navigation: React.FC<NavigationProps> = ({
           >
             {NAV_ITEMS.map((item) =>
               item.hasDropdown ? (
-                <div key={item.label} ref={dropdownRef} className="relative">
+                <div
+                  key={item.label}
+                  ref={dropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setDropdownOpen(true)}
+                  onMouseLeave={() => setDropdownOpen(false)}
+                >
                   <button
                     type="button"
                     aria-expanded={dropdownOpen}
@@ -131,25 +137,27 @@ export const Navigation: React.FC<NavigationProps> = ({
                   </button>
 
                   {dropdownOpen && (
-                    <div
-                      role="menu"
-                      className="absolute left-0 top-[calc(100%+10px)] w-[220px] rounded-[12px] bg-white border border-border-nav shadow-[0_12px_32px_rgba(0,0,0,0.1)] p-2 z-50"
-                    >
-                      {item.dropdownItems?.map((sub) => (
-                        <button
-                          key={sub.label}
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            const id = sub.href.replace('#pathway-', '') as PathwayId;
-                            setDropdownOpen(false);
-                            onSelectPathway(id);
-                          }}
-                          className="w-full text-left px-3 py-2.5 rounded-[8px] font-sans font-medium text-[14px] text-nav-link hover:bg-atirc-red-100 hover:text-deep-red transition-colors cursor-pointer"
-                        >
-                          {sub.label}
-                        </button>
-                      ))}
+                    <div className="absolute left-0 top-full pt-3 z-50">
+                      <div
+                        role="menu"
+                        className="w-[236px] rounded-[10px] bg-white border border-border-nav shadow-[0_14px_38px_rgba(19,3,4,0.12)] overflow-hidden divide-y divide-[#eceef0]"
+                      >
+                        {item.dropdownItems?.map((sub) => (
+                          <button
+                            key={sub.label}
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              const id = sub.href.replace('#pathway-', '') as PathwayId;
+                              setDropdownOpen(false);
+                              onSelectPathway(id);
+                            }}
+                            className="w-full text-left px-5 py-4 font-sans font-medium text-[15.5px] leading-[22px] text-nav-link hover:bg-atirc-red-100 hover:text-deep-red transition-colors cursor-pointer"
+                          >
+                            {sub.label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>

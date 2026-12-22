@@ -13,9 +13,9 @@ export const NAV_ITEMS: NavItem[] = [
     hasDropdown: true,
     dropdownItems: [
       { label: 'Learning', href: '#pathway-learning' },
-      { label: 'Incubation', href: '#pathway-incubation' },
       { label: 'Research', href: '#pathway-research' },
-      { label: 'Consulting', href: '#pathway-consulting' },
+      { label: 'Incubation', href: '#pathway-incubation' },
+      { label: 'Consultancy', href: '#pathway-consulting' },
     ],
   },
   { label: 'Resources', href: '#faq' },
