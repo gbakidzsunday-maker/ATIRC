@@ -16,15 +16,19 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { FaqSection } from './components/FaqSection';
 import { FooterSection } from './components/FooterSection';
 import { AboutPage } from './components/AboutPage';
+import { CareersPage, CareersView } from './components/CareersPage';
 import { AuthModal, AuthModalMode } from './components/AuthModal';
 import { NewsCardItem, PathwayId } from './data/content';
 
-type PageRoute = 'home' | 'about';
+type PageRoute = 'home' | 'about' | 'careers';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(() =>
-    window.location.hash === '#about' ? 'about' : 'home'
-  );
+  const [currentPage, setCurrentPage] = useState<PageRoute>(() => {
+    if (window.location.hash === '#about') return 'about';
+    if (window.location.hash === '#careers') return 'careers';
+    return 'home';
+  });
+  const [careersView, setCareersView] = useState<CareersView>('list');
   const [activeTab, setActiveTab] = useState<PathwayId>('learning');
   const [authModalMode, setAuthModalMode] = useState<AuthModalMode | null>(null);
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
@@ -66,15 +70,12 @@ export default function App() {
       return;
     }
 
-    // Careers section lives on the About page
+    // Dedicated Careers page
     if (href === '#careers') {
-      if (currentPage === 'about') {
-        scrollToNow('#careers');
-      } else {
-        setCurrentPage('about');
-        window.history.replaceState(null, '', '#about');
-        setPendingScroll('#careers');
-      }
+      setCurrentPage('careers');
+      setCareersView('list');
+      window.history.replaceState(null, '', '#careers');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -97,20 +98,32 @@ export default function App() {
     navigate('#latest-updates');
   };
 
+  const isStandaloneApplyForm = currentPage === 'careers' && careersView === 'apply';
+
   return (
     <div className="min-h-screen w-full bg-page text-charcoal overflow-x-clip">
-      <AnnouncementBar onExplore={() => navigate('#latest-updates')} />
+      {!isStandaloneApplyForm && (
+        <>
+          <AnnouncementBar onExplore={() => navigate('#latest-updates')} />
 
-      <Navigation
-        activePage={currentPage}
-        onSelectPathway={handleSelectPathway}
-        onNavigate={navigate}
-        onOpenAuth={(mode) => setAuthModalMode(mode)}
-      />
+          <Navigation
+            activePage={currentPage}
+            onSelectPathway={handleSelectPathway}
+            onNavigate={navigate}
+            onOpenAuth={(mode) => setAuthModalMode(mode)}
+          />
+        </>
+      )}
 
       <main className="w-full">
         {currentPage === 'about' ? (
           <AboutPage onNavigate={navigate} />
+        ) : currentPage === 'careers' ? (
+          <CareersPage
+            view={careersView}
+            onViewChange={setCareersView}
+            onNavigate={navigate}
+          />
         ) : (
           <>
             <HeroSection

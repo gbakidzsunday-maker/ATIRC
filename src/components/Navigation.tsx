@@ -5,7 +5,7 @@ import { Button } from './Button';
 import { NAV_ITEMS, PathwayId } from '../data/content';
 
 interface NavigationProps {
-  activePage?: 'home' | 'about';
+  activePage?: 'home' | 'about' | 'careers';
   onSelectPathway: (id: PathwayId) => void;
   onNavigate: (href: string) => void;
   onOpenAuth: (mode: 'login' | 'signup') => void;
@@ -88,10 +88,10 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full px-3 sm:px-6 lg:px-12 pt-2 sm:pt-[15px] pointer-events-none">
       <div
-        className={`relative pointer-events-auto mx-auto max-w-[1344px] h-[60px] sm:h-[73px] rounded-[12px] border px-3 sm:px-6 lg:px-[40px] flex items-center justify-between gap-2 sm:gap-4 transition-[background-color,box-shadow,border-color] duration-200 ${
+        className={`relative pointer-events-auto mx-auto max-w-[1344px] h-[60px] sm:h-[73px] rounded-[12px] border px-3 sm:px-6 lg:px-[40px] flex items-center justify-between gap-2 sm:gap-4 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-200 ${
           isScrolled
-            ? 'bg-white/98 border-border-nav backdrop-blur-md shadow-[0_8px_28px_rgba(19,3,4,0.08)]'
-            : 'bg-white/96 border-border-nav/70 backdrop-blur-md shadow-[0_4px_20px_rgba(19,3,4,0.04)]'
+            ? 'bg-white/72 border-white/70 backdrop-blur-xl shadow-[0_8px_28px_rgba(19,3,4,0.08)]'
+            : 'bg-white/55 border-white/60 backdrop-blur-lg shadow-[0_4px_20px_rgba(19,3,4,0.05)]'
         }`}
       >
         <div className="flex items-center gap-4 xl:gap-6 min-w-0">
@@ -167,10 +167,17 @@ export const Navigation: React.FC<NavigationProps> = ({
                   href={item.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleLinkClick(item.label === 'About' ? '#about' : item.href);
+                    handleLinkClick(
+                      item.label === 'About'
+                        ? '#about'
+                        : item.label === 'Careers'
+                          ? '#careers'
+                          : item.href
+                    );
                   }}
                   className={`px-[10px] py-[8px] font-sans font-medium text-[14px] leading-[20px] tracking-[-0.3px] transition-colors whitespace-nowrap shrink-0 rounded-[6px] ${
-                    item.label === 'About' && activePage === 'about'
+                    (item.label === 'About' && activePage === 'about') ||
+                    (item.label === 'Careers' && activePage === 'careers')
                       ? 'bg-atirc-red-100 text-deep-red'
                       : 'text-nav-link hover:text-deep-red'
                   }`}
@@ -262,10 +269,17 @@ export const Navigation: React.FC<NavigationProps> = ({
                   href={item.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleLinkClick(item.label === 'About' ? '#about' : item.href);
+                    handleLinkClick(
+                      item.label === 'About'
+                        ? '#about'
+                        : item.label === 'Careers'
+                          ? '#careers'
+                          : item.href
+                    );
                   }}
                   className={`block px-3 py-2.5 rounded-[8px] font-sans font-medium text-[15px] transition-colors ${
-                    item.label === 'About' && activePage === 'about'
+                    (item.label === 'About' && activePage === 'about') ||
+                    (item.label === 'Careers' && activePage === 'careers')
                       ? 'bg-atirc-red-100 text-deep-red'
                       : 'text-nav-link hover:bg-atirc-red-100 hover:text-deep-red'
                   }`}

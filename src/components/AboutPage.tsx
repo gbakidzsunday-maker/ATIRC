@@ -957,7 +957,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
               <button
                 type="button"
-                onClick={() => onNavigate('#footer')}
+                onClick={() => onNavigate('#careers')}
                 className="inline-flex items-center justify-center rounded-[8px] bg-[#400b0c] hover:bg-[#2d0708] active:bg-[#1e0405] px-7 sm:px-8 py-3.5 sm:py-4 font-sans font-semibold text-[15px] sm:text-[16px] leading-[22px] text-white shadow-[0_8px_22px_rgba(19,3,4,0.22)] transition-colors cursor-pointer"
               >
                 Explore Career Opportunities
