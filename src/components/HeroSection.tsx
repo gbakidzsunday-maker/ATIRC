@@ -14,36 +14,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="top"
-      className="relative w-full min-h-[540px] sm:min-h-[680px] lg:min-h-[762px] -mt-[68px] sm:-mt-[88px] pt-[124px] sm:pt-[176px] lg:pt-[194px] pb-[96px] sm:pb-[120px] lg:pb-[132px] bg-[#faf2f3] overflow-hidden flex items-start justify-center"
+      className="relative w-full min-h-[540px] sm:min-h-[680px] lg:min-h-[762px] -mt-[68px] sm:-mt-[88px] pt-[124px] sm:pt-[176px] lg:pt-[194px] pb-[96px] sm:pb-[120px] lg:pb-[132px] bg-white overflow-hidden flex items-start justify-center"
     >
-      {/* Layer 1: Subtle ambient warm-blush wash around the top outer edges */}
-      <div
+      {/* Uploaded Frame 135 dotted-grid & warm ambient glow background */}
+      <img
+        src="/assets/aistudio/Frame_135_bb4f8f7f.png"
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(75% 55% at 50% 0%, rgba(254,233,234,0.55) 0%, rgba(250,242,243,0.4) 55%, rgba(249,240,242,1) 100%)',
-        }}
-      />
-
-      {/* Layer 2: Crisp luminous near-white inset panel matching Figma */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[12px] left-2.5 right-2.5 sm:top-[16px] sm:left-4 sm:right-4 lg:left-8 lg:right-8 mx-auto max-w-[1376px] h-[calc(100%-24px)] sm:h-[calc(100%-32px)] max-h-[660px] rounded-[20px] sm:rounded-[24px] border border-white/80"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(255,253,253,0.92) 0%, rgba(255,255,255,0.98) 32%, rgba(255,254,254,0.96) 72%, rgba(250,241,243,0.88) 100%)',
-        }}
-      />
-
-      {/* Layer 3: Gentle bottom fade merging seamlessly into #F9F0F2 behind the top of PhotoStrip */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] sm:h-[150px] lg:h-[180px]"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(249,240,242,0) 0%, rgba(249,240,242,0.72) 58%, rgba(249,240,242,1) 100%)',
-        }}
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-top"
       />
 
       {/* Centered 772px hero column */}
