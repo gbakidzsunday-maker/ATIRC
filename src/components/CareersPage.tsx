@@ -228,20 +228,20 @@ export const CareersPage: React.FC<CareersPageProps> = ({
       <div className="min-h-screen w-full bg-white text-charcoal">
         <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14 pt-6 sm:pt-8 pb-16 sm:pb-24">
           {/* Top standalone logo bar */}
-          <div className="flex items-center justify-between gap-4 mb-10 sm:mb-12">
+          <div className="flex items-center justify-between gap-3 mb-8 sm:mb-12">
             <button
               type="button"
               onClick={() => onViewChange('list')}
-              className="inline-flex items-center cursor-pointer"
+              className="inline-flex items-center cursor-pointer shrink-0"
               aria-label="Back to ATIRC Careers"
             >
-              <AtircLogo variant="dark" className="w-[108px] sm:w-[122px] h-[30px] sm:h-[34px]" />
+              <AtircLogo variant="dark" className="w-[104px] sm:w-[122px] h-[28px] sm:h-[34px]" />
             </button>
 
             <button
               type="button"
               onClick={() => onViewChange('list')}
-              className="inline-flex items-center gap-1.5 font-sans font-medium text-[13px] sm:text-[14px] text-muted-text hover:text-deep-red transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-sans font-medium text-[13px] sm:text-[14px] text-muted-text hover:text-deep-red transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Careers</span>
@@ -285,7 +285,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
                           }`}
                         />
                         <span
-                          className={`block font-sans text-[11.5px] sm:text-[12.5px] truncate transition-colors ${
+                          className={`block font-sans text-[10.5px] sm:text-[12.5px] leading-[1.3] break-words sm:truncate transition-colors ${
                             isCompleted
                               ? 'text-[#f3212b] font-medium'
                               : isCurrent
@@ -685,7 +685,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
                 {/* Form footer actions */}
                 <div className="pt-4 border-t border-[#f0f1f3]">
                   {applyStep === 2 ? (
-                    <div className="flex items-center justify-between gap-4">
+                    <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                       <button
                         type="button"
                         onClick={() => {
@@ -701,7 +701,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
 
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center rounded-[6px] bg-[#f3212b] hover:bg-[#d81922] px-12 sm:px-16 py-3 font-sans font-semibold text-[14px] text-white transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center rounded-[6px] bg-[#f3212b] hover:bg-[#d81922] px-10 sm:px-16 py-3 font-sans font-semibold text-[14px] text-white transition-colors cursor-pointer"
                       >
                         Next
                       </button>
@@ -719,23 +719,23 @@ export const CareersPage: React.FC<CareersPageProps> = ({
             </div>
 
             {/* Right editorial portrait panel matching Frames 2–4 */}
-            <aside className="relative rounded-[16px] overflow-hidden bg-[#1d0304] aspect-[4/5] sm:aspect-[5/5] lg:aspect-auto lg:min-h-[680px] xl:min-h-[720px] shadow-[0_18px_48px_rgba(19,3,4,0.12)]">
+            <aside className="relative rounded-[16px] overflow-hidden bg-[#1d0304] min-h-[430px] sm:min-h-[500px] lg:min-h-[680px] xl:min-h-[720px] shadow-[0_18px_48px_rgba(19,3,4,0.12)]">
               <img
                 src="/assets/careers/apply-portrait.png"
                 alt="Woman working on a laptop in a bright office"
-                className="absolute inset-0 w-full h-[80%] object-cover object-[50%_20%]"
+                className="absolute inset-0 w-full h-[76%] sm:h-[80%] object-cover object-[50%_20%]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(29,3,4,0)_34%,rgba(29,3,4,0.45)_54%,rgba(29,3,4,0.92)_73%,#1d0304_82%,#1d0304_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(29,3,4,0)_30%,rgba(29,3,4,0.48)_52%,rgba(29,3,4,0.92)_71%,#1d0304_80%,#1d0304_100%)]"
               />
-              <div className="absolute inset-x-0 bottom-0 p-7 sm:p-10 text-white z-10">
-                <h2 className="font-display font-bold text-[28px] sm:text-[34px] xl:text-[38px] leading-[1.15] tracking-[-0.015em] text-white mb-3">
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 text-white z-10">
+                <h2 className="font-display font-bold text-[24px] sm:text-[34px] xl:text-[38px] leading-[1.16] tracking-[-0.015em] text-white mb-2.5 sm:mb-3">
                   Start Your Career Journey
                   <br />
                   With Us
                 </h2>
-                <p className="font-sans font-normal text-[13.5px] sm:text-[14.5px] leading-[1.58] text-white/85 max-w-[460px]">
+                <p className="font-sans font-normal text-[13px] sm:text-[14.5px] leading-[1.58] text-white/85 max-w-[460px]">
                   Looking to gain practical experience and develop your professional skills?
                   Apply for an internship at ATIRC and get the opportunity to learn, collaborate
                   and contribute to meaningful projects.
@@ -817,7 +817,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
     return (
       <div className="w-full bg-white text-charcoal">
         {/* Subtle Seigaiha wave header band spanning behind navbar, breadcrumb, and title */}
-        <section className="relative w-full -mt-[68px] sm:-mt-[88px] min-h-[400px] sm:min-h-[440px] lg:min-h-[490px] pt-[96px] sm:pt-[118px] lg:pt-[124px] pb-12 sm:pb-16 lg:pb-[76px] flex flex-col justify-between overflow-hidden border-b border-[#f0ecea] bg-[#fefafa]">
+        <section className="relative w-full -mt-[68px] sm:-mt-[88px] min-h-[380px] sm:min-h-[440px] lg:min-h-[490px] pt-[88px] sm:pt-[118px] lg:pt-[124px] pb-10 sm:pb-16 lg:pb-[76px] flex flex-col justify-between overflow-hidden border-b border-[#f0ecea] bg-[#fefafa]">
           <img
             src="/assets/aistudio/image_4f4ae0b3.png"
             alt=""
@@ -1026,7 +1026,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
             opportunities to learn, contribute and be part of the ATIRC team.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-[340px] sm:max-w-none mx-auto">
             <button
               type="button"
               onClick={() => {
@@ -1145,7 +1145,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
         {/* Pagination */}
         <nav
           aria-label="Job listings pagination"
-          className="mt-9 sm:mt-11 flex items-center gap-1.5 sm:gap-2"
+          className="mt-9 sm:mt-11 flex flex-wrap items-center gap-1.5 sm:gap-2"
         >
           <button
             type="button"

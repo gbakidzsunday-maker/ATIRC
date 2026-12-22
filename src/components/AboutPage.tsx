@@ -872,8 +872,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Dots + Arrows */}
-        <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-6 md:px-10 mt-8 sm:mt-10 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+        <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-6 md:px-10 mt-8 sm:mt-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
             {members.map((m, idx) => (
               <button
                 key={m.id}
