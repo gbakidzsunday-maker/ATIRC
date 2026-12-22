@@ -308,10 +308,10 @@ export const Navigation: React.FC<NavigationProps> = ({
             ))}
           </nav>
 
-          <div className="mt-4 pt-4 border-t border-border-nav flex sm:hidden items-center gap-3">
+          <div className="mt-4 pt-4 border-t border-border-nav flex flex-col min-[360px]:flex-row sm:hidden items-stretch min-[360px]:items-center gap-2.5 min-[360px]:gap-3">
             <Button
               variant="secondary"
-              className="flex-1 py-3"
+              className="flex-1 px-4 py-3 text-[15px]"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenAuth('login');
@@ -321,7 +321,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             </Button>
             <Button
               variant="flat"
-              className="flex-1 py-3"
+              className="flex-1 px-4 py-3 text-[15px]"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenAuth('signup');

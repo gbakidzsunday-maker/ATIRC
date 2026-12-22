@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Eye, EyeOff, X } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, X } from 'lucide-react';
 import { AtircLogo } from './AtircLogo';
 
 export type AuthModalMode = 'login' | 'signup' | 'forgot';
@@ -8,10 +8,12 @@ interface AuthModalProps {
   isOpen: boolean;
   initialMode?: AuthModalMode;
   onClose: () => void;
+  onForgotPassword?: () => void;
+  onSignUp?: () => void;
 }
 
 const GoogleMark: React.FC = () => (
-  <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] shrink-0" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px] shrink-0" aria-hidden="true">
     <path
       fill="#4285F4"
       d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83Z"
@@ -35,6 +37,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   initialMode = 'login',
   onClose,
+  onForgotPassword,
+  onSignUp,
 }) => {
   const [mode, setMode] = useState<AuthModalMode>(initialMode);
   const [name, setName] = useState('');
@@ -42,16 +46,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
+  const [errorToast, setErrorToast] = useState('');
+  const [passwordError, setPasswordError] = useState(false);
   const [notice, setNotice] = useState('');
 
   const emailInputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (isOpen) {
+      lastFocusedRef.current = document.activeElement as HTMLElement | null;
       setMode(initialMode);
-      setError('');
+      setErrorToast('');
+      setPasswordError(false);
       setNotice('');
       setShowPassword(false);
     }
@@ -68,7 +76,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }, 60);
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     document.addEventListener('keydown', onKeyDown);
@@ -76,6 +103,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       window.clearTimeout(timer);
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', onKeyDown);
+      lastFocusedRef.current?.focus();
     };
   }, [isOpen, onClose]);
 
@@ -83,30 +111,44 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const switchMode = (nextMode: AuthModalMode) => {
     setMode(nextMode);
-    setError('');
+    setErrorToast('');
+    setPasswordError(false);
     setNotice('');
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setErrorToast('');
+    setPasswordError(false);
     setNotice('');
 
     const trimmedEmail = email.trim();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (mode === 'signup' && !name.trim()) {
-      setError('Please enter your full name.');
+      setErrorToast('Please enter your full name to create your account.');
       return;
     }
 
     if (!trimmedEmail || !emailPattern.test(trimmedEmail)) {
-      setError('Please enter a valid email address.');
+      if (mode === 'login') {
+        setPasswordError(true);
+        setErrorToast(
+          'Sorry, we don’t seem to recognize your email or password. Kindly try again or reset your password.'
+        );
+      } else {
+        setErrorToast('Please enter a valid email address.');
+      }
       return;
     }
 
     if (mode !== 'forgot' && password.length < 6) {
-      setError('Password must be at least 6 characters.');
+      setPasswordError(true);
+      setErrorToast(
+        mode === 'login'
+          ? 'Sorry, we don’t seem to recognize your email or password. Kindly try again or reset your password.'
+          : 'Password must be at least 6 characters.'
+      );
       return;
     }
 
@@ -120,7 +162,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   const handleGoogleClick = () => {
-    setError('');
+    setErrorToast('');
+    setPasswordError(false);
     setNotice('Google sign-in will be available once account authentication is enabled.');
   };
 
@@ -147,7 +190,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1a090b]/40 backdrop-blur-[10px]"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 sm:p-6 md:py-12 backdrop-blur-[8px]"
+      style={{
+        background:
+          'linear-gradient(0deg, rgba(28, 1, 1, 0.4), rgba(28, 1, 1, 0.4)), linear-gradient(0deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4))',
+      }}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -157,50 +204,85 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
-        className="relative w-full max-w-[440px] md:max-w-[840px] lg:max-w-[900px] max-h-[calc(100dvh-32px)] overflow-y-auto md:overflow-hidden rounded-[16px] bg-white shadow-[0_24px_72px_rgba(19,3,4,0.3)] grid grid-cols-1 md:grid-cols-[46%_54%]"
+        className="relative w-full max-w-[440px] md:max-w-[920px] lg:max-w-[1161px]"
       >
-        {/* Left: Crisp full-height portrait panel */}
-        <div className="hidden md:block relative bg-[#2d1414] md:min-h-[560px] lg:min-h-[600px]">
-          <img
-            src="/assets/login-portrait.png"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-top"
-          />
-        </div>
-
-        {/* Right: Clean white login form */}
-        <div className="relative bg-white px-6 py-8 sm:px-10 sm:py-10 md:px-11 lg:px-12 flex flex-col justify-center">
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close modal"
-            className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 inline-flex items-center justify-center w-10 h-10 rounded-[8px] text-[#667085] hover:text-charcoal hover:bg-[#f2f4f7] transition-colors cursor-pointer"
+        {/* Top-right Error Notification Toast overlapping modal corner */}
+        {errorToast && (
+          <div
+            role="alert"
+            aria-live="assertive"
+            className="fixed top-4 left-4 right-4 mx-auto md:mx-0 md:left-auto md:absolute md:-top-[26px] md:-right-3 lg:-right-[32px] xl:-right-[40px] 2xl:-right-[76px] z-[60] w-auto md:w-[440px] lg:w-[458px] max-w-[458px] rounded-[6px] bg-[#fff6f7] px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_10px_28px_rgba(19,3,4,0.14)] flex items-center gap-3.5"
           >
-            <X className="w-[20px] h-[20px]" strokeWidth={1.75} aria-hidden="true" />
-          </button>
+            <AlertCircle
+              className="w-[26px] h-[26px] sm:w-[28px] sm:h-[28px] text-[#e02424] shrink-0"
+              strokeWidth={1.9}
+              aria-hidden="true"
+            />
+            <p className="font-sans font-normal text-[13.5px] sm:text-[14px] leading-[20px] tracking-[-0.005em] text-[#101828] flex-1">
+              {errorToast}
+            </p>
+            <button
+              type="button"
+              onClick={() => setErrorToast('')}
+              aria-label="Dismiss notification"
+              className="text-[#98a2b3] hover:text-[#101828] cursor-pointer shrink-0 p-0.5 self-start transition-colors"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
 
-          <div className="w-full max-w-[360px] mx-auto">
+        <div className="relative w-full max-h-[calc(100dvh-32px)] overflow-y-auto md:overflow-hidden rounded-[20px] bg-white shadow-[1px_6px_32px_rgba(0,0,0,0.06)] grid grid-cols-1 md:grid-cols-[42.5%_57.5%]">
+          {/* Left: Crisp full-height portrait panel with documented #200808 bottom gradient */}
+          <div className="hidden md:block relative bg-[#200808] md:min-h-[600px] lg:min-h-[720px]">
+            <img
+              src="/assets/login-portrait.png"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-top"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(32, 8, 8, 0) 47%, #200808 100%)',
+              }}
+            />
+          </div>
+
+          {/* Right: Clean white sign-in form */}
+          <div className="relative bg-white px-6 py-9 sm:px-10 sm:py-12 md:px-12 lg:px-[108px] flex flex-col justify-center">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close modal"
+              className="absolute top-4 right-4 sm:top-8 sm:right-10 inline-flex items-center justify-center w-9 h-9 rounded-[8px] text-[#667085] hover:text-[#101828] hover:bg-[#f2f4f7] transition-colors cursor-pointer"
+            >
+              <X className="w-[24px] h-[24px] sm:w-[28px] sm:h-[28px]" strokeWidth={1.6} aria-hidden="true" />
+            </button>
+
+          <div className="w-full max-w-[452px] mx-auto">
             {/* Brand Header */}
-            <div className="flex flex-col items-center text-center mb-6 sm:mb-7">
-              <AtircLogo variant="dark" className="h-[26px] sm:h-[28px] mb-5" />
+            <div className="flex flex-col items-center text-center mb-8 sm:mb-[44px]">
+              <AtircLogo variant="dark" className="w-[118px] h-[32px] mb-5 sm:mb-6" />
               <h2
                 id="auth-modal-title"
-                className="font-sans font-semibold text-[22px] sm:text-[24px] leading-[30px] sm:leading-[32px] tracking-[-0.015em] text-[#101828]"
+                className="font-sans font-semibold text-[24px] sm:text-[30px] leading-[32px] sm:leading-[38px] tracking-[-0.015em] text-[#101828]"
               >
                 {heading}
               </h2>
-              <p className="mt-1.5 font-sans font-normal text-[13px] sm:text-[14px] leading-[20px] text-[#667085]">
+              <p className="mt-2.5 sm:mt-3 font-sans font-normal text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-[#667085]">
                 {subtitle}
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
               {mode === 'signup' && (
                 <div>
                   <label
                     htmlFor="auth-name"
-                    className="block font-sans font-medium text-[13px] leading-[18px] text-[#344054] mb-1.5"
+                    className="block font-sans font-medium text-[14px] leading-[20px] text-[#344054] mb-1.5"
                   >
                     Full name
                   </label>
@@ -211,10 +293,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
-                      if (error) setError('');
+                      if (errorToast) setErrorToast('');
                     }}
                     placeholder="Enter your name"
-                    className="w-full h-[44px] px-3.5 rounded-[8px] bg-white border border-[#d0d5dd] text-[14px] text-[#101828] placeholder:text-[#98a2b3] shadow-[0_1px_2px_rgba(16,24,40,0.04)] focus:outline-none focus:border-[#d91f26] focus:ring-2 focus:ring-[#fee9ea] transition-colors"
+                    className="w-full h-[50px] sm:h-[52px] px-3.5 rounded-[8px] bg-white border border-[#d0d5dd] text-[15px] sm:text-[16px] leading-[24px] text-[#101828] placeholder:text-[#667085] shadow-[0_1px_2px_rgba(16,24,40,0.05)] focus:outline-none focus:border-[#cf1c25] focus:ring-2 focus:ring-[#fee9ea] transition-colors"
                   />
                 </div>
               )}
@@ -222,7 +304,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <div>
                 <label
                   htmlFor="auth-email"
-                  className="block font-sans font-medium text-[13px] leading-[18px] text-[#344054] mb-1.5"
+                  className="block font-sans font-medium text-[14px] leading-[20px] text-[#344054] mb-1.5"
                 >
                   Email
                 </label>
@@ -234,10 +316,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
-                    if (error) setError('');
+                    if (errorToast) setErrorToast('');
                   }}
                   placeholder="Enter your email"
-                  className="w-full h-[44px] px-3.5 rounded-[8px] bg-white border border-[#d0d5dd] text-[14px] text-[#101828] placeholder:text-[#98a2b3] shadow-[0_1px_2px_rgba(16,24,40,0.04)] focus:outline-none focus:border-[#d91f26] focus:ring-2 focus:ring-[#fee9ea] transition-colors"
+                  className="w-full h-[50px] sm:h-[52px] px-3.5 rounded-[8px] bg-white border border-[#d0d5dd] text-[15px] sm:text-[16px] leading-[24px] text-[#101828] placeholder:text-[#667085] shadow-[0_1px_2px_rgba(16,24,40,0.05)] focus:outline-none focus:border-[#cf1c25] focus:ring-2 focus:ring-[#fee9ea] transition-colors"
                 />
               </div>
 
@@ -245,7 +327,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div>
                   <label
                     htmlFor="auth-password"
-                    className="block font-sans font-medium text-[13px] leading-[18px] text-[#344054] mb-1.5"
+                    className="block font-sans font-medium text-[14px] leading-[20px] text-[#344054] mb-1.5"
                   >
                     Password
                   </label>
@@ -254,19 +336,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       id="auth-password"
                       type={showPassword ? 'text' : 'password'}
                       autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                      aria-invalid={passwordError || undefined}
                       value={password}
                       onChange={(e) => {
                         setPassword(e.target.value);
-                        if (error) setError('');
+                        if (passwordError) setPasswordError(false);
+                        if (errorToast) setErrorToast('');
                       }}
                       placeholder="••••••••"
-                      className="w-full h-[44px] pl-3.5 pr-10 rounded-[8px] bg-white border border-[#d0d5dd] text-[14px] text-[#101828] placeholder:text-[#98a2b3] shadow-[0_1px_2px_rgba(16,24,40,0.04)] focus:outline-none focus:border-[#d91f26] focus:ring-2 focus:ring-[#fee9ea] transition-colors"
+                      className={`w-full h-[50px] sm:h-[52px] pl-3.5 ${
+                        passwordError ? 'pr-16' : 'pr-10'
+                      } rounded-[8px] bg-white border text-[15px] sm:text-[16px] leading-[24px] text-[#101828] placeholder:text-[#667085] shadow-[0_1px_2px_rgba(16,24,40,0.05)] focus:outline-none focus:ring-2 transition-colors ${
+                        passwordError
+                          ? 'border-[#fda29b] focus:border-[#fda29b] focus:ring-[#fee4e2]'
+                          : 'border-[#d0d5dd] focus:border-[#cf1c25] focus:ring-[#fee9ea]'
+                      }`}
                     />
+                    {passwordError && (
+                      <AlertCircle
+                        className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-[16px] h-[16px] text-[#d92d20]"
+                        aria-hidden="true"
+                      />
+                    )}
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#667085] hover:text-charcoal cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#667085] hover:text-[#101828] cursor-pointer"
                     >
                       {showPassword ? (
                         <EyeOff className="w-[17px] h-[17px]" aria-hidden="true" />
@@ -279,33 +375,30 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               )}
 
               {mode === 'login' && (
-                <div className="flex items-center justify-between gap-3 pt-0.5">
-                  <label className="inline-flex items-center gap-2 font-sans font-medium text-[13px] text-[#344054] cursor-pointer select-none">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
+                  <label className="inline-flex items-center gap-2 font-sans font-medium text-[14px] leading-[20px] text-[#344054] cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={remember}
                       onChange={(e) => setRemember(e.target.checked)}
-                      className="w-[15px] h-[15px] rounded-[4px] border border-[#d0d5dd] accent-[#d91f26] cursor-pointer"
+                      className="w-[16px] h-[16px] rounded-[4px] border border-[#d0d5dd] accent-[#cf1c25] cursor-pointer"
                     />
                     <span>Remember for 30 days</span>
                   </label>
                   <button
                     type="button"
-                    onClick={() => switchMode('forgot')}
-                    className="font-sans font-semibold text-[13px] text-[#d91f26] hover:text-[#801719] transition-colors cursor-pointer whitespace-nowrap"
+                    onClick={() => {
+                      if (onForgotPassword) {
+                        onForgotPassword();
+                      } else {
+                        switchMode('forgot');
+                      }
+                    }}
+                    className="font-sans font-semibold text-[14px] leading-[20px] text-[#c64141] hover:text-[#801719] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Forgot password
                   </button>
                 </div>
-              )}
-
-              {error && (
-                <p
-                  role="alert"
-                  className="font-sans text-[13px] leading-[18px] text-[#b42318] bg-[#fef3f2] border border-[#fecdca] rounded-[8px] px-3 py-2"
-                >
-                  {error}
-                </p>
               )}
 
               {notice && (
@@ -319,7 +412,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <button
                 type="submit"
-                className="mt-1 w-full h-[44px] rounded-[8px] bg-[#d91f26] hover:bg-[#b9191f] active:bg-[#9c151a] text-white font-sans font-semibold text-[14px] leading-[20px] shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-colors cursor-pointer"
+                className="mt-1 w-full h-[52px] sm:h-[56px] rounded-[8px] bg-[#cf1c25] hover:bg-[#b5171f] active:bg-[#9c151a] border border-[#d95656] text-white font-sans font-semibold text-[15px] sm:text-[16px] leading-[24px] shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-colors cursor-pointer"
               >
                 {primaryLabel}
               </button>
@@ -328,7 +421,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={handleGoogleClick}
-                  className="w-full h-[44px] rounded-[8px] bg-white hover:bg-[#f9fafb] active:bg-[#f2f4f7] border border-[#d0d5dd] text-[#344054] font-sans font-semibold text-[14px] leading-[20px] shadow-[0_1px_2px_rgba(16,24,40,0.05)] flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+                  className="w-full h-[52px] sm:h-[56px] rounded-[8px] bg-white hover:bg-[#f9fafb] active:bg-[#f2f4f7] border border-[#d0d5dd] text-[#344054] font-sans font-semibold text-[15px] sm:text-[16px] leading-[24px] shadow-[0_1px_2px_rgba(16,24,40,0.05)] flex items-center justify-center gap-3 transition-colors cursor-pointer"
                 >
                   <GoogleMark />
                   <span>{mode === 'signup' ? 'Sign up with Google' : 'Sign in with Google'}</span>
@@ -337,14 +430,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </form>
 
             {/* Footer mode switcher */}
-            <p className="mt-6 sm:mt-7 text-center font-sans text-[13px] leading-[18px] text-[#667085]">
+            <p className="mt-7 sm:mt-8 text-center font-sans text-[14px] leading-[20px] text-[#667085]">
               {mode === 'login' && (
                 <>
                   Don’t have an account?{' '}
                   <button
                     type="button"
-                    onClick={() => switchMode('signup')}
-                    className="font-semibold text-[#d91f26] hover:text-[#801719] cursor-pointer"
+                    onClick={() => {
+                      if (onSignUp) {
+                        onSignUp();
+                      } else {
+                        switchMode('signup');
+                      }
+                    }}
+                    className="font-semibold text-[#c64141] hover:text-[#801719] cursor-pointer"
                   >
                     Sign up
                   </button>
@@ -356,7 +455,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     type="button"
                     onClick={() => switchMode('login')}
-                    className="font-semibold text-[#d91f26] hover:text-[#801719] cursor-pointer"
+                    className="font-semibold text-[#c64141] hover:text-[#801719] cursor-pointer"
                   >
                     Log in
                   </button>
@@ -368,7 +467,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <button
                     type="button"
                     onClick={() => switchMode('login')}
-                    className="font-semibold text-[#d91f26] hover:text-[#801719] cursor-pointer"
+                    className="font-semibold text-[#c64141] hover:text-[#801719] cursor-pointer"
                   >
                     Back to log in
                   </button>
@@ -376,6 +475,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               )}
             </p>
           </div>
+        </div>
         </div>
       </div>
     </div>
