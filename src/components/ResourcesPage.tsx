@@ -647,29 +647,30 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
         {filteredResources.length > 0 && (
           <nav
             aria-label="Resources pagination"
-            className="mt-12 sm:mt-14 pt-5 border-t border-[#eaecf0] flex items-center justify-between gap-4"
+            className="mt-12 sm:mt-14 pt-5 border-t border-[#eaecf0] flex items-center justify-between gap-2 sm:gap-4"
           >
             <button
               type="button"
+              aria-label="Previous page"
               disabled={safePage === 1}
               onClick={() => {
                 setCurrentPage((p) => Math.max(1, p - 1));
                 document.getElementById('all-resources-section')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#344054] hover:text-[#101828] disabled:text-[#667085] disabled:cursor-not-allowed cursor-pointer transition-colors"
+              className="inline-flex items-center justify-center sm:justify-start gap-2 w-9 h-9 sm:w-auto sm:h-auto rounded-[8px] font-sans text-[14px] font-medium text-[#344054] hover:text-[#101828] hover:bg-[#f9fafb] sm:hover:bg-transparent disabled:text-[#667085] disabled:cursor-not-allowed cursor-pointer transition-colors shrink-0"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Previous</span>
+              <span className="hidden sm:inline">Previous</span>
             </button>
 
-            <div className="flex flex-wrap items-center justify-center gap-0.5 sm:gap-1">
+            <div className="flex flex-wrap items-center justify-center gap-0.5 sm:gap-1 min-w-0">
               {paginationTokens.map((token, idx) => {
                 if (token === '...') {
                   return (
                     <span
                       key={`ellipsis-${idx}`}
                       aria-hidden="true"
-                      className="inline-flex items-center justify-center w-8 h-9 sm:w-10 sm:h-10 font-sans text-[14px] font-medium text-[#101828] select-none"
+                      className="inline-flex items-center justify-center w-6 h-8 sm:w-10 sm:h-10 font-sans text-[13px] sm:text-[14px] font-medium text-[#101828] select-none"
                     >
                       ...
                     </span>
@@ -687,7 +688,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
                         .getElementById('all-resources-section')
                         ?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-[8px] font-sans text-[14px] font-medium tabular-nums transition-colors cursor-pointer ${
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-[8px] font-sans text-[13px] sm:text-[14px] font-medium tabular-nums transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[#fff1f1] text-[#b42318]'
                         : 'text-[#101828] hover:bg-[#f9fafb]'
@@ -701,14 +702,15 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
 
             <button
               type="button"
+              aria-label="Next page"
               disabled={safePage === totalPages}
               onClick={() => {
                 setCurrentPage((p) => Math.min(totalPages, p + 1));
                 document.getElementById('all-resources-section')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#344054] hover:text-[#101828] disabled:text-[#667085] disabled:cursor-not-allowed cursor-pointer transition-colors"
+              className="inline-flex items-center justify-center sm:justify-end gap-2 w-9 h-9 sm:w-auto sm:h-auto rounded-[8px] font-sans text-[14px] font-medium text-[#344054] hover:text-[#101828] hover:bg-[#f9fafb] sm:hover:bg-transparent disabled:text-[#667085] disabled:cursor-not-allowed cursor-pointer transition-colors shrink-0"
             >
-              <span>Next</span>
+              <span className="hidden sm:inline">Next</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </nav>

@@ -10,6 +10,7 @@ interface NavigationProps {
   activePage?:
     | 'home'
     | 'about'
+    | 'research'
     | 'resources'
     | 'track-application'
     | 'careers'
@@ -155,6 +156,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   const isNavItemActive = (label: string) =>
     (label === 'About' && activePage === 'about') ||
+    (label === 'What We Do' && activePage === 'research') ||
     (label === 'Resources' && activePage === 'resources') ||
     (label === 'Careers' && activePage === 'careers') ||
     (label === 'Gallery' && activePage === 'gallery') ||
@@ -238,7 +240,11 @@ export const Navigation: React.FC<NavigationProps> = ({
                     aria-expanded={dropdownOpen}
                     aria-haspopup="menu"
                     onClick={() => setDropdownOpen((v) => !v)}
-                    className="inline-flex items-center gap-1 px-[10px] py-[8px] font-sans font-medium text-[14px] leading-[20px] tracking-[-0.3px] text-nav-link hover:text-deep-red transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-[6px]"
+                    className={`inline-flex items-center gap-1 px-[10px] py-[8px] font-sans font-medium text-[14px] leading-[20px] tracking-[-0.3px] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-[6px] ${
+                      isNavItemActive(item.label)
+                        ? 'bg-atirc-red-100 text-deep-red'
+                        : 'text-nav-link hover:text-deep-red'
+                    }`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
@@ -670,9 +676,16 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <button
                   type="button"
                   onClick={() => handleLinkClick('#track-application')}
-                  className="col-span-2 px-3 py-2.5 rounded-[8px] border border-[#d0d5dd] font-sans text-[14px] font-medium text-[#344054] hover:bg-[#f9fafb] cursor-pointer"
+                  className="px-3 py-2.5 rounded-[8px] border border-[#d0d5dd] font-sans text-[13.5px] font-medium text-[#344054] hover:bg-[#f9fafb] cursor-pointer"
                 >
                   Track Application
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('#change-password')}
+                  className="px-3 py-2.5 rounded-[8px] border border-[#d0d5dd] font-sans text-[13.5px] font-medium text-[#344054] hover:bg-[#f9fafb] cursor-pointer"
+                >
+                  Change Password
                 </button>
                 <button
                   type="button"
@@ -680,7 +693,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                     setMobileMenuOpen(false);
                     onOpenProfile?.();
                   }}
-                  className="px-3 py-2.5 rounded-[8px] border border-[#d0d5dd] font-sans text-[14px] font-medium text-[#344054] cursor-pointer"
+                  className="px-3 py-2.5 rounded-[8px] border border-[#d0d5dd] font-sans text-[13.5px] font-medium text-[#344054] cursor-pointer"
                 >
                   View profile
                 </button>

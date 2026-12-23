@@ -24,6 +24,7 @@ import { GalleryPage } from './components/GalleryPage';
 import { NewsPage } from './components/NewsPage';
 import { ContactPage } from './components/ContactPage';
 import { ResourcesPage } from './components/ResourcesPage';
+import { ResearchPage } from './components/ResearchPage';
 import { TrackApplicationPage } from './components/TrackApplicationPage';
 import { ProfileModal } from './components/ProfileModal';
 import { NewsCardItem, PathwayId } from './data/content';
@@ -32,6 +33,7 @@ import { AppNotification, INITIAL_NOTIFICATIONS } from './data/resources';
 type PageRoute =
   | 'home'
   | 'about'
+  | 'research'
   | 'resources'
   | 'track-application'
   | 'careers'
@@ -65,6 +67,7 @@ const loadStoredUser = (): AuthenticatedUser | null => {
 const getInitialRoute = (hasUser: boolean): PageRoute => {
   const hash = window.location.hash;
   if (hash === '#about') return 'about';
+  if (hash === '#research' || hash === '#pathway-research') return 'research';
   if (hash === '#resources') return hasUser ? 'resources' : 'home';
   if (hash === '#track-application') return hasUser ? 'track-application' : 'home';
   if (hash === '#careers') return 'careers';
@@ -175,6 +178,14 @@ export default function App() {
     if (href === '#about') {
       setCurrentPage('about');
       window.history.replaceState(null, '', '#about');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Dedicated Research page under What We Do
+    if (href === '#research' || href === '#pathway-research') {
+      setCurrentPage('research');
+      window.history.replaceState(null, '', '#research');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -392,6 +403,10 @@ export default function App() {
 
   const handleSelectPathway = (id: PathwayId) => {
     setActiveTab(id);
+    if (id === 'research') {
+      navigate('#research');
+      return;
+    }
     navigate(`#pathway-${id}`);
   };
 
@@ -426,6 +441,8 @@ export default function App() {
       <main className="w-full">
         {currentPage === 'about' ? (
           <AboutPage onNavigate={navigate} />
+        ) : currentPage === 'research' ? (
+          <ResearchPage currentUser={currentUser} onNavigate={navigate} />
         ) : currentPage === 'resources' && currentUser ? (
           <ResourcesPage onNavigate={navigate} />
         ) : currentPage === 'track-application' && currentUser ? (

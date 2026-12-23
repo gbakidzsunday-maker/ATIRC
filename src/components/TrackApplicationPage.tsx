@@ -390,7 +390,7 @@ export const TrackApplicationPage: React.FC<TrackApplicationPageProps> = ({
             />
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="grid grid-cols-2 md:flex items-center gap-3 w-full md:w-auto shrink-0">
             {/* Status Filter Dropdown */}
             <div className="relative">
               <button
@@ -400,21 +400,21 @@ export const TrackApplicationPage: React.FC<TrackApplicationPageProps> = ({
                 onClick={() =>
                   setOpenMenu((prev) => (prev === 'status' ? null : 'status'))
                 }
-                className={`inline-flex items-center gap-2 h-[48px] px-4 sm:px-5 rounded-[8px] border font-sans text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                className={`w-full md:w-auto inline-flex items-center justify-center gap-2 h-[48px] px-3 sm:px-5 rounded-[8px] border font-sans text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap truncate ${
                   selectedStatus || openMenu === 'status'
                     ? 'border-[#f31f27]/50 bg-[#fff5f5] text-[#801719]'
                     : 'border-[#d0d5dd] bg-white text-[#101828] hover:bg-[#f9fafb]'
                 }`}
               >
                 <ListFilter className="w-4 h-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
-                <span>{selectedStatus ?? 'Status'}</span>
+                <span className="truncate">{selectedStatus ?? 'Status'}</span>
               </button>
 
               {openMenu === 'status' && (
                 <div
                   role="listbox"
                   aria-label="Filter by status"
-                  className="absolute left-0 md:left-auto md:right-0 top-[calc(100%+8px)] w-[184px] rounded-[10px] border border-[#eaecf0] bg-white shadow-[0_14px_34px_rgba(16,24,40,0.12)] overflow-hidden divide-y divide-[#f2f4f7] z-30"
+                  className="absolute left-0 md:left-auto md:right-0 top-[calc(100%+8px)] w-[184px] max-w-[calc(100vw-32px)] rounded-[10px] border border-[#eaecf0] bg-white shadow-[0_14px_34px_rgba(16,24,40,0.12)] overflow-hidden divide-y divide-[#f2f4f7] z-30"
                 >
                   {APPLICATION_STATUS_OPTIONS.map((status) => {
                     const active = selectedStatus === status;
@@ -447,21 +447,21 @@ export const TrackApplicationPage: React.FC<TrackApplicationPageProps> = ({
                 aria-expanded={openMenu === 'type'}
                 aria-haspopup="listbox"
                 onClick={() => setOpenMenu((prev) => (prev === 'type' ? null : 'type'))}
-                className={`inline-flex items-center gap-2 h-[48px] px-4 sm:px-5 rounded-[8px] border font-sans text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                className={`w-full md:w-auto inline-flex items-center justify-center gap-2 h-[48px] px-3 sm:px-5 rounded-[8px] border font-sans text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap truncate ${
                   selectedType || openMenu === 'type'
                     ? 'border-[#f31f27]/50 bg-[#fff5f5] text-[#801719]'
                     : 'border-[#d0d5dd] bg-white text-[#101828] hover:bg-[#f9fafb]'
                 }`}
               >
                 <ListFilter className="w-4 h-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
-                <span>{selectedType ?? 'Type'}</span>
+                <span className="truncate">{selectedType ?? 'Type'}</span>
               </button>
 
               {openMenu === 'type' && (
                 <div
                   role="listbox"
                   aria-label="Filter by type"
-                  className="absolute right-0 top-[calc(100%+8px)] w-[196px] rounded-[10px] border border-[#eaecf0] bg-white shadow-[0_14px_34px_rgba(16,24,40,0.12)] overflow-hidden divide-y divide-[#f2f4f7] z-30"
+                  className="absolute right-0 top-[calc(100%+8px)] w-[196px] max-w-[calc(100vw-32px)] rounded-[10px] border border-[#eaecf0] bg-white shadow-[0_14px_34px_rgba(16,24,40,0.12)] overflow-hidden divide-y divide-[#f2f4f7] z-30"
                 >
                   {APPLICATION_TYPE_OPTIONS.map((type) => {
                     const active = selectedType === type;
@@ -530,7 +530,7 @@ export const TrackApplicationPage: React.FC<TrackApplicationPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="mt-auto px-5 sm:px-6 py-4 border-t border-[#f2f4f7] flex items-center justify-between gap-3">
+                  <div className="mt-auto px-5 sm:px-6 py-4 border-t border-[#f2f4f7] flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                     <span className="font-sans text-[13px] font-medium text-[#101828] tabular-nums">
                       ID: {app.id}
                     </span>
@@ -554,7 +554,7 @@ export const TrackApplicationPage: React.FC<TrackApplicationPageProps> = ({
             {/* Left-aligned Pagination */}
             <nav
               aria-label="Applications pagination"
-              className="mt-8 sm:mt-10 flex items-center gap-2 sm:gap-3"
+              className="mt-8 sm:mt-10 flex flex-wrap items-center gap-1.5 sm:gap-3"
             >
               <button
                 type="button"
@@ -640,7 +640,7 @@ export const TrackApplicationPage: React.FC<TrackApplicationPageProps> = ({
           onClick={() => setSelectedApplication(null)}
         >
           <div
-            className="w-full max-w-[620px] max-h-[90vh] overflow-y-auto rounded-[16px] bg-white border border-[#eaecf0] shadow-[0_24px_64px_rgba(16,24,40,0.22)]"
+            className="w-full max-w-[620px] max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[16px] bg-white border border-[#eaecf0] shadow-[0_24px_64px_rgba(16,24,40,0.22)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}

@@ -849,7 +849,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
 
           <div className="relative z-10 max-w-[780px] mx-auto px-4 text-center my-auto">
             <img
-              src="/assets/careers/role-thumb.png"
+              src="/assets/about/story-1.png"
               alt="ATIRC team"
               className="w-[52px] h-[52px] rounded-[8px] object-cover mx-auto mb-5 shadow-[0_6px_18px_rgba(19,3,4,0.08)]"
             />
@@ -1081,7 +1081,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
             >
               <div className="flex items-start gap-3.5 sm:gap-4">
                 <img
-                  src="/assets/careers/role-thumb.png"
+                  src="/assets/about/story-1.png"
                   alt=""
                   aria-hidden="true"
                   className="w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-[8px] object-cover shrink-0 border border-[#f0f1f3]"
