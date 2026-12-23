@@ -86,7 +86,7 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
       {/* Wave-Pattern Hero Header */}
       <section className="relative w-full overflow-hidden -mt-[68px] sm:-mt-[88px] pt-[112px] sm:pt-[148px] pb-12 sm:pb-16 bg-white border-b border-[#f2f4f7]">
         <img
-          src="/assets/aistudio/image_4f4ae0b3.png"
+          src="/assets/media/image_4f4ae0b3.png"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-100"

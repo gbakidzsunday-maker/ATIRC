@@ -40,7 +40,7 @@ export const TestimonialsSection: React.FC = () => {
     >
       {/* User-supplied blurred photo backdrop */}
       <img
-        src="/assets/aistudio/image_2f364c78.png"
+        src="/assets/media/image_2f364c78.png"
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"

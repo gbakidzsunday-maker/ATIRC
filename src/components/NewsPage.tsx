@@ -521,7 +521,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({ onNavigate }) => {
       {/* Hero Banner with Wave Pattern behind Floating Navbar */}
       <section className="relative w-full -mt-[68px] sm:-mt-[88px] pt-[124px] sm:pt-[156px] lg:pt-[172px] pb-16 sm:pb-24 bg-[#fefafa] overflow-hidden border-b border-[#f5eaea]">
         <img
-          src="/assets/aistudio/image_4f4ae0b3.png"
+          src="/assets/media/image_4f4ae0b3.png"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-95"

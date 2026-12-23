@@ -819,7 +819,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
         {/* Subtle Seigaiha wave header band spanning behind navbar, breadcrumb, and title */}
         <section className="relative w-full -mt-[68px] sm:-mt-[88px] min-h-[380px] sm:min-h-[440px] lg:min-h-[490px] pt-[88px] sm:pt-[118px] lg:pt-[124px] pb-10 sm:pb-16 lg:pb-[76px] flex flex-col justify-between overflow-hidden border-b border-[#f0ecea] bg-[#fefafa]">
           <img
-            src="/assets/aistudio/image_4f4ae0b3.png"
+            src="/assets/media/image_4f4ae0b3.png"
             alt=""
             aria-hidden="true"
             className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center"
@@ -1002,7 +1002,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({
       {/* Hero Banner with pillars photo + Seigaiha overlay + dark maroon fade */}
       <section className="relative w-full -mt-[68px] sm:-mt-[88px] min-h-[440px] sm:min-h-[470px] lg:min-h-[490px] pt-[128px] sm:pt-[156px] lg:pt-[168px] pb-16 sm:pb-20 lg:pb-[84px] flex items-center justify-center overflow-hidden bg-[#130304]">
         <img
-          src="/assets/aistudio/image_9e2336c8.png"
+          src="/assets/media/image_9e2336c8.png"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center"

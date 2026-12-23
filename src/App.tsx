@@ -25,6 +25,7 @@ import { NewsPage } from './components/NewsPage';
 import { ContactPage } from './components/ContactPage';
 import { ResourcesPage } from './components/ResourcesPage';
 import { ResearchPage } from './components/ResearchPage';
+import { ConsultancyPage } from './components/ConsultancyPage';
 import { TrackApplicationPage } from './components/TrackApplicationPage';
 import { ProfileModal } from './components/ProfileModal';
 import { NewsCardItem, PathwayId } from './data/content';
@@ -34,6 +35,7 @@ type PageRoute =
   | 'home'
   | 'about'
   | 'research'
+  | 'consultancy'
   | 'resources'
   | 'track-application'
   | 'careers'
@@ -68,6 +70,13 @@ const getInitialRoute = (hasUser: boolean): PageRoute => {
   const hash = window.location.hash;
   if (hash === '#about') return 'about';
   if (hash === '#research' || hash === '#pathway-research') return 'research';
+  if (
+    hash === '#consultancy' ||
+    hash === '#consulting' ||
+    hash === '#pathway-consulting'
+  ) {
+    return 'consultancy';
+  }
   if (hash === '#resources') return hasUser ? 'resources' : 'home';
   if (hash === '#track-application') return hasUser ? 'track-application' : 'home';
   if (hash === '#careers') return 'careers';
@@ -186,6 +195,18 @@ export default function App() {
     if (href === '#research' || href === '#pathway-research') {
       setCurrentPage('research');
       window.history.replaceState(null, '', '#research');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Dedicated Consultancy page under What We Do
+    if (
+      href === '#consultancy' ||
+      href === '#consulting' ||
+      href === '#pathway-consulting'
+    ) {
+      setCurrentPage('consultancy');
+      window.history.replaceState(null, '', '#consultancy');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -407,6 +428,10 @@ export default function App() {
       navigate('#research');
       return;
     }
+    if (id === 'consulting') {
+      navigate('#consultancy');
+      return;
+    }
     navigate(`#pathway-${id}`);
   };
 
@@ -443,6 +468,8 @@ export default function App() {
           <AboutPage onNavigate={navigate} />
         ) : currentPage === 'research' ? (
           <ResearchPage currentUser={currentUser} onNavigate={navigate} />
+        ) : currentPage === 'consultancy' ? (
+          <ConsultancyPage currentUser={currentUser} onNavigate={navigate} />
         ) : currentPage === 'resources' && currentUser ? (
           <ResourcesPage onNavigate={navigate} />
         ) : currentPage === 'track-application' && currentUser ? (

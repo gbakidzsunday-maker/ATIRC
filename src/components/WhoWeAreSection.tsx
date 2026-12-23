@@ -19,7 +19,7 @@ export const WhoWeAreSection: React.FC<WhoWeAreSectionProps> = ({
       {/* Photo background area spanning all the way up behind the PhotoStrip down to the stats bar */}
       <div className="relative w-full flex-1 flex flex-col items-center justify-center overflow-hidden pt-[164px] sm:pt-[216px] lg:pt-[260px] pb-16 sm:pb-24 lg:pb-[120px]">
         <img
-          src="/assets/aistudio/image_36ecdd08.png"
+          src="/assets/media/image_36ecdd08.png"
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"

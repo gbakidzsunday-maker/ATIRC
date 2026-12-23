@@ -18,7 +18,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       {/* Uploaded Frame 135 dotted-grid & warm ambient glow background */}
       <img
-        src="/assets/aistudio/Frame_135_bb4f8f7f.png"
+        src="/assets/media/Frame_135_bb4f8f7f.png"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-top"

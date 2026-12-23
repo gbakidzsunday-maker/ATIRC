@@ -93,7 +93,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
 
         {/* User-provided footer background image: pinned to full card width at bottom with native aspect ratio so A-T-I-R-C never crops or zooms */}
         <img
-          src="/assets/aistudio/Gemini_Generated_Image_44efc0fe6e11925c_3e31d3ea.jpeg"
+          src="/assets/media/Gemini_Generated_Image_44efc0fe6e11925c_3e31d3ea.jpeg"
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
@@ -104,7 +104,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onNavigate }) => {
         <div className="relative z-10 w-full max-w-[1280px] mx-auto min-h-[360px] sm:min-h-[410px] lg:min-h-[472px] rounded-[20px] sm:rounded-[24px] border border-white/15 atirc-newsletter-bg px-5 sm:px-10 lg:px-[64px] py-10 sm:py-14 lg:py-[72px] mb-10 sm:mb-14 lg:mb-[64px] overflow-hidden flex flex-col justify-center items-center text-center">
           {/* User-supplied crimson wave banner background (slight scale clips the exported dark rounded corners) */}
           <img
-            src="/assets/aistudio/image_1dcd9413.png"
+            src="/assets/media/image_1dcd9413.png"
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"

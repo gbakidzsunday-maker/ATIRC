@@ -468,7 +468,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         className="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] xl:min-h-[660px] bg-deep-red-900 text-white overflow-hidden flex items-center py-14 sm:py-20 lg:py-[88px] px-5 sm:px-8 md:px-12 lg:px-16"
       >
         <img
-          src="/assets/aistudio/image_7d4880bc.png"
+          src="/assets/media/image_7d4880bc.png"
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
@@ -929,7 +929,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           {/* Right Seigaiha red wave CTA panel */}
           <div className="relative overflow-hidden bg-[#a2282c] border-t-[8px] lg:border-t-0 lg:border-l-[10px] xl:border-l-[11px] border-[#390f01] px-6 py-12 sm:px-12 sm:py-16 lg:px-[52px] xl:px-[68px] lg:py-[72px] flex flex-col justify-center items-start text-white">
             <img
-              src="/assets/aistudio/image_1dcd9413.png"
+              src="/assets/media/image_1dcd9413.png"
               alt=""
               aria-hidden="true"
               referrerPolicy="no-referrer"

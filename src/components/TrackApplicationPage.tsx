@@ -187,7 +187,7 @@ export const TrackApplicationPage: React.FC<TrackApplicationPageProps> = ({
           className="pointer-events-none select-none absolute inset-x-0 top-0 h-[calc(100%-36px)] sm:h-[calc(100%-46px)] overflow-hidden bg-white"
         >
           <img
-            src="/assets/aistudio/image_4f4ae0b3.png"
+            src="/assets/media/image_4f4ae0b3.png"
             alt=""
             className="w-full h-full object-cover object-center opacity-100"
           />

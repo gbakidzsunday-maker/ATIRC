@@ -421,7 +421,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
       {/* Wave-Pattern Hero Header */}
       <section className="relative w-full overflow-hidden -mt-[68px] sm:-mt-[88px] pt-[124px] sm:pt-[152px] pb-12 sm:pb-16 sm:min-h-[476px] flex flex-col justify-end bg-white border-b border-[#f2f4f7]">
         <img
-          src="/assets/aistudio/image_4f4ae0b3.png"
+          src="/assets/media/image_4f4ae0b3.png"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-100"

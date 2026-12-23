@@ -158,7 +158,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = () => {
       {/* Wave-Pattern Hero Header matching Figma */}
       <section className="relative w-full overflow-hidden -mt-[76px] sm:-mt-[88px] pt-[128px] sm:pt-[156px] pb-14 sm:pb-20 bg-[#fffaf9]">
         <img
-          src="/assets/aistudio/image_4f4ae0b3.png"
+          src="/assets/media/image_4f4ae0b3.png"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-95"

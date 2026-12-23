@@ -11,6 +11,7 @@ interface NavigationProps {
     | 'home'
     | 'about'
     | 'research'
+    | 'consultancy'
     | 'resources'
     | 'track-application'
     | 'careers'
@@ -156,7 +157,8 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   const isNavItemActive = (label: string) =>
     (label === 'About' && activePage === 'about') ||
-    (label === 'What We Do' && activePage === 'research') ||
+    (label === 'What We Do' &&
+      (activePage === 'research' || activePage === 'consultancy')) ||
     (label === 'Resources' && activePage === 'resources') ||
     (label === 'Careers' && activePage === 'careers') ||
     (label === 'Gallery' && activePage === 'gallery') ||
