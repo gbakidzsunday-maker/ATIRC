@@ -17,6 +17,7 @@ interface CreateAccountFlowProps {
   onStepChange: (step: CreateAccountStep) => void;
   onOpenLogin: () => void;
   onGoHome: () => void;
+  onAccountCreated?: (user: { name: string; email: string; avatar: string }) => void;
 }
 
 const GoogleMark: React.FC = () => (
@@ -83,6 +84,7 @@ export const CreateAccountFlow: React.FC<CreateAccountFlowProps> = ({
   onStepChange,
   onOpenLogin,
   onGoHome,
+  onAccountCreated,
 }) => {
   // Step 1: Email
   const [email, setEmail] = useState('');
@@ -204,7 +206,15 @@ export const CreateAccountFlow: React.FC<CreateAccountFlowProps> = ({
     const finishTimer = window.setTimeout(() => {
       setIsLoadingAccount(false);
       setShowSuccessToast(false);
-      onGoHome();
+      if (onAccountCreated) {
+        onAccountCreated({
+          name: `${firstName.trim()} ${lastName.trim()}`.trim() || 'ATIRC Member',
+          email: email.trim() || 'member@atirc.org.ng',
+          avatar: '/assets/about/team-lasisi-full.png',
+        });
+      } else {
+        onGoHome();
+      }
     }, 2800);
 
     timersRef.current.push(loadingTimer, finishTimer);

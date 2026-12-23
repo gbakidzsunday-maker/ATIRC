@@ -17,19 +17,51 @@ import { FaqSection } from './components/FaqSection';
 import { FooterSection } from './components/FooterSection';
 import { AboutPage } from './components/AboutPage';
 import { CareersPage, CareersView } from './components/CareersPage';
-import { AuthModal, AuthModalMode } from './components/AuthModal';
+import { AuthModal, AuthModalMode, AuthenticatedUser } from './components/AuthModal';
 import { PasswordResetPages, PasswordResetStep } from './components/PasswordResetPages';
 import { CreateAccountFlow, CreateAccountStep } from './components/CreateAccountFlow';
 import { GalleryPage } from './components/GalleryPage';
 import { NewsPage } from './components/NewsPage';
 import { ContactPage } from './components/ContactPage';
+import { ResourcesPage } from './components/ResourcesPage';
 import { NewsCardItem, PathwayId } from './data/content';
+import { AppNotification, INITIAL_NOTIFICATIONS } from './data/resources';
 
-type PageRoute = 'home' | 'about' | 'careers' | 'gallery' | 'news' | 'contact' | 'reset-password' | 'signup';
+type PageRoute =
+  | 'home'
+  | 'about'
+  | 'resources'
+  | 'careers'
+  | 'gallery'
+  | 'news'
+  | 'contact'
+  | 'reset-password'
+  | 'signup';
 
-const getInitialRoute = (): PageRoute => {
+const AUTH_STORAGE_KEY = 'atirc_user';
+
+const loadStoredUser = (): AuthenticatedUser | null => {
+  try {
+    const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<AuthenticatedUser>;
+    if (parsed && typeof parsed.email === 'string' && typeof parsed.name === 'string') {
+      return {
+        name: parsed.name,
+        email: parsed.email,
+        avatar: parsed.avatar || '/assets/about/team-lasisi-full.png',
+      };
+    }
+  } catch {
+    // Ignore storage read errors in restricted environments.
+  }
+  return null;
+};
+
+const getInitialRoute = (hasUser: boolean): PageRoute => {
   const hash = window.location.hash;
   if (hash === '#about') return 'about';
+  if (hash === '#resources') return hasUser ? 'resources' : 'home';
   if (hash === '#careers') return 'careers';
   if (hash === '#gallery') return 'gallery';
   if (hash === '#news') return 'news';
@@ -70,12 +102,26 @@ const signupStepToHash = (step: CreateAccountStep) => {
 };
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(getInitialRoute);
+  const [currentUser, setCurrentUser] = useState<AuthenticatedUser | null>(() => loadStoredUser());
+  const [currentPage, setCurrentPage] = useState<PageRoute>(() =>
+    getInitialRoute(Boolean(loadStoredUser()))
+  );
   const [careersView, setCareersView] = useState<CareersView>('list');
   const [resetStep, setResetStep] = useState<PasswordResetStep>(getInitialResetStep);
   const [signupStep, setSignupStep] = useState<CreateAccountStep>(getInitialSignupStep);
   const [activeTab, setActiveTab] = useState<PathwayId>('learning');
-  const [authModalMode, setAuthModalMode] = useState<AuthModalMode | null>(null);
+  const [authModalMode, setAuthModalMode] = useState<AuthModalMode | null>(() =>
+    window.location.hash === '#resources' && !loadStoredUser() ? 'login' : null
+  );
+  const [authContextNotice, setAuthContextNotice] = useState<string>(() =>
+    window.location.hash === '#resources' && !loadStoredUser()
+      ? 'Please log in to access ATIRC Resources.'
+      : ''
+  );
+  const [pendingProtectedRoute, setPendingProtectedRoute] = useState<string | null>(() =>
+    window.location.hash === '#resources' && !loadStoredUser() ? '#resources' : null
+  );
+  const [notifications, setNotifications] = useState<AppNotification[]>(INITIAL_NOTIFICATIONS);
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
 
   const scrollToNow = (selector: string) => {
@@ -109,6 +155,20 @@ export default function App() {
       return;
     }
 
+    // Protected Resources Center — requires login
+    if (href === '#resources') {
+      if (!currentUser) {
+        setPendingProtectedRoute('#resources');
+        setAuthContextNotice('Please log in to access ATIRC Resources.');
+        setAuthModalMode('login');
+        return;
+      }
+      setCurrentPage('resources');
+      window.history.replaceState(null, '', '#resources');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     if (href === '#forgot-password' || href === '#check-inbox' || href === '#reset-password') {
       const nextStep: PasswordResetStep =
         href === '#check-inbox'
@@ -137,7 +197,7 @@ export default function App() {
       return;
     }
 
-    // Shared sections present on both Home and About
+    // Shared sections present on Home, About, and Resources
     if (href === '#faq' || href === '#footer') {
       scrollToNow(href);
       return;
@@ -186,6 +246,53 @@ export default function App() {
     }
   };
 
+  const handleAuthSuccess = (user: AuthenticatedUser) => {
+    setCurrentUser(user);
+    try {
+      window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+    } catch {
+      // Ignore storage write errors.
+    }
+    setNotifications(INITIAL_NOTIFICATIONS);
+    setAuthModalMode(null);
+    setAuthContextNotice('');
+
+    if (pendingProtectedRoute === '#resources') {
+      setPendingProtectedRoute(null);
+      setCurrentPage('resources');
+      window.history.replaceState(null, '', '#resources');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    setPendingProtectedRoute(null);
+    if (currentPage === 'signup') {
+      setCurrentPage('home');
+      window.history.replaceState(null, '', '#');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    try {
+      window.localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
+    setPendingProtectedRoute(null);
+    setAuthContextNotice('');
+    if (currentPage === 'resources') {
+      setCurrentPage('home');
+      window.history.replaceState(null, '', '#');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleMarkNotificationsRead = () => {
+    setNotifications([]);
+  };
+
   const handleResetStepChange = (nextStep: PasswordResetStep) => {
     setResetStep(nextStep);
     window.history.replaceState(null, '', resetStepToHash(nextStep));
@@ -210,6 +317,8 @@ export default function App() {
       navigate('#get-started');
       return;
     }
+    setAuthContextNotice('');
+    setPendingProtectedRoute(null);
     setAuthModalMode('login');
   };
 
@@ -235,6 +344,10 @@ export default function App() {
       {!isStandaloneApplyForm && !isPasswordResetPage && !isCreateAccountSplit && (
         <Navigation
           activePage={currentPage === 'signup' ? 'home' : currentPage}
+          currentUser={currentUser}
+          notifications={notifications}
+          onMarkNotificationsRead={handleMarkNotificationsRead}
+          onLogout={handleLogout}
           onSelectPathway={handleSelectPathway}
           onNavigate={navigate}
           onOpenAuth={handleOpenAuth}
@@ -244,6 +357,8 @@ export default function App() {
       <main className="w-full">
         {currentPage === 'about' ? (
           <AboutPage onNavigate={navigate} />
+        ) : currentPage === 'resources' && currentUser ? (
+          <ResourcesPage onNavigate={navigate} />
         ) : currentPage === 'careers' ? (
           <CareersPage
             view={careersView}
@@ -269,6 +384,7 @@ export default function App() {
             onStepChange={handleSignupStepChange}
             onOpenLogin={handleBackToLogin}
             onGoHome={() => navigate('#home')}
+            onAccountCreated={handleAuthSuccess}
           />
         ) : (
           <>
@@ -306,13 +422,21 @@ export default function App() {
       <AuthModal
         isOpen={authModalMode !== null}
         initialMode={authModalMode ?? 'login'}
-        onClose={() => setAuthModalMode(null)}
+        contextNotice={authContextNotice}
+        onClose={() => {
+          setAuthModalMode(null);
+          setAuthContextNotice('');
+          setPendingProtectedRoute(null);
+        }}
+        onLoginSuccess={handleAuthSuccess}
         onForgotPassword={() => {
           setAuthModalMode(null);
+          setAuthContextNotice('');
           navigate('#forgot-password');
         }}
         onSignUp={() => {
           setAuthModalMode(null);
+          setAuthContextNotice('');
           navigate('#get-started');
         }}
       />

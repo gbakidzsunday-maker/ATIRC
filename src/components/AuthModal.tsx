@@ -4,10 +4,18 @@ import { AtircLogo } from './AtircLogo';
 
 export type AuthModalMode = 'login' | 'signup' | 'forgot';
 
+export interface AuthenticatedUser {
+  name: string;
+  email: string;
+  avatar: string;
+}
+
 interface AuthModalProps {
   isOpen: boolean;
   initialMode?: AuthModalMode;
+  contextNotice?: string;
   onClose: () => void;
+  onLoginSuccess?: (user: AuthenticatedUser) => void;
   onForgotPassword?: () => void;
   onSignUp?: () => void;
 }
@@ -36,7 +44,9 @@ const GoogleMark: React.FC = () => (
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   initialMode = 'login',
+  contextNotice = '',
   onClose,
+  onLoginSuccess,
   onForgotPassword,
   onSignUp,
 }) => {
@@ -155,9 +165,31 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     if (mode === 'forgot') {
       setNotice('Password reset will be available once account authentication is enabled.');
     } else if (mode === 'signup') {
-      setNotice('Account registration will be available once account authentication is enabled.');
+      if (onLoginSuccess) {
+        onLoginSuccess({
+          name: name.trim(),
+          email: trimmedEmail,
+          avatar: '/assets/about/team-lasisi-full.png',
+        });
+      } else {
+        setNotice('Account registration will be available once account authentication is enabled.');
+      }
     } else {
-      setNotice('Sign-in will be available once account authentication is enabled.');
+      if (onLoginSuccess) {
+        const localPart = trimmedEmail.split('@')[0] || 'Member';
+        const formattedName = localPart
+          .split(/[._-]+/)
+          .filter(Boolean)
+          .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+          .join(' ');
+        onLoginSuccess({
+          name: formattedName || 'Olivia Rhye',
+          email: trimmedEmail,
+          avatar: '/assets/about/team-lasisi-full.png',
+        });
+      } else {
+        setNotice('Sign-in will be available once account authentication is enabled.');
+      }
     }
   };
 
@@ -275,6 +307,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <p className="mt-2.5 sm:mt-3 font-sans font-normal text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-[#667085]">
                 {subtitle}
               </p>
+              {contextNotice && mode === 'login' && (
+                <p
+                  role="status"
+                  className="mt-4 w-full font-sans text-[13px] font-medium leading-[19px] text-[#801719] bg-[#fff5f5] border border-[#f8d7da] rounded-[8px] px-3.5 py-2.5"
+                >
+                  {contextNotice}
+                </p>
+              )}
             </div>
 
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">

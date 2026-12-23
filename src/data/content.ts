@@ -18,7 +18,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Consultancy', href: '#pathway-consulting' },
     ],
   },
-  { label: 'Resources', href: '#faq' },
+  { label: 'Resources', href: '#resources' },
   { label: 'Careers', href: '#careers' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'News & Events', href: '#news' },
