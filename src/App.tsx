@@ -24,6 +24,7 @@ import { GalleryPage } from './components/GalleryPage';
 import { NewsPage } from './components/NewsPage';
 import { ContactPage } from './components/ContactPage';
 import { ResourcesPage } from './components/ResourcesPage';
+import { ProfileModal } from './components/ProfileModal';
 import { NewsCardItem, PathwayId } from './data/content';
 import { AppNotification, INITIAL_NOTIFICATIONS } from './data/resources';
 
@@ -49,7 +50,8 @@ const loadStoredUser = (): AuthenticatedUser | null => {
       return {
         name: parsed.name,
         email: parsed.email,
-        avatar: parsed.avatar || '/assets/about/team-lasisi-full.png',
+        avatar: typeof parsed.avatar === 'string' ? parsed.avatar : '/assets/about/team-lasisi-full.png',
+        phone: typeof parsed.phone === 'string' ? parsed.phone : '',
       };
     }
   } catch {
@@ -66,7 +68,12 @@ const getInitialRoute = (hasUser: boolean): PageRoute => {
   if (hash === '#gallery') return 'gallery';
   if (hash === '#news') return 'news';
   if (hash === '#contact') return 'contact';
-  if (hash === '#forgot-password' || hash === '#check-inbox' || hash === '#reset-password') {
+  if (
+    hash === '#forgot-password' ||
+    hash === '#check-inbox' ||
+    hash === '#reset-password' ||
+    hash === '#change-password'
+  ) {
     return 'reset-password';
   }
   if (hash === '#get-started' || hash === '#verify-email' || hash === '#create-account') {
@@ -79,6 +86,7 @@ const getInitialResetStep = (): PasswordResetStep => {
   const hash = window.location.hash;
   if (hash === '#check-inbox') return 'check-inbox';
   if (hash === '#reset-password') return 'reset';
+  if (hash === '#change-password') return 'change';
   return 'forgot';
 };
 
@@ -92,6 +100,7 @@ const getInitialSignupStep = (): CreateAccountStep => {
 const resetStepToHash = (step: PasswordResetStep) => {
   if (step === 'check-inbox') return '#check-inbox';
   if (step === 'reset') return '#reset-password';
+  if (step === 'change') return '#change-password';
   return '#forgot-password';
 };
 
@@ -122,6 +131,7 @@ export default function App() {
     window.location.hash === '#resources' && !loadStoredUser() ? '#resources' : null
   );
   const [notifications, setNotifications] = useState<AppNotification[]>(INITIAL_NOTIFICATIONS);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
 
   const scrollToNow = (selector: string) => {
@@ -169,13 +179,20 @@ export default function App() {
       return;
     }
 
-    if (href === '#forgot-password' || href === '#check-inbox' || href === '#reset-password') {
+    if (
+      href === '#forgot-password' ||
+      href === '#check-inbox' ||
+      href === '#reset-password' ||
+      href === '#change-password'
+    ) {
       const nextStep: PasswordResetStep =
         href === '#check-inbox'
           ? 'check-inbox'
           : href === '#reset-password'
             ? 'reset'
-            : 'forgot';
+            : href === '#change-password'
+              ? 'change'
+              : 'forgot';
       setCurrentPage('reset-password');
       setResetStep(nextStep);
       window.history.replaceState(null, '', href);
@@ -274,6 +291,7 @@ export default function App() {
   };
 
   const handleLogout = () => {
+    setProfileOpen(false);
     setCurrentUser(null);
     try {
       window.localStorage.removeItem(AUTH_STORAGE_KEY);
@@ -287,6 +305,20 @@ export default function App() {
       window.history.replaceState(null, '', '#');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleSaveProfile = (updated: AuthenticatedUser) => {
+    setCurrentUser(updated);
+    try {
+      window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(updated));
+    } catch {
+      // Ignore storage write errors.
+    }
+  };
+
+  const handleDeleteAccount = () => {
+    setProfileOpen(false);
+    handleLogout();
   };
 
   const handleMarkNotificationsRead = () => {
@@ -347,6 +379,7 @@ export default function App() {
           currentUser={currentUser}
           notifications={notifications}
           onMarkNotificationsRead={handleMarkNotificationsRead}
+          onOpenProfile={() => setProfileOpen(true)}
           onLogout={handleLogout}
           onSelectPathway={handleSelectPathway}
           onNavigate={navigate}
@@ -377,6 +410,7 @@ export default function App() {
             onStepChange={handleResetStepChange}
             onBackToLogin={handleBackToLogin}
             onGoHome={() => navigate('#home')}
+            onBackFromChange={() => navigate(currentUser ? '#resources' : '#home')}
           />
         ) : currentPage === 'signup' ? (
           <CreateAccountFlow
@@ -440,6 +474,16 @@ export default function App() {
           navigate('#get-started');
         }}
       />
+
+      {currentUser && (
+        <ProfileModal
+          isOpen={profileOpen}
+          user={currentUser}
+          onClose={() => setProfileOpen(false)}
+          onSaveProfile={handleSaveProfile}
+          onDeleteAccount={handleDeleteAccount}
+        />
+      )}
     </div>
   );
 }

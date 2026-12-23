@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bell, ChevronDown, Menu, Search, X } from 'lucide-react';
+import { Bell, ChevronDown, Menu, Search, User, X } from 'lucide-react';
 import { AtircLogo } from './AtircLogo';
 import { Button } from './Button';
 import { NAV_ITEMS, PathwayId } from '../data/content';
@@ -11,6 +11,7 @@ interface NavigationProps {
   currentUser?: AuthenticatedUser | null;
   notifications?: AppNotification[];
   onMarkNotificationsRead?: () => void;
+  onOpenProfile?: () => void;
   onLogout?: () => void;
   onSelectPathway: (id: PathwayId) => void;
   onNavigate: (href: string) => void;
@@ -67,6 +68,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   currentUser = null,
   notifications = [],
   onMarkNotificationsRead,
+  onOpenProfile,
   onLogout,
   onSelectPathway,
   onNavigate,
@@ -429,11 +431,17 @@ export const Navigation: React.FC<NavigationProps> = ({
                   className="inline-flex items-center gap-2 rounded-full p-0.5 pr-1.5 hover:bg-white/70 transition-colors cursor-pointer"
                 >
                   <span className="relative w-[38px] h-[38px] shrink-0 block">
-                    <img
-                      src={currentUser.avatar}
-                      alt={currentUser.name}
-                      className="w-full h-full rounded-full object-cover object-top"
-                    />
+                    {currentUser.avatar ? (
+                      <img
+                        src={currentUser.avatar}
+                        alt={currentUser.name}
+                        className="w-full h-full rounded-full object-cover object-top"
+                      />
+                    ) : (
+                      <span className="w-full h-full rounded-full bg-[#f31f27] flex items-center justify-center text-white">
+                        <User className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
+                      </span>
+                    )}
                     <span
                       aria-hidden="true"
                       className="absolute bottom-0 right-0 w-[10px] h-[10px] rounded-full bg-[#12b76a] ring-2 ring-white"
@@ -455,11 +463,17 @@ export const Navigation: React.FC<NavigationProps> = ({
                   >
                     <div className="px-4 py-3.5 flex items-center gap-3">
                       <div className="relative w-[40px] h-[40px] shrink-0">
-                        <img
-                          src={currentUser.avatar}
-                          alt={currentUser.name}
-                          className="w-full h-full rounded-full object-cover object-top"
-                        />
+                        {currentUser.avatar ? (
+                          <img
+                            src={currentUser.avatar}
+                            alt={currentUser.name}
+                            className="w-full h-full rounded-full object-cover object-top"
+                          />
+                        ) : (
+                          <div className="w-full h-full rounded-full bg-[#f31f27] flex items-center justify-center text-white">
+                            <User className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
+                          </div>
+                        )}
                         <span
                           aria-hidden="true"
                           className="absolute bottom-0 right-0 w-[10px] h-[10px] rounded-full bg-[#12b76a] ring-2 ring-white"
@@ -487,7 +501,10 @@ export const Navigation: React.FC<NavigationProps> = ({
                       <button
                         type="button"
                         role="menuitem"
-                        onClick={() => handleLinkClick('#resources')}
+                        onClick={() => {
+                          setProfileOpen(false);
+                          onOpenProfile?.();
+                        }}
                         className="w-full text-left px-4 py-3 font-sans text-[14px] font-medium text-[#344054] hover:bg-[#f9fafb] hover:text-[#101828] transition-colors cursor-pointer"
                       >
                         View profile
@@ -495,10 +512,10 @@ export const Navigation: React.FC<NavigationProps> = ({
                       <button
                         type="button"
                         role="menuitem"
-                        onClick={() => handleLinkClick('#reset-password')}
+                        onClick={() => handleLinkClick('#change-password')}
                         className="w-full text-left px-4 py-3 font-sans text-[14px] font-medium text-[#344054] hover:bg-[#f9fafb] hover:text-[#101828] transition-colors cursor-pointer"
                       >
-                        Reset Password
+                        Change Password
                       </button>
                       <a
                         role="menuitem"
@@ -616,11 +633,17 @@ export const Navigation: React.FC<NavigationProps> = ({
             <div className="mt-4 pt-4 border-t border-border-nav flex flex-col gap-3">
               <div className="flex items-center gap-3 px-2">
                 <div className="relative w-10 h-10 shrink-0">
-                  <img
-                    src={currentUser.avatar}
-                    alt={currentUser.name}
-                    className="w-full h-full rounded-full object-cover object-top"
-                  />
+                  {currentUser.avatar ? (
+                    <img
+                      src={currentUser.avatar}
+                      alt={currentUser.name}
+                      className="w-full h-full rounded-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="w-full h-full rounded-full bg-[#f31f27] flex items-center justify-center text-white">
+                      <User className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
+                    </div>
+                  )}
                   <span
                     aria-hidden="true"
                     className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#12b76a] ring-2 ring-white"
@@ -638,10 +661,13 @@ export const Navigation: React.FC<NavigationProps> = ({
               <div className="grid grid-cols-2 gap-2 sm:hidden">
                 <button
                   type="button"
-                  onClick={() => handleLinkClick('#reset-password')}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenProfile?.();
+                  }}
                   className="px-3 py-2.5 rounded-[8px] border border-[#d0d5dd] font-sans text-[14px] font-medium text-[#344054] cursor-pointer"
                 >
-                  Reset Password
+                  View profile
                 </button>
                 <button
                   type="button"

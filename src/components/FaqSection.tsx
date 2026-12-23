@@ -7,9 +7,13 @@ import { FAQ_ITEMS } from '../data/content';
 
 interface FaqSectionProps {
   onContactSupport: () => void;
+  chipSurface?: 'white' | 'tint';
 }
 
-export const FaqSection: React.FC<FaqSectionProps> = ({ onContactSupport }) => {
+export const FaqSection: React.FC<FaqSectionProps> = ({
+  onContactSupport,
+  chipSurface = 'white',
+}) => {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
 
   const toggleItem = (id: string) => {
@@ -25,7 +29,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onContactSupport }) => {
         {/* Split Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 mb-10 sm:mb-14 lg:mb-[64px]">
           <div>
-            <EyebrowChip surface="white" className="mb-4 sm:mb-5 rounded-[6px] uppercase tracking-[0.08em]">
+            <EyebrowChip surface={chipSurface} className="mb-4 sm:mb-5 rounded-[6px] uppercase tracking-[0.08em]">
               FAQ
             </EyebrowChip>
             <h2 className="font-display text-[32px] sm:text-[42px] lg:text-[48px] leading-[1.15] text-charcoal">

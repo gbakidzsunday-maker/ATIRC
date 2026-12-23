@@ -65,6 +65,16 @@ const TagBadges: React.FC<{ tags: ResourceTag[]; centered?: boolean }> = ({ tags
   </div>
 );
 
+const getPaginationTokens = (total: number, current: number): Array<number | '...'> => {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, idx) => idx + 1);
+  }
+  if (current <= 3 || current >= total - 2) {
+    return [1, 2, 3, '...', total - 2, total - 1, total];
+  }
+  return [1, '...', current - 1, current, current + 1, '...', total];
+};
+
 export const ResourcesPage: React.FC<ResourcesPageProps> = ({
   onNavigate,
   initialSearchQuery = '',
@@ -92,13 +102,25 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
     });
   }, [activeCategory, appliedQuery]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredResources.length / ITEMS_PER_PAGE));
+  const isUnfilteredAll = activeCategory === 'All' && !appliedQuery.trim();
+  const baseTotalPages = Math.max(1, Math.ceil(filteredResources.length / ITEMS_PER_PAGE));
+  const totalPages = isUnfilteredAll ? Math.max(10, baseTotalPages) : baseTotalPages;
   const safePage = Math.min(currentPage, totalPages);
+  const paginationTokens = useMemo(
+    () => getPaginationTokens(totalPages, safePage),
+    [totalPages, safePage]
+  );
 
   const paginatedResources = useMemo(() => {
     const start = (safePage - 1) * ITEMS_PER_PAGE;
+    if (isUnfilteredAll && filteredResources.length >= ITEMS_PER_PAGE) {
+      return Array.from(
+        { length: ITEMS_PER_PAGE },
+        (_, i) => filteredResources[(start + i) % filteredResources.length]
+      );
+    }
     return filteredResources.slice(start, start + ITEMS_PER_PAGE);
-  }, [filteredResources, safePage]);
+  }, [filteredResources, isUnfilteredAll, safePage]);
 
   const handleOpenResource = (item: ResourceItem) => {
     setSelectedResource(item);
@@ -397,16 +419,12 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
   return (
     <div className="w-full bg-white">
       {/* Wave-Pattern Hero Header */}
-      <section className="relative overflow-hidden -mt-[68px] sm:-mt-[88px] pt-[112px] sm:pt-[142px] pb-12 sm:pb-16 border-b border-[#f2f4f7]">
+      <section className="relative w-full overflow-hidden -mt-[68px] sm:-mt-[88px] pt-[124px] sm:pt-[152px] pb-12 sm:pb-16 sm:min-h-[476px] flex flex-col justify-end bg-white border-b border-[#f2f4f7]">
         <img
           src="/assets/aistudio/image_4f4ae0b3.png"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 via-white/35 to-white"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-100"
         />
 
         <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
@@ -503,7 +521,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
       {/* All Resources */}
       <section
         id="all-resources-section"
-        className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-2 pb-10 sm:pb-14 scroll-mt-24"
+        className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-2 pb-6 sm:pb-8 scroll-mt-24"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <h2 className="font-sans text-[20px] sm:text-[22px] font-semibold text-[#101828]">
@@ -638,33 +656,44 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
                 setCurrentPage((p) => Math.max(1, p - 1));
                 document.getElementById('all-resources-section')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#475467] hover:text-[#101828] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#344054] hover:text-[#101828] disabled:text-[#667085] disabled:cursor-not-allowed cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Previous</span>
             </button>
 
-            <div className="flex items-center gap-1">
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
-                const isActive = pageNum === safePage;
+            <div className="flex flex-wrap items-center justify-center gap-0.5 sm:gap-1">
+              {paginationTokens.map((token, idx) => {
+                if (token === '...') {
+                  return (
+                    <span
+                      key={`ellipsis-${idx}`}
+                      aria-hidden="true"
+                      className="inline-flex items-center justify-center w-8 h-9 sm:w-10 sm:h-10 font-sans text-[14px] font-medium text-[#101828] select-none"
+                    >
+                      ...
+                    </span>
+                  );
+                }
+                const isActive = token === safePage;
                 return (
                   <button
-                    key={pageNum}
+                    key={token}
                     type="button"
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => {
-                      setCurrentPage(pageNum);
+                      setCurrentPage(token);
                       document
                         .getElementById('all-resources-section')
                         ?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`w-10 h-10 rounded-[8px] font-sans text-[14px] font-medium transition-colors cursor-pointer ${
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-[8px] font-sans text-[14px] font-medium tabular-nums transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#fff1f1] text-[#cf1c25]'
-                        : 'text-[#475467] hover:bg-[#f9fafb] hover:text-[#101828]'
+                        ? 'bg-[#fff1f1] text-[#b42318]'
+                        : 'text-[#101828] hover:bg-[#f9fafb]'
                     }`}
                   >
-                    {pageNum}
+                    {token}
                   </button>
                 );
               })}
@@ -677,7 +706,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
                 setCurrentPage((p) => Math.min(totalPages, p + 1));
                 document.getElementById('all-resources-section')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#475467] hover:text-[#101828] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#344054] hover:text-[#101828] disabled:text-[#667085] disabled:cursor-not-allowed cursor-pointer transition-colors"
             >
               <span>Next</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -687,7 +716,9 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({
       </section>
 
       {/* Shared FAQ Section */}
-      <FaqSection onContactSupport={() => onNavigate('#contact')} />
+      <div className="w-full bg-[#fcf8f9]">
+        <FaqSection chipSurface="tint" onContactSupport={() => onNavigate('#contact')} />
+      </div>
     </div>
   );
 };
