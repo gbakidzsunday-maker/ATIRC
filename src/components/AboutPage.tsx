@@ -973,7 +973,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* Lightweight Video Preview Modal */}
       {videoOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#140507]/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 bg-[#3d3938]/76 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setVideoOpen(false);
           }}
@@ -982,32 +982,45 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             role="dialog"
             aria-modal="true"
             aria-label="ATIRC overview video"
-            className="relative w-full max-w-[820px] rounded-[16px] overflow-hidden bg-[#130304] shadow-[0_24px_72px_rgba(0,0,0,0.45)]"
+            className="relative w-full max-w-[920px] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={() => setVideoOpen(false)}
-              aria-label="Close video preview"
-              className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="relative aspect-[16/9] w-full flex flex-col items-center justify-center text-center px-6">
+            <div className="flex justify-end mb-3 sm:mb-4">
+              <button
+                type="button"
+                onClick={() => setVideoOpen(false)}
+                aria-label="Close video preview"
+                className="inline-flex items-center gap-2 min-h-[40px] px-1 text-white hover:opacity-80 transition-opacity font-sans font-semibold text-[12px] tracking-[0.08em] uppercase cursor-pointer"
+              >
+                <X className="w-5 h-5" strokeWidth={2.2} aria-hidden="true" />
+                <span>Close</span>
+              </button>
+            </div>
+            <div className="relative aspect-[16/10] w-full rounded-[12px] overflow-hidden bg-[#130304] shadow-[0_28px_80px_rgba(0,0,0,0.42)] flex flex-col items-center justify-center text-center px-6">
               <img
                 src="/assets/about/hero-video.png"
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover opacity-35"
+                className="absolute inset-0 w-full h-full object-cover opacity-45"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/25"
               />
               <div className="relative z-10 max-w-[420px]">
-                <span className="inline-flex items-center justify-center w-14 h-10 rounded-[10px] bg-atirc-red text-white mb-4">
-                  <Play className="w-5 h-5 fill-white ml-0.5" />
+                <span className="inline-flex items-center justify-center w-16 h-12 rounded-[10px] bg-atirc-red text-white mb-4 shadow-[0_8px_24px_rgba(243,33,43,0.4)]">
+                  <Play className="w-6 h-6 fill-white ml-0.5" />
                 </span>
-                <h3 className="font-display font-bold text-[22px] sm:text-[26px] text-white mb-2">
+                <p className="font-sans text-[14px] leading-[22px] text-white/90">
+                  The overview video will play here once the media link is connected.
+                </p>
+              </div>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-7 text-left">
+                <h3 className="font-sans font-semibold text-[18px] sm:text-[20px] leading-snug text-white">
                   ATIRC Overview Video
                 </h3>
-                <p className="font-sans text-[14px] leading-[22px] text-white/85">
-                  The overview video will play here once the media link is connected.
+                <p className="mt-1.5 font-sans text-[13px] sm:text-[14px] text-white/90">
+                  Nov 2024
                 </p>
               </div>
             </div>

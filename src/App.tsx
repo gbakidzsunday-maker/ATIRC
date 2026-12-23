@@ -20,14 +20,20 @@ import { CareersPage, CareersView } from './components/CareersPage';
 import { AuthModal, AuthModalMode } from './components/AuthModal';
 import { PasswordResetPages, PasswordResetStep } from './components/PasswordResetPages';
 import { CreateAccountFlow, CreateAccountStep } from './components/CreateAccountFlow';
+import { GalleryPage } from './components/GalleryPage';
+import { NewsPage } from './components/NewsPage';
+import { ContactPage } from './components/ContactPage';
 import { NewsCardItem, PathwayId } from './data/content';
 
-type PageRoute = 'home' | 'about' | 'careers' | 'reset-password' | 'signup';
+type PageRoute = 'home' | 'about' | 'careers' | 'gallery' | 'news' | 'contact' | 'reset-password' | 'signup';
 
 const getInitialRoute = (): PageRoute => {
   const hash = window.location.hash;
   if (hash === '#about') return 'about';
   if (hash === '#careers') return 'careers';
+  if (hash === '#gallery') return 'gallery';
+  if (hash === '#news') return 'news';
+  if (hash === '#contact') return 'contact';
   if (hash === '#forgot-password' || hash === '#check-inbox' || hash === '#reset-password') {
     return 'reset-password';
   }
@@ -146,6 +152,30 @@ export default function App() {
       return;
     }
 
+    // Dedicated Gallery page
+    if (href === '#gallery') {
+      setCurrentPage('gallery');
+      window.history.replaceState(null, '', '#gallery');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Dedicated News & Events page
+    if (href === '#news') {
+      setCurrentPage('news');
+      window.history.replaceState(null, '', '#news');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Dedicated Contact page
+    if (href === '#contact') {
+      setCurrentPage('contact');
+      window.history.replaceState(null, '', '#contact');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     // All other section anchors live on the Home page
     if (currentPage !== 'home') {
       setCurrentPage('home');
@@ -189,7 +219,7 @@ export default function App() {
   };
 
   const handleSelectArticle = (_article: NewsCardItem) => {
-    navigate('#latest-updates');
+    navigate('#news');
   };
 
   const isStandaloneApplyForm = currentPage === 'careers' && careersView === 'apply';
@@ -199,7 +229,7 @@ export default function App() {
   return (
     <div className="min-h-screen w-full bg-page text-charcoal overflow-x-clip">
       {!isStandaloneApplyForm && (
-        <AnnouncementBar onExplore={() => navigate('#latest-updates')} />
+        <AnnouncementBar onExplore={() => navigate('#news')} />
       )}
 
       {!isStandaloneApplyForm && !isPasswordResetPage && !isCreateAccountSplit && (
@@ -220,6 +250,12 @@ export default function App() {
             onViewChange={setCareersView}
             onNavigate={navigate}
           />
+        ) : currentPage === 'gallery' ? (
+          <GalleryPage onNavigate={navigate} />
+        ) : currentPage === 'news' ? (
+          <NewsPage onNavigate={navigate} />
+        ) : currentPage === 'contact' ? (
+          <ContactPage />
         ) : currentPage === 'reset-password' ? (
           <PasswordResetPages
             step={resetStep}
@@ -255,7 +291,7 @@ export default function App() {
 
             <LatestUpdatesSection
               onSelectArticle={handleSelectArticle}
-              onViewAllNews={() => navigate('#footer')}
+              onViewAllNews={() => navigate('#news')}
             />
 
             <TestimonialsSection />

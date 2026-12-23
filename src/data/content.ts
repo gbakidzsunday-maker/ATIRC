@@ -20,9 +20,9 @@ export const NAV_ITEMS: NavItem[] = [
   },
   { label: 'Resources', href: '#faq' },
   { label: 'Careers', href: '#careers' },
-  { label: 'Gallery', href: '#photo-strip' },
-  { label: 'News & Events', href: '#latest-updates' },
-  { label: 'Contact', href: '#footer' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'News & Events', href: '#news' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export interface ImpactStat {
@@ -202,14 +202,14 @@ export const FOOTER_COLUMNS = {
   explore: [
     { label: 'About ATIRC', href: '#about' },
     { label: 'What We Do', href: '#what-we-do' },
-    { label: 'News & insights', href: '#latest-updates' },
+    { label: 'News & insights', href: '#news' },
     { label: 'FAQs', href: '#faq' },
   ],
   getInvolved: [
     { label: 'Learn with us', href: '#pathway-learning' },
     { label: 'Build with us', href: '#pathway-incubation' },
     { label: 'Partner with us', href: '#pathway-research' },
-    { label: 'Contact our team', href: '#footer' },
+    { label: 'Contact our team', href: '#contact' },
   ],
   findUs: [
     'Moshood Abiola Polytechnic, Abeokuta, Ogun State, Nigeria',

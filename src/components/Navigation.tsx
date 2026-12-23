@@ -5,7 +5,7 @@ import { Button } from './Button';
 import { NAV_ITEMS, PathwayId } from '../data/content';
 
 interface NavigationProps {
-  activePage?: 'home' | 'about' | 'careers';
+  activePage?: 'home' | 'about' | 'careers' | 'gallery' | 'news' | 'contact';
   onSelectPathway: (id: PathwayId) => void;
   onNavigate: (href: string) => void;
   onOpenAuth: (mode: 'login' | 'signup') => void;
@@ -172,12 +172,21 @@ export const Navigation: React.FC<NavigationProps> = ({
                         ? '#about'
                         : item.label === 'Careers'
                           ? '#careers'
-                          : item.href
+                          : item.label === 'Gallery'
+                            ? '#gallery'
+                            : item.label === 'News & Events'
+                              ? '#news'
+                              : item.label === 'Contact'
+                                ? '#contact'
+                                : item.href
                     );
                   }}
                   className={`px-[10px] py-[8px] font-sans font-medium text-[14px] leading-[20px] tracking-[-0.3px] transition-colors whitespace-nowrap shrink-0 rounded-[6px] ${
                     (item.label === 'About' && activePage === 'about') ||
-                    (item.label === 'Careers' && activePage === 'careers')
+                    (item.label === 'Careers' && activePage === 'careers') ||
+                    (item.label === 'Gallery' && activePage === 'gallery') ||
+                    (item.label === 'News & Events' && activePage === 'news') ||
+                    (item.label === 'Contact' && activePage === 'contact')
                       ? 'bg-atirc-red-100 text-deep-red'
                       : 'text-nav-link hover:text-deep-red'
                   }`}
@@ -274,12 +283,21 @@ export const Navigation: React.FC<NavigationProps> = ({
                         ? '#about'
                         : item.label === 'Careers'
                           ? '#careers'
-                          : item.href
+                          : item.label === 'Gallery'
+                            ? '#gallery'
+                            : item.label === 'News & Events'
+                              ? '#news'
+                              : item.label === 'Contact'
+                                ? '#contact'
+                                : item.href
                     );
                   }}
                   className={`block px-3 py-2.5 rounded-[8px] font-sans font-medium text-[15px] transition-colors ${
                     (item.label === 'About' && activePage === 'about') ||
-                    (item.label === 'Careers' && activePage === 'careers')
+                    (item.label === 'Careers' && activePage === 'careers') ||
+                    (item.label === 'Gallery' && activePage === 'gallery') ||
+                    (item.label === 'News & Events' && activePage === 'news') ||
+                    (item.label === 'Contact' && activePage === 'contact')
                       ? 'bg-atirc-red-100 text-deep-red'
                       : 'text-nav-link hover:bg-atirc-red-100 hover:text-deep-red'
                   }`}
