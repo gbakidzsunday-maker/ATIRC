@@ -7,7 +7,15 @@ import { AuthenticatedUser } from './AuthModal';
 import { AppNotification } from '../data/resources';
 
 interface NavigationProps {
-  activePage?: 'home' | 'about' | 'resources' | 'careers' | 'gallery' | 'news' | 'contact';
+  activePage?:
+    | 'home'
+    | 'about'
+    | 'resources'
+    | 'track-application'
+    | 'careers'
+    | 'gallery'
+    | 'news'
+    | 'contact';
   currentUser?: AuthenticatedUser | null;
   notifications?: AppNotification[];
   onMarkNotificationsRead?: () => void;
@@ -493,7 +501,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                       <button
                         type="button"
                         role="menuitem"
-                        onClick={() => handleLinkClick('#careers')}
+                        onClick={() => handleLinkClick('#track-application')}
                         className="w-full text-left px-4 py-3 font-sans text-[14px] font-medium text-[#344054] hover:bg-[#f9fafb] hover:text-[#101828] transition-colors cursor-pointer"
                       >
                         Track Application
@@ -659,6 +667,13 @@ export const Navigation: React.FC<NavigationProps> = ({
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('#track-application')}
+                  className="col-span-2 px-3 py-2.5 rounded-[8px] border border-[#d0d5dd] font-sans text-[14px] font-medium text-[#344054] hover:bg-[#f9fafb] cursor-pointer"
+                >
+                  Track Application
+                </button>
                 <button
                   type="button"
                   onClick={() => {

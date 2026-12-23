@@ -24,6 +24,7 @@ import { GalleryPage } from './components/GalleryPage';
 import { NewsPage } from './components/NewsPage';
 import { ContactPage } from './components/ContactPage';
 import { ResourcesPage } from './components/ResourcesPage';
+import { TrackApplicationPage } from './components/TrackApplicationPage';
 import { ProfileModal } from './components/ProfileModal';
 import { NewsCardItem, PathwayId } from './data/content';
 import { AppNotification, INITIAL_NOTIFICATIONS } from './data/resources';
@@ -32,6 +33,7 @@ type PageRoute =
   | 'home'
   | 'about'
   | 'resources'
+  | 'track-application'
   | 'careers'
   | 'gallery'
   | 'news'
@@ -64,6 +66,7 @@ const getInitialRoute = (hasUser: boolean): PageRoute => {
   const hash = window.location.hash;
   if (hash === '#about') return 'about';
   if (hash === '#resources') return hasUser ? 'resources' : 'home';
+  if (hash === '#track-application') return hasUser ? 'track-application' : 'home';
   if (hash === '#careers') return 'careers';
   if (hash === '#gallery') return 'gallery';
   if (hash === '#news') return 'news';
@@ -119,17 +122,28 @@ export default function App() {
   const [resetStep, setResetStep] = useState<PasswordResetStep>(getInitialResetStep);
   const [signupStep, setSignupStep] = useState<CreateAccountStep>(getInitialSignupStep);
   const [activeTab, setActiveTab] = useState<PathwayId>('learning');
-  const [authModalMode, setAuthModalMode] = useState<AuthModalMode | null>(() =>
-    window.location.hash === '#resources' && !loadStoredUser() ? 'login' : null
-  );
-  const [authContextNotice, setAuthContextNotice] = useState<string>(() =>
-    window.location.hash === '#resources' && !loadStoredUser()
-      ? 'Please log in to access ATIRC Resources.'
-      : ''
-  );
-  const [pendingProtectedRoute, setPendingProtectedRoute] = useState<string | null>(() =>
-    window.location.hash === '#resources' && !loadStoredUser() ? '#resources' : null
-  );
+  const [authModalMode, setAuthModalMode] = useState<AuthModalMode | null>(() => {
+    const hash = window.location.hash;
+    return (hash === '#resources' || hash === '#track-application') && !loadStoredUser()
+      ? 'login'
+      : null;
+  });
+  const [authContextNotice, setAuthContextNotice] = useState<string>(() => {
+    if (loadStoredUser()) return '';
+    if (window.location.hash === '#resources') {
+      return 'Please log in to access ATIRC Resources.';
+    }
+    if (window.location.hash === '#track-application') {
+      return 'Please log in to track your applications.';
+    }
+    return '';
+  });
+  const [pendingProtectedRoute, setPendingProtectedRoute] = useState<string | null>(() => {
+    if (loadStoredUser()) return null;
+    if (window.location.hash === '#resources') return '#resources';
+    if (window.location.hash === '#track-application') return '#track-application';
+    return null;
+  });
   const [notifications, setNotifications] = useState<AppNotification[]>(INITIAL_NOTIFICATIONS);
   const [profileOpen, setProfileOpen] = useState(false);
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
@@ -175,6 +189,20 @@ export default function App() {
       }
       setCurrentPage('resources');
       window.history.replaceState(null, '', '#resources');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Protected Track Application page — requires login
+    if (href === '#track-application') {
+      if (!currentUser) {
+        setPendingProtectedRoute('#track-application');
+        setAuthContextNotice('Please log in to track your applications.');
+        setAuthModalMode('login');
+        return;
+      }
+      setCurrentPage('track-application');
+      window.history.replaceState(null, '', '#track-application');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -282,6 +310,14 @@ export default function App() {
       return;
     }
 
+    if (pendingProtectedRoute === '#track-application') {
+      setPendingProtectedRoute(null);
+      setCurrentPage('track-application');
+      window.history.replaceState(null, '', '#track-application');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setPendingProtectedRoute(null);
     if (currentPage === 'signup') {
       setCurrentPage('home');
@@ -300,7 +336,7 @@ export default function App() {
     }
     setPendingProtectedRoute(null);
     setAuthContextNotice('');
-    if (currentPage === 'resources') {
+    if (currentPage === 'resources' || currentPage === 'track-application') {
       setCurrentPage('home');
       window.history.replaceState(null, '', '#');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -392,6 +428,8 @@ export default function App() {
           <AboutPage onNavigate={navigate} />
         ) : currentPage === 'resources' && currentUser ? (
           <ResourcesPage onNavigate={navigate} />
+        ) : currentPage === 'track-application' && currentUser ? (
+          <TrackApplicationPage onNavigate={navigate} />
         ) : currentPage === 'careers' ? (
           <CareersPage
             view={careersView}
