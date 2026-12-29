@@ -15,6 +15,9 @@ interface AuthModalProps {
   isOpen: boolean;
   initialMode?: AuthModalMode;
   contextNotice?: string;
+  customHeading?: string;
+  customSubtitle?: string;
+  customSubtitleLine2?: string;
   onClose: () => void;
   onLoginSuccess?: (user: AuthenticatedUser) => void;
   onForgotPassword?: () => void;
@@ -46,6 +49,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   initialMode = 'login',
   contextNotice = '',
+  customHeading,
+  customSubtitle,
+  customSubtitleLine2,
   onClose,
   onLoginSuccess,
   onForgotPassword,
@@ -205,14 +211,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       ? 'Create your account'
       : mode === 'forgot'
         ? 'Reset your password'
-        : 'Log in to your account';
+        : customHeading || 'Log in to your account';
 
   const subtitle =
     mode === 'signup'
       ? 'Start your journey with ATIRC today.'
       : mode === 'forgot'
         ? 'Enter your email and we’ll send you a reset link.'
-        : 'Welcome back! Please enter your details.';
+        : customSubtitle || 'Welcome back! Please enter your details.';
+
+  const subtitleLine2 = mode === 'login' ? customSubtitleLine2 : undefined;
 
   const primaryLabel =
     mode === 'signup'
@@ -308,6 +316,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <p className="mt-2.5 sm:mt-3 font-sans font-normal text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-[#667085]">
                 {subtitle}
               </p>
+              {subtitleLine2 && (
+                <p className="mt-2 font-sans font-normal text-[14px] sm:text-[15.5px] leading-[22px] sm:leading-[24px] text-[#667085]">
+                  {subtitleLine2}
+                </p>
+              )}
               {contextNotice && mode === 'login' && (
                 <p
                   role="status"

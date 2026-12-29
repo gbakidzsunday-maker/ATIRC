@@ -24,6 +24,7 @@ import { GalleryPage } from './components/GalleryPage';
 import { NewsPage } from './components/NewsPage';
 import { ContactPage } from './components/ContactPage';
 import { ResourcesPage } from './components/ResourcesPage';
+import { LearningPage } from './components/LearningPage';
 import { ResearchPage } from './components/ResearchPage';
 import { ConsultancyPage } from './components/ConsultancyPage';
 import { TrackApplicationPage } from './components/TrackApplicationPage';
@@ -34,6 +35,7 @@ import { AppNotification, INITIAL_NOTIFICATIONS } from './data/resources';
 type PageRoute =
   | 'home'
   | 'about'
+  | 'learning'
   | 'research'
   | 'consultancy'
   | 'resources'
@@ -69,6 +71,9 @@ const loadStoredUser = (): AuthenticatedUser | null => {
 const getInitialRoute = (hasUser: boolean): PageRoute => {
   const hash = window.location.hash;
   if (hash === '#about') return 'about';
+  if (hash === '#learning' || hash === '#courses' || hash === '#pathway-learning') {
+    return 'learning';
+  }
   if (hash === '#research' || hash === '#pathway-research') return 'research';
   if (
     hash === '#consultancy' ||
@@ -156,6 +161,13 @@ export default function App() {
     if (window.location.hash === '#track-application') return '#track-application';
     return null;
   });
+  const [authModalCustomCopy, setAuthModalCustomCopy] = useState<{
+    heading: string;
+    subtitle: string;
+    subtitleLine2?: string;
+  } | null>(null);
+  const [pendingEnrolCourseId, setPendingEnrolCourseId] = useState<string | null>(null);
+  const [autoOpenEnrolCourseId, setAutoOpenEnrolCourseId] = useState<string | null>(null);
   const [notifications, setNotifications] = useState<AppNotification[]>(INITIAL_NOTIFICATIONS);
   const [profileOpen, setProfileOpen] = useState(false);
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
@@ -187,6 +199,14 @@ export default function App() {
     if (href === '#about') {
       setCurrentPage('about');
       window.history.replaceState(null, '', '#about');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Dedicated Learning page under What We Do
+    if (href === '#learning' || href === '#courses' || href === '#pathway-learning') {
+      setCurrentPage('learning');
+      window.history.replaceState(null, '', '#learning');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -333,6 +353,14 @@ export default function App() {
     setNotifications(INITIAL_NOTIFICATIONS);
     setAuthModalMode(null);
     setAuthContextNotice('');
+    setAuthModalCustomCopy(null);
+
+    if (pendingEnrolCourseId) {
+      setAutoOpenEnrolCourseId(pendingEnrolCourseId);
+      setPendingEnrolCourseId(null);
+      setPendingProtectedRoute(null);
+      return;
+    }
 
     if (pendingProtectedRoute === '#resources') {
       setPendingProtectedRoute(null);
@@ -418,12 +446,30 @@ export default function App() {
       return;
     }
     setAuthContextNotice('');
+    setAuthModalCustomCopy(null);
+    setPendingEnrolCourseId(null);
     setPendingProtectedRoute(null);
+    setAuthModalMode('login');
+  };
+
+  const handleRequestEnrolAuth = (courseId: string) => {
+    setAuthContextNotice('');
+    setPendingProtectedRoute(null);
+    setPendingEnrolCourseId(courseId);
+    setAuthModalCustomCopy({
+      heading: 'Continue to Enrolment',
+      subtitle: "You're one step closer to starting your learning journey.",
+      subtitleLine2: 'Sign in to your ATIRC account or create one to continue.',
+    });
     setAuthModalMode('login');
   };
 
   const handleSelectPathway = (id: PathwayId) => {
     setActiveTab(id);
+    if (id === 'learning') {
+      navigate('#learning');
+      return;
+    }
     if (id === 'research') {
       navigate('#research');
       return;
@@ -466,6 +512,14 @@ export default function App() {
       <main className="w-full">
         {currentPage === 'about' ? (
           <AboutPage onNavigate={navigate} />
+        ) : currentPage === 'learning' ? (
+          <LearningPage
+            currentUser={currentUser}
+            onNavigate={navigate}
+            onRequestEnrolAuth={handleRequestEnrolAuth}
+            autoOpenEnrolCourseId={autoOpenEnrolCourseId}
+            onClearAutoOpenEnrol={() => setAutoOpenEnrolCourseId(null)}
+          />
         ) : currentPage === 'research' ? (
           <ResearchPage currentUser={currentUser} onNavigate={navigate} />
         ) : currentPage === 'consultancy' ? (
@@ -539,20 +593,29 @@ export default function App() {
         isOpen={authModalMode !== null}
         initialMode={authModalMode ?? 'login'}
         contextNotice={authContextNotice}
+        customHeading={authModalCustomCopy?.heading}
+        customSubtitle={authModalCustomCopy?.subtitle}
+        customSubtitleLine2={authModalCustomCopy?.subtitleLine2}
         onClose={() => {
           setAuthModalMode(null);
           setAuthContextNotice('');
+          setAuthModalCustomCopy(null);
+          setPendingEnrolCourseId(null);
           setPendingProtectedRoute(null);
         }}
         onLoginSuccess={handleAuthSuccess}
         onForgotPassword={() => {
           setAuthModalMode(null);
           setAuthContextNotice('');
+          setAuthModalCustomCopy(null);
+          setPendingEnrolCourseId(null);
           navigate('#forgot-password');
         }}
         onSignUp={() => {
           setAuthModalMode(null);
           setAuthContextNotice('');
+          setAuthModalCustomCopy(null);
+          setPendingEnrolCourseId(null);
           navigate('#get-started');
         }}
       />
