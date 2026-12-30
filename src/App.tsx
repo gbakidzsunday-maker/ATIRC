@@ -25,9 +25,11 @@ import { NewsPage } from './components/NewsPage';
 import { ContactPage } from './components/ContactPage';
 import { ResourcesPage } from './components/ResourcesPage';
 import { LearningPage } from './components/LearningPage';
+import { IncubationPage } from './components/IncubationPage';
 import { ResearchPage } from './components/ResearchPage';
 import { ConsultancyPage } from './components/ConsultancyPage';
 import { TrackApplicationPage } from './components/TrackApplicationPage';
+import { NotFoundPage } from './components/NotFoundPage';
 import { ProfileModal } from './components/ProfileModal';
 import { NewsCardItem, PathwayId } from './data/content';
 import { AppNotification, INITIAL_NOTIFICATIONS } from './data/resources';
@@ -36,6 +38,7 @@ type PageRoute =
   | 'home'
   | 'about'
   | 'learning'
+  | 'incubation'
   | 'research'
   | 'consultancy'
   | 'resources'
@@ -45,7 +48,8 @@ type PageRoute =
   | 'news'
   | 'contact'
   | 'reset-password'
-  | 'signup';
+  | 'signup'
+  | 'not-found';
 
 const AUTH_STORAGE_KEY = 'atirc_user';
 
@@ -68,12 +72,31 @@ const loadStoredUser = (): AuthenticatedUser | null => {
   return null;
 };
 
+const HOME_SECTION_HASHES = new Set([
+  '',
+  '#',
+  '#home',
+  '#top',
+  '#who-we-are',
+  '#what-we-do',
+  '#latest-updates',
+  '#testimonials',
+  '#faq',
+  '#footer',
+]);
+
 const getInitialRoute = (hasUser: boolean): PageRoute => {
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path !== '' && path !== '/index.html') {
+    return 'not-found';
+  }
   const hash = window.location.hash;
+  if (hash === '#404' || hash === '#not-found') return 'not-found';
   if (hash === '#about') return 'about';
   if (hash === '#learning' || hash === '#courses' || hash === '#pathway-learning') {
     return 'learning';
   }
+  if (hash === '#incubation' || hash === '#pathway-incubation') return 'incubation';
   if (hash === '#research' || hash === '#pathway-research') return 'research';
   if (
     hash === '#consultancy' ||
@@ -99,7 +122,8 @@ const getInitialRoute = (hasUser: boolean): PageRoute => {
   if (hash === '#get-started' || hash === '#verify-email' || hash === '#create-account') {
     return 'signup';
   }
-  return 'home';
+  if (HOME_SECTION_HASHES.has(hash)) return 'home';
+  return 'not-found';
 };
 
 const getInitialResetStep = (): PasswordResetStep => {
@@ -188,10 +212,25 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [currentPage, pendingScroll]);
 
+  useEffect(() => {
+    const onHashChange = () => {
+      setCurrentPage(getInitialRoute(Boolean(currentUser)));
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [currentUser]);
+
   const navigate = (href: string) => {
     if (href === '#home' || href === '#top') {
       setCurrentPage('home');
-      window.history.replaceState(null, '', '#');
+      window.history.replaceState(null, '', '/#');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (href === '#404' || href === '#not-found') {
+      setCurrentPage('not-found');
+      window.history.replaceState(null, '', '#404');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -207,6 +246,14 @@ export default function App() {
     if (href === '#learning' || href === '#courses' || href === '#pathway-learning') {
       setCurrentPage('learning');
       window.history.replaceState(null, '', '#learning');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Dedicated Incubation page under What We Do
+    if (href === '#incubation' || href === '#pathway-incubation') {
+      setCurrentPage('incubation');
+      window.history.replaceState(null, '', '#incubation');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -470,6 +517,10 @@ export default function App() {
       navigate('#learning');
       return;
     }
+    if (id === 'incubation') {
+      navigate('#incubation');
+      return;
+    }
     if (id === 'research') {
       navigate('#research');
       return;
@@ -497,7 +548,11 @@ export default function App() {
 
       {!isStandaloneApplyForm && !isPasswordResetPage && !isCreateAccountSplit && (
         <Navigation
-          activePage={currentPage === 'signup' ? 'home' : currentPage}
+          activePage={
+            currentPage === 'signup' || currentPage === 'not-found'
+              ? 'home'
+              : currentPage
+          }
           currentUser={currentUser}
           notifications={notifications}
           onMarkNotificationsRead={handleMarkNotificationsRead}
@@ -520,6 +575,8 @@ export default function App() {
             autoOpenEnrolCourseId={autoOpenEnrolCourseId}
             onClearAutoOpenEnrol={() => setAutoOpenEnrolCourseId(null)}
           />
+        ) : currentPage === 'incubation' ? (
+          <IncubationPage currentUser={currentUser} onNavigate={navigate} />
         ) : currentPage === 'research' ? (
           <ResearchPage currentUser={currentUser} onNavigate={navigate} />
         ) : currentPage === 'consultancy' ? (
@@ -556,6 +613,8 @@ export default function App() {
             onGoHome={() => navigate('#home')}
             onAccountCreated={handleAuthSuccess}
           />
+        ) : currentPage === 'not-found' ? (
+          <NotFoundPage onGoHome={() => navigate('#home')} />
         ) : (
           <>
             <HeroSection
