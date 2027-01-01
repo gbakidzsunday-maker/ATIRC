@@ -31,6 +31,15 @@
   --color-name-dark: #0f1125;
   --color-strip-fallback: #ababab;
   --color-pathway-tint: #faedf0;
+  --color-accent: #cf1c25;
+  --color-label: #344054;
+  --color-muted: #667085;
+  --color-placeholder: #98a2b3;
+  --color-border: #d0d5dd;
+  --color-border-light: #eaecf0;
+  --color-surface: #f9fafb;
+  --color-success: #16a34a;
+  --color-danger: #b42318;
 
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Droid Serif", "Noto Serif", Georgia, serif;

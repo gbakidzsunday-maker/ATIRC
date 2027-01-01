@@ -765,25 +765,24 @@ export const LearningPage: React.FC<LearningPageProps> = ({
     <div className="w-full bg-white">
       {view === 'landing' ? (
         <>
-          {/* Split Hero matching image_5b3440ed.png */}
-          <section className="relative w-full overflow-hidden bg-white -mt-[68px] sm:-mt-[88px] pt-[98px] sm:pt-[124px]">
-            {/* Right Crimson Wave Backdrop extending behind the top nav */}
+          {/* Split Hero matching Figma reference (Frame 2087328409) */}
+          <section className="relative w-full overflow-x-clip bg-white -mt-[68px] sm:-mt-[88px] pt-[98px] sm:pt-[124px]">
+            {/* Right #771F02 illustrated backdrop extending behind the top nav */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden lg:block absolute top-0 right-0 bottom-0 w-[41%] xl:w-[40%] bg-[#6d0b10] overflow-hidden"
+              className="pointer-events-none hidden lg:block absolute top-0 right-0 bottom-0 w-[41.6%] bg-[#771F02] overflow-hidden"
             >
               <img
-                src="/assets/media/image_1dcd9413.png"
+                src="/assets/aistudio/image_272154ca.png"
                 alt=""
-                className="w-full h-full object-cover object-center opacity-45 mix-blend-multiply"
+                className="w-full h-full object-cover object-bottom"
               />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(243,31,39,0.22),rgba(60,6,9,0.68))]" />
             </div>
 
-            <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 sm:pt-8 lg:pt-12 pb-12 sm:pb-16 lg:pb-0">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 sm:pt-6 lg:pt-4 pb-16 sm:pb-20 lg:pb-0">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-4 items-end">
                 {/* Left Copy + Search */}
-                <div className="lg:col-span-6 lg:pb-16">
+                <div className="lg:col-span-6 lg:self-center lg:py-20 xl:py-24">
                   <nav
                     aria-label="Breadcrumb"
                     className="flex flex-wrap items-center gap-1.5 font-sans text-[13px] sm:text-[14px] text-[#667085] mb-4 sm:mb-5"
@@ -846,24 +845,32 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                   </form>
                 </div>
 
-                {/* Right Editorial Portrait + Floating Stat Cards */}
-                <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-                  <div className="relative w-full max-w-[440px] lg:max-w-[470px]">
-                    {/* Portrait Backdrop Frame on mobile/tablet */}
-                    <div className="relative w-full aspect-[4/4.35] lg:aspect-[4/4.5] rounded-[20px] lg:rounded-b-none lg:rounded-t-[24px] overflow-hidden shadow-[0_22px_54px_rgba(16,24,40,0.16)] bg-[#f4eaec]">
+                {/* Right Cutout Portrait + Floating Stat Cards */}
+                <div className="lg:col-span-6 relative flex justify-center lg:justify-end self-end">
+                  <div className="relative w-full max-w-[440px] sm:max-w-[470px] lg:max-w-[540px] xl:max-w-[560px]">
+                    {/* Mobile / Tablet rounded #771F02 illustrated panel behind cutout */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none lg:hidden absolute inset-x-0 top-[6%] bottom-0 rounded-[20px] bg-[#771F02] overflow-hidden shadow-[0_22px_54px_rgba(48,5,5,0.2)]"
+                    >
                       <img
-                        src="/assets/careers/apply-portrait.png"
-                        alt="ATIRC learner working on a laptop"
-                        className="w-full h-full object-cover object-top"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
+                        src="/assets/aistudio/image_272154ca.png"
+                        alt=""
+                        className="w-full h-full object-cover object-bottom"
                       />
                     </div>
 
-                    {/* Floating Stat Card 1: Top-left dark maroon */}
-                    <div className="absolute top-6 sm:top-10 -left-1 sm:-left-8 lg:-left-12 rounded-[10px] bg-[#1c0607] text-white px-4 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
+                    {/* Portrait container flush with bottom edge */}
+                    <div className="relative z-10 w-full flex justify-center lg:justify-center xl:justify-end overflow-hidden pt-4 lg:pt-2 lg:pr-2 xl:pr-4">
+                      <img
+                        src="/assets/aistudio/image_9e101866.png"
+                        alt="ATIRC learner holding a laptop"
+                        className="relative block w-[96%] sm:w-[92%] lg:w-[88%] xl:w-[90%] max-w-[490px] h-auto object-contain object-bottom -mb-[8%] lg:-mb-[9%] select-none pointer-events-none"
+                      />
+                    </div>
+
+                    {/* Floating Stat Card 1: Upper-left dark espresso straddling #771F02 left edge */}
+                    <div className="absolute z-20 top-[21%] sm:top-[22%] lg:top-[20%] left-1 sm:-left-4 lg:left-[8%] xl:left-[6%] rounded-[10px] bg-[#240702] text-white px-4 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
                       <p className="font-display font-bold text-[22px] sm:text-[26px] leading-none">
                         10+
                       </p>
@@ -872,8 +879,8 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                       </p>
                     </div>
 
-                    {/* Floating Stat Card 2: Middle-right white */}
-                    <div className="absolute right-2 sm:-right-6 bottom-[112px] sm:bottom-[138px] rounded-[10px] bg-white border border-[#eaecf0] px-4 py-3 shadow-[0_14px_34px_rgba(16,24,40,0.14)]">
+                    {/* Floating Stat Card 2: Middle-right white inside #771F02 panel */}
+                    <div className="absolute z-20 right-2 sm:right-3 lg:right-[6%] xl:right-[4%] top-[53%] sm:top-[52%] lg:top-[50%] rounded-[10px] bg-white border border-[#eaecf0] px-4 py-3 shadow-[0_14px_34px_rgba(16,24,40,0.14)]">
                       <p className="font-display font-bold text-[22px] sm:text-[26px] leading-none text-[#101828]">
                         20+
                       </p>
@@ -882,8 +889,8 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                       </p>
                     </div>
 
-                    {/* Floating Learner Avatar Pill */}
-                    <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[270px] rounded-[12px] bg-white border border-[#eaecf0] px-3.5 py-2.5 shadow-[0_14px_34px_rgba(16,24,40,0.14)]">
+                    {/* Floating Learner Avatar Card: Bottom-left overlapping blush band below */}
+                    <div className="absolute z-20 bottom-0 translate-y-[46%] sm:translate-y-[42%] lg:translate-y-[44%] left-3 sm:left-4 lg:left-[12%] xl:left-[10%] w-[calc(100%-24px)] max-w-[268px] rounded-[12px] bg-white border border-[#eaecf0] px-4 py-3 shadow-[0_14px_34px_rgba(16,24,40,0.12)]">
                       <div className="flex items-center -space-x-2">
                         {AVATAR_STACK.map((src, idx) => (
                           <img
@@ -894,7 +901,7 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                             style={{ zIndex: idx + 1 }}
                           />
                         ))}
-                        <span className="relative z-10 inline-flex items-center justify-center h-7 px-2 rounded-full bg-[#f31f27] text-white font-sans font-bold text-[10.5px] ring-2 ring-white">
+                        <span className="relative z-10 inline-flex items-center justify-center h-7 px-2 rounded-full bg-[#fdeceb] text-[#f31f27] font-sans font-bold text-[10.5px] ring-2 ring-white">
                           50+
                         </span>
                       </div>
@@ -909,7 +916,7 @@ export const LearningPage: React.FC<LearningPageProps> = ({
           </section>
 
           {/* Find A Course That Fits Your Goals */}
-          <section className="w-full bg-[#fdf6f7] py-16 sm:py-20 lg:py-24">
+          <section className="w-full bg-[#fdf6f7] pt-24 sm:pt-28 lg:pt-28 pb-16 sm:pb-20 lg:pb-24">
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-12">
                 <div>

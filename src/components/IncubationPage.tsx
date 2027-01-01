@@ -243,7 +243,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
           />
 
           <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-            {/* Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 font-sans text-[13.5px] sm:text-[14px] text-[#667085]"
@@ -261,7 +260,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
               <span className="font-semibold text-[#101828]">Incubation</span>
             </nav>
 
-            {/* Hero Copy */}
             <div className="mt-7 sm:mt-9 max-w-[740px]">
               <h1 className="font-display font-bold text-[34px] sm:text-[44px] lg:text-[48px] leading-[1.15] tracking-[-0.02em] text-[#101828]">
                 Turning{' '}
@@ -296,7 +294,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
                   className={`absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] ${area.imageClassName ?? 'object-center'}`}
                 />
 
-                {/* Bottom dark gradient scrim */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/72 via-[38%] to-transparent"
@@ -451,7 +448,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_420px] gap-10 lg:gap-12 xl:gap-16 items-start">
             {/* Left Column: 2-Step Application Form */}
             <div className="min-w-0">
-              {/* Step Header */}
               <div className="flex items-center justify-between gap-4">
                 <h2 className="font-sans font-semibold text-[18px] sm:text-[20px] text-[#101828]">
                   Kindly fill the form below
@@ -462,7 +458,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
                 </span>
               </div>
 
-              {/* 2-Segment Progress Bar */}
               <div className="mt-5 grid grid-cols-2 gap-4">
                 <button
                   type="button"
@@ -515,7 +510,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
 
               {step === 1 ? (
                 <form onSubmit={handleNextStep} className="mt-8 sm:mt-10 space-y-8">
-                  {/* Section 1: Idea Details */}
                   <div>
                     <h3 className="font-sans font-semibold text-[18px] sm:text-[20px] text-[#101828]">
                       1. Tell Us About Your Incubation Idea
@@ -605,14 +599,12 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
                     </div>
                   </div>
 
-                  {/* Section 2: Supporting Documents */}
                   <div className="pt-8 border-t border-[#eaecf0]">
                     <h3 className="font-sans font-semibold text-[18px] sm:text-[20px] text-[#101828]">
                       2. Upload Supporting Documents
                     </h3>
 
                     <div className="mt-5 space-y-6">
-                      {/* Venture Image / Logo */}
                       <div>
                         <span className="block font-sans text-[14px] font-medium text-[#344054]">
                           Upload Venture Image / Logo
@@ -673,7 +665,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
                         )}
                       </div>
 
-                      {/* Startup Pitch Deck */}
                       <div>
                         <span className="block font-sans text-[14px] font-medium text-[#344054]">
                           Startup Pitch Deck
@@ -736,7 +727,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
                     </div>
                   </div>
 
-                  {/* Next CTA */}
                   <button
                     type="submit"
                     className="w-full h-[50px] rounded-[8px] bg-[#f31f27] hover:bg-[#cf1c25] font-sans text-[15px] font-semibold text-white transition-colors cursor-pointer shadow-[0_4px_12px_rgba(243,31,39,0.2)]"
@@ -749,7 +739,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
                   onSubmit={handleSubmitApplication}
                   className="mt-8 sm:mt-10 space-y-8"
                 >
-                  {/* Section 1: Applicant Details */}
                   <div>
                     <h3 className="font-sans font-semibold text-[18px] sm:text-[20px] text-[#101828]">
                       1. Let&apos;s Get to Know You
@@ -882,7 +871,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
                     </div>
                   </div>
 
-                  {/* Section 2: Password or Signed-in Notice */}
                   <div className="pt-8 border-t border-[#eaecf0]">
                     <h3 className="font-sans font-semibold text-[18px] sm:text-[20px] text-[#101828]">
                       {currentUser ? '2. Account Verification' : '2. Create Password'}
@@ -964,7 +952,6 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
                     )}
                   </div>
 
-                  {/* Action Buttons */}
                   <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                     <button
                       type="button"
@@ -989,37 +976,36 @@ export const IncubationPage: React.FC<IncubationPageProps> = ({
               )}
             </div>
 
-            {/* Right Column: Sticky Selected-Area Preview Card */}
+            {/* Right Column: Sticky Selected-Area Preview Card (sharp frame + inset frosted overlay) */}
             <aside className="lg:sticky lg:top-[112px]">
-              <div className="relative rounded-[14px] overflow-hidden bg-[#101828] aspect-[4/4.6] sm:aspect-[4/4.4] min-h-[380px] sm:min-h-[450px] flex flex-col justify-between shadow-[0_14px_38px_rgba(16,24,40,0.12)]">
+              <div className="relative rounded-[14px] overflow-hidden bg-[#101828] aspect-[4/4.5] min-h-[400px] sm:min-h-[460px] flex flex-col p-[20px] pt-[38px] pb-[24px] sm:px-[24px] sm:pt-[42px] sm:pb-[28px] shadow-[0_14px_38px_rgba(16,24,40,0.12)]">
                 <img
                   key={selectedArea.id}
                   src={selectedArea.image}
                   alt={selectedArea.title}
-                  className={`absolute inset-0 w-full h-full object-cover blur-[3px] scale-[1.08] transition-all duration-300 ${selectedArea.imageClassName ?? 'object-center'}`}
+                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-300 ${selectedArea.imageClassName ?? 'object-center'}`}
                 />
 
-                {/* Soft scrim matching frosted editorial card */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-[48%] to-black/15"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10"
                 />
 
-                {/* Top-left white ATIRC logo badge */}
-                <div className="relative z-10 p-6 sm:p-7">
-                  <div className="inline-flex items-center rounded-[6px] bg-white px-3 py-1.5 shadow-[0_4px_12px_rgba(16,24,40,0.14)]">
-                    <AtircLogo variant="dark" className="w-[82px] h-[22px]" />
+                <div className="relative z-10 flex-1 rounded-[10px] border border-white/25 bg-black/22 backdrop-blur-[14px] bg-gradient-to-t from-black/55 via-black/18 to-black/15 p-5 sm:p-7 flex flex-col justify-between shadow-[0_8px_32px_rgba(0,0,0,0.18)]">
+                  <div>
+                    <div className="inline-flex items-center rounded-[4px] bg-white px-3.5 py-2 shadow-[0_4px_14px_rgba(16,24,40,0.12)]">
+                      <AtircLogo variant="dark" className="w-[82px] h-[22px]" />
+                    </div>
                   </div>
-                </div>
 
-                {/* Bottom Selected Area Title & Description */}
-                <div className="relative z-10 p-6 sm:p-7">
-                  <h3 className="font-display font-bold text-[28px] sm:text-[32px] leading-[1.15] text-white">
-                    {selectedArea.title}
-                  </h3>
-                  <p className="mt-2.5 font-sans text-[14.5px] leading-[1.55] text-white/92">
-                    {selectedArea.description}
-                  </p>
+                  <div className="pt-8">
+                    <h3 className="font-display font-bold text-[28px] sm:text-[34px] leading-[1.12] tracking-[-0.01em] text-white">
+                      {selectedArea.title}
+                    </h3>
+                    <p className="mt-3 font-sans text-[14.5px] sm:text-[15px] leading-[1.55] text-white/95">
+                      {selectedArea.description}
+                    </p>
+                  </div>
                 </div>
               </div>
             </aside>

@@ -4,7 +4,12 @@ export type ApplicationType =
   | 'Research'
   | 'Incubation'
   | 'Internship'
-  | 'Job Application';
+  | 'Job Application'
+  | 'Consultancy';
+
+export const normalizeTrackerStatus = (
+  status: ApplicationStatus | 'New'
+): ApplicationStatus => (status === 'New' ? 'Under Review' : status);
 
 export interface ApplicationTimelineStep {
   label: string;
@@ -41,6 +46,7 @@ export const APPLICATION_TYPE_OPTIONS: ApplicationType[] = [
   'Incubation',
   'Internship',
   'Job Application',
+  'Consultancy',
 ];
 
 export const INITIAL_APPLICATIONS: TrackedApplication[] = [
