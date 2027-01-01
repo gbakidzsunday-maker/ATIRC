@@ -14,12 +14,15 @@ import {
   Clock,
   Code2,
   Copy,
+  CreditCard,
   Database,
   GitBranch,
   GraduationCap,
   Info,
   LayoutGrid,
   List,
+  Loader2,
+  Lock,
   Mail,
   MapPin,
   Minus,
@@ -52,6 +55,13 @@ import {
   LEARNER_FEEDBACKS,
   LEARNING_FAQS,
 } from '../data/courses';
+import {
+  generatePaystackReference,
+  isPaystackConfigured,
+  openPaystackPopup,
+  recordCourseEnrolment,
+  verifyPaystackTransaction,
+} from '../lib/paystack';
 
 type LearningView = 'landing' | 'catalog' | 'detail';
 
@@ -508,6 +518,9 @@ export const LearningPage: React.FC<LearningPageProps> = ({
   const [enrolModalCourse, setEnrolModalCourse] = useState<CourseItem | null>(null);
   const [enrolRef, setEnrolRef] = useState<string | null>(null);
   const [enrolError, setEnrolError] = useState('');
+  const [enrolNotice, setEnrolNotice] = useState('');
+  const [paymentChannel, setPaymentChannel] = useState<string | null>(null);
+  const [paymentStage, setPaymentStage] = useState<'idle' | 'opening' | 'popup' | 'verifying'>('idle');
   const [enrolForm, setEnrolForm] = useState<EnrolFormState>({
     fullName: '',
     email: '',
@@ -517,15 +530,17 @@ export const LearningPage: React.FC<LearningPageProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && paymentStage === 'idle') {
         setEnrolModalCourse(null);
         setEnrolRef(null);
         setEnrolError('');
+        setEnrolNotice('');
+        setPaymentChannel(null);
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [paymentStage]);
 
   // Automatically open Enrolment modal after user completes "Continue to Enrolment" sign-in
   useEffect(() => {
@@ -716,9 +731,13 @@ export const LearningPage: React.FC<LearningPageProps> = ({
   };
 
   const closeEnrolModal = () => {
+    if (paymentStage === 'opening' || paymentStage === 'verifying') return;
     setEnrolModalCourse(null);
     setEnrolRef(null);
     setEnrolError('');
+    setEnrolNotice('');
+    setPaymentChannel(null);
+    setPaymentStage('idle');
   };
 
   const handleCopyCourseLink = (course: CourseItem) => {
@@ -732,15 +751,113 @@ export const LearningPage: React.FC<LearningPageProps> = ({
     window.setTimeout(() => setCopiedLink(false), 2200);
   };
 
-  const handleEnrolSubmit = (e: React.FormEvent) => {
+  const handleEnrolSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!enrolForm.fullName.trim() || !enrolForm.email.trim()) {
-      setEnrolError('Please enter your full name and email address to complete enrolment.');
+    if (!enrolModalCourse) return;
+
+    const fullName = enrolForm.fullName.trim();
+    const email = enrolForm.email.trim();
+    const phone = enrolForm.phone.trim();
+
+    if (!fullName || !email) {
+      setEnrolError('Please enter your full name and email address to continue.');
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setEnrolError('Please enter a valid email address for your payment receipt.');
+      return;
+    }
+
     setEnrolError('');
-    const suffix = String(Math.floor(100 + Math.random() * 900));
-    setEnrolRef(`LRN-2026-${suffix}`);
+    setEnrolNotice('');
+
+    // Free courses bypass Paystack checkout directly.
+    if (enrolModalCourse.price <= 0) {
+      const ref = generatePaystackReference();
+      recordCourseEnrolment({
+        id: ref,
+        courseId: enrolModalCourse.id,
+        courseTitle: enrolModalCourse.title,
+        learnerName: fullName,
+        learnerEmail: email,
+        learnerPhone: phone,
+        amount: 0,
+        paymentState: 'Free',
+      });
+      setPaymentChannel(null);
+      setEnrolRef(ref);
+      return;
+    }
+
+    if (!isPaystackConfigured()) {
+      setEnrolError(
+        'Paystack checkout is not configured yet. Add VITE_PAYSTACK_PUBLIC_KEY in your environment variables (AI Studio Secrets or Vercel) to launch the Paystack payment popup.'
+      );
+      return;
+    }
+
+    const reference = generatePaystackReference();
+    const course = enrolModalCourse;
+    setPaymentStage('opening');
+
+    try {
+      await openPaystackPopup({
+        email,
+        fullName,
+        phone,
+        courseId: course.id,
+        courseTitle: course.title,
+        amountNaira: course.price,
+        reference,
+        onSuccess: (response) => {
+          setPaymentStage('verifying');
+          void verifyPaystackTransaction(response.reference || reference, course.price)
+            .then((result) => {
+              if (!result.verified) {
+                setEnrolError(
+                  result.error ||
+                    'Payment could not be verified. Contact support with reference ' +
+                      (response.reference || reference)
+                );
+                setPaymentStage('idle');
+                return;
+              }
+              recordCourseEnrolment({
+                id: response.reference || reference,
+                courseId: course.id,
+                courseTitle: course.title,
+                learnerName: fullName,
+                learnerEmail: email,
+                learnerPhone: phone,
+                amount: course.price,
+                paymentState: 'Paid',
+              });
+              setPaymentChannel(result.channel ?? 'Paystack');
+              setEnrolRef(response.reference || reference);
+              setPaymentStage('idle');
+            })
+            .catch(() => {
+              setEnrolError(
+                'Payment verification failed. Contact support with reference ' +
+                  (response.reference || reference)
+              );
+              setPaymentStage('idle');
+            });
+        },
+        onClose: () => {
+          setPaymentStage('idle');
+          setEnrolNotice('Payment popup closed before completion. You can try again anytime.');
+        },
+      });
+      setPaymentStage('popup');
+    } catch (err) {
+      setPaymentStage('idle');
+      setEnrolError(
+        err instanceof Error
+          ? err.message
+          : 'Could not launch Paystack checkout. Please try again.'
+      );
+    }
   };
 
   const detailMeta = selectedCourse ? getCourseDetailMeta(selectedCourse) : null;
@@ -1363,8 +1480,15 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                     onClick={() => handleEnrollClick(selectedCourse)}
                     className="mt-5 w-full h-[50px] rounded-[8px] bg-[#f31f27] hover:bg-[#cf1c25] active:bg-[#b5171f] font-sans text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(243,31,39,0.22)] transition-colors cursor-pointer"
                   >
-                    Enroll Now
+                    {selectedCourse.price > 0 ? 'Enroll & Pay with Paystack' : 'Enroll for Free'}
                   </button>
+
+                  {selectedCourse.price > 0 && (
+                    <p className="mt-2.5 flex items-center justify-center gap-1.5 font-sans text-[11.5px] font-medium text-[#667085]">
+                      <Lock className="w-3.5 h-3.5 text-[#16a34a]" />
+                      <span>Secured by Paystack · Card, Transfer & USSD</span>
+                    </p>
+                  )}
 
                   <p className="mt-3 font-sans text-[12px] leading-[18px] text-[#667085]">
                     <strong className="font-semibold text-[#101828]">Note:</strong>{' '}
@@ -2146,17 +2270,19 @@ export const LearningPage: React.FC<LearningPageProps> = ({
         </>
       )}
 
-      {/* Enrolment Form Modal (opened after Continue to Enrolment sign-in) */}
+      {/* Enrolment & Paystack Checkout Modal */}
       {enrolModalCourse && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="enrol-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#101828]/60 backdrop-blur-[2px]"
+          className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#101828]/60 backdrop-blur-[2px] ${
+            paymentStage === 'popup' ? 'pointer-events-none opacity-0' : 'opacity-100'
+          } transition-opacity`}
           onClick={closeEnrolModal}
         >
           <div
-            className="w-full max-w-[600px] max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[16px] bg-white border border-[#eaecf0] shadow-[0_24px_64px_rgba(16,24,40,0.28)]"
+            className="w-full max-w-[600px] max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[16px] bg-white border border-[#eaecf0] shadow-[0_24px_64px_rgba(16,24,40,0.28)] pointer-events-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative h-[160px] sm:h-[180px] w-full overflow-hidden bg-[#180405]">
@@ -2172,8 +2298,9 @@ export const LearningPage: React.FC<LearningPageProps> = ({
               <button
                 type="button"
                 aria-label="Close enrolment modal"
+                disabled={paymentStage === 'opening' || paymentStage === 'verifying'}
                 onClick={closeEnrolModal}
-                className="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white backdrop-blur-sm transition-colors cursor-pointer"
+                className="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white backdrop-blur-sm transition-colors cursor-pointer disabled:opacity-50"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2196,20 +2323,45 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <h3 className="mt-4 font-display font-bold text-[22px] text-[#101828]">
-                  Enrolment Request Submitted
+                  {enrolModalCourse.price > 0
+                    ? 'Payment Confirmed & Enrolment Complete'
+                    : 'Enrolment Confirmed'}
                 </h3>
-                <p className="mt-2 font-sans text-[14.5px] leading-[22px] text-[#475467] max-w-[430px] mx-auto">
-                  We have reserved your spot in{' '}
+                <p className="mt-2 font-sans text-[14.5px] leading-[22px] text-[#475467] max-w-[440px] mx-auto">
+                  Your seat in{' '}
                   <strong className="font-semibold text-[#101828]">
                     {enrolModalCourse.title}
-                  </strong>
-                  . Check{' '}
+                  </strong>{' '}
+                  is secured. Receipt and onboarding details have been sent to{' '}
                   <strong className="font-semibold text-[#101828] break-all">
                     {enrolForm.email}
-                  </strong>{' '}
-                  for onboarding instructions (Ref:{' '}
-                  <span className="tabular-nums font-medium">{enrolRef}</span>).
+                  </strong>
+                  .
                 </p>
+
+                <div className="mt-5 rounded-[10px] border border-[#eaecf0] bg-[#f9fafb] p-4 text-left max-w-[420px] mx-auto space-y-2 text-[13px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#667085]">Reference</span>
+                    <span className="font-mono font-semibold text-[#101828] break-all">
+                      {enrolRef}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#667085]">Amount</span>
+                    <span className="font-semibold text-[#16a34a] tabular-nums">
+                      {formatNaira(enrolModalCourse.price)}
+                    </span>
+                  </div>
+                  {paymentChannel && (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#667085]">Payment Method</span>
+                      <span className="font-medium text-[#101828] capitalize">
+                        {paymentChannel} (Paystack)
+                      </span>
+                    </div>
+                  )}
+                </div>
+
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
@@ -2234,7 +2386,9 @@ export const LearningPage: React.FC<LearningPageProps> = ({
               <form onSubmit={handleEnrolSubmit} className="p-5 sm:p-6 space-y-4">
                 <div>
                   <h3 className="font-display font-bold text-[20px] text-[#101828]">
-                    Complete Your Enrolment
+                    {enrolModalCourse.price > 0
+                      ? 'Enrol & Pay Securely'
+                      : 'Complete Your Free Enrolment'}
                   </h3>
                   <p className="mt-1 font-sans text-[13.5px] text-[#667085]">
                     {enrolModalCourse.cohortStart} · {enrolModalCourse.type} ·{' '}
@@ -2245,8 +2399,20 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                 </div>
 
                 {enrolError && (
-                  <p className="rounded-[8px] border border-[#fecdca] bg-[#fef3f2] px-3.5 py-2.5 font-sans text-[13.5px] text-[#b42318]">
+                  <p
+                    role="alert"
+                    className="rounded-[8px] border border-[#fecdca] bg-[#fef3f2] px-3.5 py-2.5 font-sans text-[13.5px] text-[#b42318]"
+                  >
                     {enrolError}
+                  </p>
+                )}
+
+                {enrolNotice && !enrolError && (
+                  <p
+                    role="status"
+                    className="rounded-[8px] border border-[#fed7aa] bg-[#fff7ed] px-3.5 py-2.5 font-sans text-[13.5px] text-[#c2410c]"
+                  >
+                    {enrolNotice}
                   </p>
                 )}
 
@@ -2257,12 +2423,13 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                     </span>
                     <input
                       type="text"
+                      disabled={paymentStage !== 'idle'}
                       value={enrolForm.fullName}
                       onChange={(e) =>
                         setEnrolForm((prev) => ({ ...prev, fullName: e.target.value }))
                       }
                       placeholder="Your full name"
-                      className="mt-1.5 w-full h-[44px] rounded-[8px] border border-[#d0d5dd] px-3.5 font-sans text-[14px] text-[#101828] placeholder:text-[#98a2b3] focus:outline-none focus:ring-2 focus:ring-[#f31f27]/20 focus:border-[#f31f27]"
+                      className="mt-1.5 w-full h-[44px] rounded-[8px] border border-[#d0d5dd] px-3.5 font-sans text-[14px] text-[#101828] placeholder:text-[#98a2b3] focus:outline-none focus:ring-2 focus:ring-[#f31f27]/20 focus:border-[#f31f27] disabled:bg-[#f9fafb]"
                     />
                   </label>
                   <label className="block">
@@ -2271,12 +2438,13 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                     </span>
                     <input
                       type="email"
+                      disabled={paymentStage !== 'idle'}
                       value={enrolForm.email}
                       onChange={(e) =>
                         setEnrolForm((prev) => ({ ...prev, email: e.target.value }))
                       }
                       placeholder="you@example.com"
-                      className="mt-1.5 w-full h-[44px] rounded-[8px] border border-[#d0d5dd] px-3.5 font-sans text-[14px] text-[#101828] placeholder:text-[#98a2b3] focus:outline-none focus:ring-2 focus:ring-[#f31f27]/20 focus:border-[#f31f27]"
+                      className="mt-1.5 w-full h-[44px] rounded-[8px] border border-[#d0d5dd] px-3.5 font-sans text-[14px] text-[#101828] placeholder:text-[#98a2b3] focus:outline-none focus:ring-2 focus:ring-[#f31f27]/20 focus:border-[#f31f27] disabled:bg-[#f9fafb]"
                     />
                   </label>
                 </div>
@@ -2288,12 +2456,13 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                     </span>
                     <input
                       type="tel"
+                      disabled={paymentStage !== 'idle'}
                       value={enrolForm.phone}
                       onChange={(e) =>
                         setEnrolForm((prev) => ({ ...prev, phone: e.target.value }))
                       }
                       placeholder="+234 800 000 0000"
-                      className="mt-1.5 w-full h-[44px] rounded-[8px] border border-[#d0d5dd] px-3.5 font-sans text-[14px] text-[#101828] placeholder:text-[#98a2b3] focus:outline-none focus:ring-2 focus:ring-[#f31f27]/20 focus:border-[#f31f27]"
+                      className="mt-1.5 w-full h-[44px] rounded-[8px] border border-[#d0d5dd] px-3.5 font-sans text-[14px] text-[#101828] placeholder:text-[#98a2b3] focus:outline-none focus:ring-2 focus:ring-[#f31f27]/20 focus:border-[#f31f27] disabled:bg-[#f9fafb]"
                     />
                   </label>
                   <label className="block">
@@ -2301,11 +2470,12 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                       Current Experience
                     </span>
                     <select
+                      disabled={paymentStage !== 'idle'}
                       value={enrolForm.experience}
                       onChange={(e) =>
                         setEnrolForm((prev) => ({ ...prev, experience: e.target.value }))
                       }
-                      className="mt-1.5 w-full h-[44px] rounded-[8px] border border-[#d0d5dd] bg-white px-3.5 font-sans text-[14px] text-[#101828] focus:outline-none focus:ring-2 focus:ring-[#f31f27]/20 focus:border-[#f31f27]"
+                      className="mt-1.5 w-full h-[44px] rounded-[8px] border border-[#d0d5dd] bg-white px-3.5 font-sans text-[14px] text-[#101828] focus:outline-none focus:ring-2 focus:ring-[#f31f27]/20 focus:border-[#f31f27] disabled:bg-[#f9fafb]"
                     >
                       {COURSE_LEVELS.map((lvl) => (
                         <option key={lvl} value={lvl}>
@@ -2316,19 +2486,62 @@ export const LearningPage: React.FC<LearningPageProps> = ({
                   </label>
                 </div>
 
+                {enrolModalCourse.price > 0 && (
+                  <div className="rounded-[10px] border border-[#eaecf0] bg-[#f9fafb] p-4 space-y-2">
+                    <div className="flex items-center justify-between text-[13.5px]">
+                      <span className="text-[#475467]">Course Fee</span>
+                      <span className="font-semibold text-[#101828] tabular-nums">
+                        {formatNaira(enrolModalCourse.price)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-[13.5px] pt-2 border-t border-[#eaecf0]">
+                      <span className="font-semibold text-[#101828]">Total Due (NGN)</span>
+                      <span className="font-bold text-[16px] text-[#f31f27] tabular-nums">
+                        {formatNaira(enrolModalCourse.price)}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 pt-1 text-[12px] text-[#667085]">
+                      <CreditCard className="w-4 h-4 text-[#0BA4DB] shrink-0" />
+                      <span>
+                        Clicking pay opens the secure <strong>Paystack</strong> popup (Card, Bank
+                        Transfer, USSD, Mobile Money).
+                      </span>
+                    </div>
+                  </div>
+                )}
+
                 <div className="pt-3 border-t border-[#f2f4f7] flex flex-wrap items-center justify-end gap-3">
                   <button
                     type="button"
+                    disabled={paymentStage === 'opening' || paymentStage === 'verifying'}
                     onClick={closeEnrolModal}
-                    className="px-5 py-2.5 rounded-[8px] border border-[#d0d5dd] bg-white hover:bg-[#f9fafb] font-sans text-[14px] font-medium text-[#344054] cursor-pointer"
+                    className="px-5 py-2.5 rounded-[8px] border border-[#d0d5dd] bg-white hover:bg-[#f9fafb] font-sans text-[14px] font-medium text-[#344054] cursor-pointer disabled:opacity-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-[8px] bg-[#f31f27] hover:bg-[#cf1c25] font-sans text-[14px] font-semibold text-white cursor-pointer"
+                    disabled={paymentStage !== 'idle'}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-[8px] bg-[#f31f27] hover:bg-[#cf1c25] font-sans text-[14px] font-semibold text-white cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    Submit Enrolment
+                    {paymentStage === 'opening' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Opening Paystack…</span>
+                      </>
+                    ) : paymentStage === 'verifying' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Verifying payment…</span>
+                      </>
+                    ) : enrolModalCourse.price > 0 ? (
+                      <>
+                        <Lock className="w-4 h-4" />
+                        <span>Pay {formatNaira(enrolModalCourse.price)} with Paystack</span>
+                      </>
+                    ) : (
+                      <span>Complete Free Enrolment</span>
+                    )}
                   </button>
                 </div>
               </form>
